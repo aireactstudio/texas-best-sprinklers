@@ -194,7 +194,7 @@ export default function Home() {
             items: [
               { question: 'Do you offer free estimates?', answer: 'Yes. We provide free on‑site estimates for new installs, repairs, drainage, and lighting projects.' },
               { question: 'What areas do you serve?', answer: 'We serve Fort Worth, Weatherford, and surrounding DFW cities including Keller, Southlake, Colleyville, Grapevine, and more.' },
-              { question: 'What are your business hours?', answer: 'We’re available 7AM–7PM, Monday through Saturday. Closed on Sundays.' },
+              { question: 'What are your business hours?', answer: 'We’re available 7AM–7PM, Monday through Saturday, and 9AM–5PM on Sundays.' },
               { question: 'Are you licensed and insured?', answer: 'Yes. We are fully insured and licensed in Texas. Contractor License: LI22462.'},
               { question: 'What payments do you accept?', answer: 'We accept major credit cards and other common payment methods. Project warranties are included per workmanship and manufacturer terms.' },
             ],
@@ -349,6 +349,7 @@ export default function Home() {
             geo: { "@type": "GeoCoordinates", latitude: 32.9205, longitude: -97.3336 },
             openingHoursSpecification: [
               { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "07:00", closes: "19:00" },
+              { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:00", closes: "17:00" },
             ],
             sameAs: [
               "https://www.facebook.com/TexasBest1",

@@ -330,8 +330,8 @@ export default function ServicePageLayout({
                 <p className="text-gray-700 mb-4">For immediate service or questions:</p>
                 <div className="mb-4">
                   <p className="font-bold text-irrigation-darkGreen text-xl">(817) 304-7896</p>
-                  <p className="text-gray-700">Monday-Friday: 7am-6pm</p>
-                  <p className="text-gray-700">Saturday: 8am-2pm</p>
+                  <p className="text-gray-700">Monday-Saturday: 7am-7pm</p>
+                  <p className="text-gray-700">Sunday: 9am-5pm</p>
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800">Email:</p>

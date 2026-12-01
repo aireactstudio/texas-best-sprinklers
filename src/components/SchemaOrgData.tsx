@@ -30,18 +30,27 @@ const SchemaOrgData = () => {
     },
     'priceRange': '$$',
     'telephone': '+1-817-405-9411',
-    'openingHoursSpecification': {
-      '@type': 'OpeningHoursSpecification',
-      'dayOfWeek': [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday'
-      ],
-      'opens': '08:00',
-      'closes': '17:00'
-    },
+    'openingHoursSpecification': [
+      {
+        '@type': 'OpeningHoursSpecification',
+        'dayOfWeek': [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday'
+        ],
+        'opens': '07:00',
+        'closes': '19:00'
+      },
+      {
+        '@type': 'OpeningHoursSpecification',
+        'dayOfWeek': 'Sunday',
+        'opens': '09:00',
+        'closes': '17:00'
+      }
+    ],
     'sameAs': [
       'https://www.facebook.com/texasbestsprinklers',
       'https://www.instagram.com/texasbestsprinklers'

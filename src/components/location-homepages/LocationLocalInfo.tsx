@@ -115,7 +115,7 @@ export default function LocationLocalInfo({
                   <div>
                     <h4 className="font-bold text-slate-900">Here When You Need Us</h4>
                     <p className="text-sm text-slate-600 leading-relaxed mt-1">
-                      Standard Hours: Mon-Sat 7am-7pm. <br/>
+                      Standard Hours: Mon-Sat 7am-7pm, Sun 9am-5pm. <br/>
                       <span className="font-medium text-amber-700">24/7 Emergency Support Available.</span>
                     </p>
                   </div>

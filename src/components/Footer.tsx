@@ -117,7 +117,7 @@ const Footer = () => {
                 <a href="mailto:sprinkleranddrains@gmail.com" className="text-irrigation-a11y-light hover:text-irrigation-a11y-light-green transition-colors duration-300">sprinkleranddrains@gmail.com</a>
               </li>
               <li className="pt-2">
-                <p className="text-irrigation-a11y-light mb-2">Hours: 7AM-7PM Mon-Sat, Closed Sunday</p>
+                <p className="text-irrigation-a11y-light mb-2">Hours: 7AM-7PM Mon-Sat, 9AM-5PM Sunday</p>
                 <Link href="/contact" className="bg-irrigation-darkGreen hover:bg-black text-white font-medium py-2 px-4 rounded transition-colors duration-300 inline-block">
                   Contact Us
                 </Link>
