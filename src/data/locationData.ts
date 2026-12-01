@@ -245,6 +245,12 @@ export const locationData = {
         description:
           'Sprinkler repair, drip conversion, and drainage planning for Stone Lakes homes south of FM 1709, platted from 1991 through 1995 and built out by 1997, with controllers set for the City of Southlake twice-weekly schedule. Click to learn more →',
         link: '/southlake/stone-lakes'
+      },
+      {
+        name: 'Myers Meadow',
+        description:
+          'Sprinkler repair, drip conversion, and drainage planning for Myers Meadow Addition homes on Water Lily Drive, Mesquite Road, and Lovegrass Lane, with controllers set for the City of Southlake twice-weekly schedule. Click to learn more →',
+        link: '/southlake/myers-meadow'
       }
     ],
     coordinates: {
