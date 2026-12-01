@@ -185,6 +185,12 @@ export default function LocationHomepage({ locationSlug }: LocationHomepageProps
                 ],
                 "opens": "07:00",
                 "closes": "19:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Sunday",
+                "opens": "09:00",
+                "closes": "17:00"
               }
             ]
           })}

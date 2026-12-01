@@ -167,7 +167,7 @@ function ContactContent() {
                 </div>
                 <div>
                   <h3 className="font-bold text-gray-900">Business Hours</h3>
-                  <p className="text-gray-700">Monday - Friday: 8am - 6pm<br />Saturday: 9am - 2pm<br />Sunday: Closed</p>
+                  <p className="text-gray-700">Monday - Saturday: 7am - 7pm<br />Sunday: 9am - 5pm</p>
                 </div>
               </div>
             </div>
