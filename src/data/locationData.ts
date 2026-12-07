@@ -170,13 +170,15 @@ export const locationData = {
         link: '/keller/marshall-ridge'
       },
       {
-        name: 'Oakmont',
-        description: 'Targeted repairs and drainage upgrades for clay-heavy soil conditions and seasonal heat stress.',
+        name: 'Oakmont Hills',
+        description:
+          'Sprinkler repair, drip irrigation, and drainage for Oakmont Hills Addition homes in Keller ZIP 76262, on Bantry Drive, Barrington Drive, and Kinsale Drive, with controllers set to the City of Keller watering days. Click to learn more →',
         link: '/keller/oakmont'
       },
       {
-        name: 'Ridgewood',
-        description: 'Sprinkler repair, irrigation diagnostics, and drainage planning for established Ridgewood homes in Keller.',
+        name: 'Ridgewood Estates',
+        description:
+          'Sprinkler repair, irrigation diagnostics, and drainage for Ridgewood Estates homes in Keller ZIP 76248, on Overlook Ridge Drive, Fall Creek Trail, and Eagle Pass, checked against the City of Keller watering schedule. Click to learn more →',
         link: '/keller/ridgewood'
       },
       {
