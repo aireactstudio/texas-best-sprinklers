@@ -782,6 +782,12 @@ export const locationData = {
         description:
           'Irrigation repair, drip conversion, and drainage for Ross Downs Estates lots in northeast Colleyville ZIP 76034, on Twelve Oaks Lane, Melanie Drive, Reynolds Drive, Atlanta Drive, and McMakin Court. Click to learn more →',
         link: '/colleyville/ross-downs'
+      },
+      {
+        name: 'Woodbriar',
+        description:
+          'Irrigation repair, drip conversion, and drainage for Woodbriar Estates Addition lots in Colleyville ZIP 76034, on Greenbriar Lane, Oakbriar Lane, Sweetbriar Lane, Briarhaven Lane, and Woodbriar Lane. Click to learn more →',
+        link: '/colleyville/woodbriar'
       }
     ],
     serviceAreas: ['Southlake', 'Grapevine', 'Keller', 'Hurst', 'Bedford', 'North Richland Hills'],
