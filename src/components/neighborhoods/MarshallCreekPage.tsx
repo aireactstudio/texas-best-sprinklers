@@ -6,6 +6,36 @@ const fortWorthReview = curatedReviews.find((review) => review.location === 'For
 const kellerReview = curatedReviews.find((review) => review.location === 'Keller');
 const southlakeReview = curatedReviews.find((review) => review.location === 'Southlake');
 
+const curatedReviewItems = [fortWorthReview, kellerReview, southlakeReview]
+  .filter((review): review is NonNullable<typeof review> => Boolean(review))
+  .map((review) => ({
+    reviewer: review.name,
+    location: `${review.location}, TX`,
+    date: review.time,
+    quote: review.content,
+    stars: review.stars
+  }));
+
+const bodyLink =
+  'font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4';
+const darkLink = 'font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4';
+
+function Ext({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
+
+function Int({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
+
 export default function MarshallCreekPage() {
   return (
     <NeighborhoodPageTemplate
@@ -13,231 +43,149 @@ export default function MarshallCreekPage() {
       citySlug="roanoke"
       neighborhoodName="Marshall Creek"
       canonicalUrl="https://sprinkleranddrains.com/roanoke/marshall-creek"
-      pageTitle="Marshall Creek Sprinkler Repair & Drainage in Roanoke, TX"
-      metaDescription="Irrigation repair, drip upgrades, and drainage for Marshall Creek lots on City of Roanoke water in ZIP 76262. Licensed irrigator LI22462. Call (817) 304-7896."
-      heroTitle="Marshall Creek Sprinkler Repair & Drainage"
-      heroDescription="Marshall Creek is a City of Roanoke addition in Denton County, ZIP 76262 — compact single-family lots on Sycamore Lane and along Marshall Creek Road, with Block A office lots between Schooling Road and Lakeview Drive. Those yards sit on Sanger and Branyon clay and need cycle-and-soak irrigation, drip at foundations, and a house controller that does not copy the Tuesday/Friday office clock."
-      introHeading="Fifty-foot pads and office lots do not share one watering clock"
+      pageTitle="Marshall Creek Sprinkler Repair, Drip & Drainage in Roanoke, TX"
+      metaDescription="Sprinkler repair, drip, and drainage for Marshall Creek homes in Roanoke, TX 76262, on Sycamore Lane, Elm Lane, Hackberry Lane, Ivy Lane, and Lakeview Road. 1970s cottages beside new infill. Call (817) 304-7896."
+      heroTitle="Marshall Creek Sprinkler Repair, Drip & Drainage"
+      heroDescription="Marshall Creek is a mixed-age Roanoke neighborhood in ZIP 76262. Small 1970s and 1980s houses on roughly quarter-acre lots sit beside new homes built since 2015 on lots about half that size, along Sycamore Lane, Elm Lane, Hackberry Lane, Ivy Lane, and Lakeview Road. Soil changes from Branyon and Sanger clay to gravelly Somervell loam within a few blocks."
+      introHeading="Quarter-acre cottage lots next to half-size infill lots, on three different soils"
       intro={
         <>
           <p>
-            Marshall Creek is an addition to the City of Roanoke in Denton County, not Fairway Ranch on Litsey Road,
-            not Briarwyck on Lancelot Drive, and not Trophy Club&apos;s gated Hogan&apos;s Glen. The plat is recorded
-            in Volume 610, Page 257 of the Denton County plat records, in the Thomas Kelly Survey, Abstract No. 704.
-            City Ordinance 2014-114 (June 24, 2014) covers Lots 1 through 10, Block A — about 2.237 acres, or 97,460
-            square feet — between the north line of Marshall Creek Road, the east line of Schooling Road, and Lakeview
-            Drive, a 60-foot right-of-way, at Marshall Creek Boulevard. The ordinance exhibit marks those Block A lots
-            for office use only. The same exhibit shows Ash Lane and says lots drawn at about 100 feet wide and 100
-            feet deep may be split into two 50-foot lots with a 5,000-square-foot minimum; lots without that split
-            line are not eligible to subdivide. Sycamore Lane is the residential street where Marshall Creek Block B
-            lots are platted, a short connection toward Oak Street and US 377. ZIP 76262. City minutes from 2016 still
-            call part of Block A, including 117 Marshall Creek Road, the Marshall Creek Subdivision formerly known as
-            Green Acres Estates. That mix is the irrigation problem. A 50-foot house pad on Sycamore Lane throws spray
-            across a 5-foot side yard. A controller copied from the Block A office strip assumes the city&apos;s
-            Tuesday and Friday non-residential days. Extra spray on group D clay either sheets off a slight Sanger
-            slope or sits on a nearly level Branyon flat. Realtor pages sometimes lump every 76262 address into
-            Trophy Club, or treat the Corps park down Marshall Creek Road as this plat. This page is Marshall Creek
-            lots only.
+            Marshall Creek is a small residential neighborhood in the City of Roanoke, Denton County, ZIP 76262. The taxing
+            units on its homes, according to a public-records roll-up of the Denton Central Appraisal District, are Denton
+            County, Northwest ISD, and the City of Roanoke. Public-records sites draw its boundary differently, so the home
+            count they publish ranges from about 110 to about 143. OpenStreetMap, searched through Nominatim, finds Sycamore
+            Lane, Elm Lane, Hackberry Lane, Ivy Lane, Lakeview Road, Marshall Creek Road, and Schooling Road in Roanoke
+            ZIP 76262. This page is about the houses on the first five of those streets. Some map results label parts of
+            Marshall Creek Road and Lakeview Road with Trophy Club because the town boundaries sit close together, so confirm
+            from your water bill which utility serves your address before you use any city schedule.
           </p>
           <p>
-            Texas Best Sprinklers, Drainage and Lighting services Marshall Creek as part of our Roanoke and Highway
-            114 work. We are a licensed irrigator (LI22462). The subdivision is inside the{' '}
-            <a
-              href="https://roanoketexas.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              City of Roanoke
-            </a>
-            , a wholesale customer of Fort Worth, so house meters follow the city irrigation ordinance rather than
-            Trophy Club MUD. On the official{' '}
-            <a
-              href="https://roanoketexas.gov/448/Watering-Restrictions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              Lawn &amp; Landscape Irrigation Restrictions
-            </a>{' '}
-            page, odd last digits water Sunday and Thursday, even last digits water Saturday and Wednesday, and
-            apartments, businesses, parks, and common areas water Tuesday and Friday. No watering is allowed on
-            Monday. Spray is banned from 10 a.m. to 6 p.m. Handheld hose, drip irrigation, soaker hose, and tree
-            bubbler may run any day at any time — the city wrote that exception for foundations, trees, and other
-            high-value plants. Watering questions go to 817-491-6099. We do not copy a Trophy Club MUD guess, a
-            Westlake calendar, or the Block A office clock onto a Sycamore Lane house meter. We follow{' '}
-            <a
-              href="https://waterisawesome.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              Water is Awesome
-            </a>{' '}
-            weekly advice instead of leaving a peak-summer runtime into fall. New or expanded irrigation tied to city
-            water needs an irrigation permit and a backflow test report through the{' '}
-            <a
-              href="https://roanoketexas.gov/485/Permits"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              City of Roanoke Permits
-            </a>{' '}
-            desk (permits@roanoketexas.com). The city&apos;s irrigation permit application lists a $50 residential
-            fee — confirm the current amount on that application before you file. Ordinance 2014-114 sets lot and
-            office standards for this plat and does not name a residential association. We do not claim a count of
-            jobs on Sycamore Lane, Marshall Creek Road, Schooling Road, or Lakeview Drive, and we do not treat
-            Marshall Creek Park turf — the Corps of Engineers lease managed by the Town of Trophy Club — or historic
-            Oak Street landscaping as a substitute for diagnosing a private yard. We walk zones, keep spray off
-            drives, and quote through{' '}
-            <a href="/contact" className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4">
-              /contact
-            </a>
-            .
+            What sets Marshall Creek apart from most neighborhoods we cover is the range of ages on a single street. We read
+            the county property-record summaries for Sycamore Lane, Elm Lane, Hackberry Lane, Ivy Lane, and Lakeview Road
+            on December 9, 2026. Across the 102 rows that listed a year built, 23 homes date from the 1970s, 25 from the
+            1980s, 21 from the 1990s, 6 from the 2000s, 17 from the 2010s, and 10 from the 2020s. The summaries give a median
+            year built of 1984 for Sycamore Lane, 2017 for Elm Lane, 1985 for Hackberry Lane, 1999 for Ivy Lane, and 1989 for
+            Lakeview Road. Those summaries are third-party roll-ups, and a few rows are missing a year or an acreage, so treat
+            the tallies as a sample and not as a census. They are enough to show the pattern.
+          </p>
+          <p>
+            The lot sizes show the same split. Of the rows that list an acreage, 45 are about 0.229 acre, or roughly 10,000
+            square feet, and 35 are about 0.11 acre, or roughly 5,000 square feet. That is consistent with a lot about 100
+            feet wide being cut into two lots about 50 feet wide, and it matches what the addresses show. On Elm Lane, 16 of
+            the 22 records are on lots of about 0.11 acre, and 13 of the 21 with a year built date from 2015 through 2023. On
+            Sycamore Lane, 101 Sycamore Lane is a 2019 house of about 2,318 square feet on 0.229 acre, while 104 Sycamore
+            Lane is a 1975 house of about 720 square feet on the same size lot. On Hackberry Lane, 100 and 102 Hackberry Lane
+            are 2022 houses of about 2,188 and 2,127 square feet on 0.114 acre, a few doors from 1980 and 1981 houses of
+            under 1,400 square feet on 0.229 acre. A sprinkler system on one of those lots has almost nothing in common
+            with its neighbor&apos;s system, even if the two share a fence.
+          </p>
+          <p>
+            Texas Best Sprinklers, Drainage and Lighting services Marshall Creek as part of our{' '}
+            <Int href="/roanoke">Roanoke sprinkler and drainage work</Int>. We are a licensed irrigator (LI22462). We do not
+            claim a count of jobs on Sycamore Lane or any other street here. We walk each zone, test pressure and coverage,
+            and quote through <Int href="/contact">our contact page</Int>. If you are comparing neighborhoods, the other
+            Roanoke pages on this site are <Int href="/roanoke/fairway-ranch">Fairway Ranch</Int> and{' '}
+            <Int href="/roanoke/briarwyck">Briarwyck</Int>, which are newer planned communities with their own lot patterns.
           </p>
         </>
       }
       highlights={[
-        'Marshall Creek is City of Roanoke water — Fort Worth wholesale — not Trophy Club MUD. Copying the Tuesday/Friday business and park clock onto a private Sycamore Lane address is the usual controller mistake.',
-        'Ordinance 2014-114 sets detached single-family lots at a 5,000-square-foot minimum, 50 feet wide and 100 feet deep, with a 5-foot side yard. Overspray crosses that gap onto the neighbor and the street.',
-        'USDA soil mapping along Sycamore Lane shows Sanger clay on 1 to 3 percent slopes and Branyon clay on 0 to 1 percent slopes. Both are hydrologic group D. A long first cycle sheds or ponds instead of soaking in.',
-        'Do not confuse this plat with Fairway Ranch, Briarwyck, Historic Oak Street, or Trophy Club Park. Block A, Lots 1–10, between Schooling Road and Lakeview Drive, is marked for office use only.'
+        'Marshall Creek is a City of Roanoke neighborhood in Denton County, ZIP 76262, served by Northwest ISD per the appraisal roll-up. Streets confirmed in OpenStreetMap: Sycamore Lane, Elm Lane, Hackberry Lane, Ivy Lane, Lakeview Road, Marshall Creek Road, and Schooling Road.',
+        'Property-record summaries for five streets show homes from the 1970s through the 2020s on the same blocks. Of 102 rows with a year built, 48 are from the 1970s and 1980s and 27 are from 2010 or later. Lots are about 0.229 acre or about 0.11 acre.',
+        'Soil point checks found Branyon clay, 0 to 1 percent slopes, at Sycamore Lane. Sanger clay, 1 to 3 percent slopes, was found at Elm Lane, Hackberry Lane, and Lakeview Road. Somervell gravelly loam, 1 to 5 percent slopes, was found at Ivy Lane.',
+        'Roanoke is a wholesale water customer of Fort Worth and limits outdoor watering to two assigned days a week. Addresses ending in an odd number water Sunday and Thursday. Even addresses water Saturday and Wednesday. No Monday watering, and no sprinklers from 10 a.m. to 6 p.m.'
       ]}
       serviceFocus={[
-        'Sprinkler repair for broken heads, leaking valves, buried nozzles, and dry bands along Sycamore Lane, Marshall Creek Road, Schooling Road, and Lakeview Drive.',
-        'Drip conversion at foundation beds and street-facing planting so brick and stone stop getting hit by leftover spray on 50-foot lots.',
-        'Controller programming, rain/freeze sensors, and cycle-and-soak windows that fit the current City of Roanoke even/odd day — not the Block A office or park Tuesday/Friday clock.',
-        'Drainage planning for patio lows on nearly level Branyon clay and runoff that follows a slight Sanger slope toward Marshall Creek Road after storms.',
-        'Outdoor lighting repair and additions for entries and short drives that stay visible from the street without treating the office frontage as a house yard.'
+        'Sprinkler repair for broken heads, leaking valves, buried nozzles, and dry bands on lots from every decade between the 1970s and the 2020s.',
+        'First-visit diagnosis of systems that were added, extended, or abandoned when a cottage was replaced or an infill house was built next door.',
+        'Nozzle matching and arc changes on half-size lots so spray stays off the neighbor, the fence, the driveway, and the street.',
+        'Drip conversion at foundations and planting beds, which Roanoke allows on any day and at any time, so slab-edge clay does not swing between soaked and cracked.',
+        'Drainage planning for patio lows on Branyon clay, runoff off Sanger clay slopes, and fast-draining gravelly loam where the soil dries out between cycles.'
       ]}
       localTips={[
-        'Confirm the current City of Roanoke notice before you pick watering days. Marshall Creek does not follow a Trophy Club MUD or Westlake calendar.',
-        'Use the last digit of the physical address: even Saturday/Wednesday, odd Sunday/Thursday. Skip 10 a.m. to 6 p.m. and leave Monday off.',
-        'Offices, parks, and common areas water Tuesday and Friday. A house-only controller on Sycamore Lane should not copy the Block A office strip.',
-        'Use shorter cycle-and-soak windows so Sanger and Branyon clay can take water instead of sheeting across a 50-foot pad or sitting on a flat patio.',
-        'Handheld hose, drip, soaker hose, and tree bubbler may run any day. That is the city exception for foundations and high-value plants, not a reason to run spray every morning.',
-        'Drop summer runtimes when nights cool. Water is Awesome publishes weekly advice, and compact-lot clocks often stay stuck on a peak-heat program.'
+        'Use the last digit of your street number. Odd numbers water Sunday and Thursday. Even numbers water Saturday and Wednesday. Monday is off, and sprinklers stay off from 10 a.m. to 6 p.m. on every day.',
+        'Handheld hose, drip, soaker hose, and tree bubbler may be used on any day and at any hour under the city rule. Use that for foundations, trees, and shrub beds, and keep spray on turf during your assigned days.',
+        'Set different runtimes on different soils. On Branyon and Sanger clay, split watering into short cycles so water can soak in instead of sheeting off. On Ivy Lane gravelly loam, water drains quickly and needs shorter gaps between cycles.',
+        'On a 50-foot-wide lot, check every head along the side fences after mowing. A head tilted a few degrees puts water on the neighbor\'s wall or on the street instead of on your turf.',
+        'If you own an older cottage on a 0.229-acre lot, find out what is actually buried before you add zones. Do not assume the system matches the house age. Some lots may have an add-on system and some may have none.',
+        'New turf is discouraged under the city rule, and sod, seed, or hydromulch needs a variance from the city. Ask the city before you replace a large lawn.'
       ]}
       trustCards={[
         {
-          title: 'Fifty-foot fronts with a five-foot side yard',
+          title: 'Cottages and infill on one street',
           description:
-            'The 2014 planned-development standards for Marshall Creek single-family lots set a 5,000-square-foot minimum, a 50-foot width, a 100-foot depth, a 20-foot front yard, and a 5-foot side yard. Tilted heads and misting show because the next house is close. We match nozzles and cut overspray without inventing a Fairway Ranch HOA scope.'
+            'Sycamore, Elm, and Hackberry include 1970s houses under 1,000 square feet beside 2019 to 2023 houses over 2,000 square feet. We diagnose each yard as its own system.'
         },
         {
-          title: 'City even/odd rules, not a Block A Tuesday/Friday guess',
+          title: 'Roanoke days, not a Trophy Club guess',
           description:
-            'House meters in the city follow odd Sunday/Thursday or even Saturday/Wednesday, with Monday off and no spray from 10 a.m. to 6 p.m. Lots 1–10, Block A, are office use, so that frontage follows the business Tuesday/Friday calendar. We set Sycamore Lane controllers for the house notice, not the office strip and not Trophy Club MUD.'
+            'Addresses on City of Roanoke water follow the city schedule. Odd numbers water Sunday and Thursday, even numbers Saturday and Wednesday, with Monday off. Confirm your utility before you program a clock.'
         },
         {
-          title: 'Sanger slope next to Branyon flats',
+          title: 'Three soils within a few blocks',
           description:
-            'Along Sycamore Lane, USDA mapping shows Sanger clay on gentle slopes and Branyon clay on nearly level ground. Both are smectitic, hydrologic group D. One long cycle sheds off the slope while a flat patio stays wet. This is not a Fairway Ranch ridge lot and not gated golf-edge clay.'
+            'Branyon clay on Sycamore, Sanger clay on Elm, Hackberry, and Lakeview, and Somervell gravelly loam on Ivy. They take water at very different rates, so one runtime across the neighborhood is wrong somewhere.'
         },
         {
-          title: 'Foundation drip, not another hour of spray',
+          title: 'Drip at the slab',
           description:
-            'The city allows drip, soaker hose, and tree bubblers any day so foundations and high-value plants can be watered without a spray day. After heavy rain we look at patio lows and downspouts so irrigation is not fighting water already sitting on group D clay. Corps park turf down Marshall Creek Road is not a private backyard.'
+            'Branyon and Sanger are clay soils that crack when dry and take water slowly once wet. A drip line or soaker at the foundation keeps moisture steadier without spraying brick.'
         }
       ]}
       includeReviewSchema={false}
-      reviews={[
-        fortWorthReview
-          ? {
-              reviewer: fortWorthReview.name,
-              location: 'Fort Worth, TX',
-              date: fortWorthReview.time,
-              quote: fortWorthReview.content,
-              stars: fortWorthReview.stars
-            }
-          : {
-              reviewer: 'Michael Thompson',
-              location: 'Fort Worth, TX',
-              date: '2 months ago',
-              quote:
-                'Texas Best Sprinklers transformed our lawn with a state-of-the-art irrigation system. Our water bills have decreased, and the lawn has never looked better.',
-              stars: 5
-            },
-        kellerReview
-          ? {
-              reviewer: kellerReview.name,
-              location: 'Keller, TX',
-              date: kellerReview.time,
-              quote: kellerReview.content,
-              stars: kellerReview.stars
-            }
-          : {
-              reviewer: 'David Rodriguez',
-              location: 'Keller, TX',
-              date: '1 month ago',
-              quote:
-                'I partner with Texas Best Sprinklers on all my client projects. Their attention to detail and technical expertise ensures landscape designs have the right irrigation support.',
-              stars: 5
-            },
-        southlakeReview
-          ? {
-              reviewer: southlakeReview.name,
-              location: 'Southlake, TX',
-              date: southlakeReview.time,
-              quote: southlakeReview.content,
-              stars: southlakeReview.stars
-            }
-          : {
-              reviewer: 'Jennifer Martinez',
-              location: 'Southlake, TX',
-              date: '2 months ago',
-              quote:
-                'We had Texas Best Sprinklers install a complete irrigation system for our new landscaping. The team was professional, efficient, and the quality of work was outstanding.',
-              stars: 5
-            }
-      ]}
+      reviews={curatedReviewItems}
       gallery={[
         {
           src: '/assets/images/optimized/Sprinkler-Repair.png',
           alt: 'Sprinkler zone repair and nozzle matching on a North Texas lawn',
-          caption: 'Zone repair and nozzle matching — nearby DFW, not a claimed Marshall Creek street photo'
+          caption: 'Zone repair and nozzle matching, nearby DFW project photo, not a named Marshall Creek street'
         },
         {
           src: '/assets/images/optimized/drainage/3249.webp',
           alt: 'Drainage work from a Texas Best Sprinklers North Texas project',
-          caption: 'Drainage work — nearby DFW project photo, not a named Marshall Creek street'
+          caption: 'Drainage work, nearby DFW project photo, not a named Marshall Creek street'
         },
         {
           src: '/assets/images/optimized/lighting/3419.webp',
           alt: 'Outdoor lighting on trees and a walkway from a Texas Best Sprinklers project',
-          caption: 'Landscape lighting at trees and walkways — nearby DFW project photo'
+          caption: 'Landscape lighting at trees and walkways, nearby DFW project photo'
         }
       ]}
       caseStudy={{
         heading: 'Featured work for homes like these in Marshall Creek',
-        title: 'The sunny Sycamore pad looked wet while a shaded side yard stayed brown',
+        title: 'A 1970s cottage lot has one old zone while the new house next door waters twice as often',
         image: '/assets/images/optimized/Irrigation-Repair.png',
         imageAlt: 'Irrigation diagnostic and repair work on a North Texas residential system',
         locationNote:
-          'Composite of typical Roanoke / nearby DFW service — not a named Marshall Creek street, and not work at Block A offices, Marshall Creek Park, or historic Oak Street.',
-        body: 'A common Marshall Creek call looks like this: a controller on Sycamore Lane or Marshall Creek Road is still running one long summer cycle, and the day pattern was copied from the Block A office Tuesday/Friday clock or from a Trophy Club guess. Sanger clay on a slight slope sheds the first pass. Leftover spray crosses the 5-foot side yard while a shaded corner stays brown. Across the street, a nearly level Branyon pad holds water against the patio and needs a shorter cycle, not more spray. Roanoke only allows two assigned house days from the last address digit, with Monday off, so a leftover everyday program wastes water and can draw a city notice. We map which zones the owner actually controls, check the meter against the current city notice, match nozzles so spray stays off the neighbor and the drive, and move foundation beds onto drip where spray was hitting brick. Runtimes split into cycle-and-soak windows on the assigned days rather than an office or park guess. If the low patio is irrigation plus a downspout on group D clay, we talk through drainage instead of adding spray. No invented pipe footage — the right scope comes from walking the lot.'
+          'Composite of typical Roanoke and nearby DFW service. Not a named Marshall Creek address.',
+        body: 'A common Marshall Creek call comes from a cottage-era lot, roughly a quarter acre with a small house, where the system was added piecemeal. One zone covers the front, one the back, and a drip line was run to a bed years ago and never checked. A controller is programmed for every day, because the owner remembers an older rule, while Roanoke now limits sprinkler use to two assigned days with Monday off. On clay, the first pass sheets toward the street. On a gravelly loam block, the lawn dries between visits. We start by finding out what is actually buried: valve count, zone coverage, pressure at the head, and where water is landing. Then we match nozzles, split the runtime into short cycles that fit the city days, move foundation beds to drip, and describe any drainage scope after we have walked the grade. Final scope comes from the walk, not from this example.'
       }}
       considerations={[
         {
-          title: 'Sanger and Branyon clay and cycle-and-soak',
+          title: 'Branyon clay on Sycamore Lane',
           description:
-            'Along Sycamore Lane, USDA soil mapping shows Sanger clay, 1 to 3 percent slopes, and Branyon clay, 0 to 1 percent slopes. Both dominant components are fine, smectitic, thermic Udic Haplusterts in hydrologic group D. Near Marshall Creek Road and Schooling Road the mapped unit is Mingo clay loam, also group D. Shorter repeats let water move into the root zone instead of sheeting off a slope or sitting on a flat patio. This is Marshall Creek clay on City of Roanoke water, not a Fairway Ranch ridge and not Hogan’s Glen golf-edge clay.'
+            'A soil point check at Sycamore Lane returned Branyon clay, 0 to 1 percent slopes. The USDA official series description calls Branyon very deep, moderately well drained, and very slowly permeable, on nearly level to very gently sloping stream terraces, with high runoff on slopes under 1 percent. Water enters rapidly when the soil is dry and cracked and very slowly once it is moist. A lot with a flat patio can hold water against the slab after rain, and a long first cycle runs off the surface. Short cycles with soak time between them work better, and a point check near a unit boundary can differ lot by lot.'
         },
         {
-          title: 'Heat, ET, and City of Roanoke controller schedules',
+          title: 'Sanger clay on Elm, Hackberry, and Lakeview',
           description:
-            'Pavement on a 50-foot lot holds heat after sunset, and the city already bans spray from 10 a.m. to 6 p.m. House controllers still need the correct even/odd day, rain and freeze sensors, and Water is Awesome weekly guidance so they are not stuck on a peak-heat runtime after nights cool. A Block A office or park Tuesday/Friday clock is not a substitute for the current city notice. Watering questions: 817-491-6099.'
+            'Point checks at Elm Lane, Hackberry Lane, and Lakeview Road returned Sanger clay, 1 to 3 percent slopes. The USDA official series description calls Sanger very deep, well drained, and very slowly permeable, with slow to medium runoff, and it notes that water enters rapidly when the soil is dry and cracked and very slowly when it is moist. The slope is gentle, but enough to move water from a high front lawn toward the street or a neighbor. Cycle-and-soak programming and matched nozzles reduce runoff on those lots.'
         },
         {
-          title: 'Sycamore house fronts versus the Block A office strip',
+          title: 'Somervell gravelly loam on Ivy Lane',
           description:
-            'Residential lots on Sycamore Lane and along Marshall Creek Road are judged from the street, while Lots 1–10, Block A, between Schooling Road and Lakeview Drive are marked for office use only. Shared runtimes overwater a house strip and still miss a shaded side yard. Separate nozzle types and the correct customer calendar keep both sides honest without treating the office frontage as a backyard.'
+            'The point check at Ivy Lane returned Somervell gravelly loam, 1 to 5 percent slopes. The USDA official series description calls Somervell moderately deep, well drained, and moderately permeable, with rapid runoff, formed in very gravelly loamy sediments. It behaves differently from the clay a few blocks away. Water moves through it faster, so a lawn there can dry out between assigned days even though the same controller schedule looks right on Sycamore Lane. Runtimes are set by zone and soil, not by neighborhood.'
         },
         {
-          title: 'Foundation drip and the 2014 lot standards',
+          title: 'Small lots, big consequences for overspray',
           description:
-            'Ordinance 2014-114 allows detached single-family houses up to two and one-half stories or 35 feet, with a 20-foot front yard, a 5-foot side yard, and a 10-foot rear yard on the planned-development single-family standards. Foundations belong on drip, which the city allows any day, not another hour of spray. The ordinance does not create a named residential association. Do not confuse this plat with Fairway Ranch, Briarwyck, or Trophy Club Park.'
+            'On lots of about 0.11 acre, which is roughly 5,000 square feet, a single mis-set head can reach a neighbor\'s fence, the street, or a driveway. Roanoke is a wholesale water customer of Fort Worth and limits outdoor watering to two assigned days a week, so each cycle counts. We match nozzles to the actual throw and set arcs so spray stays on turf.'
+        },
+        {
+          title: 'Mixed ages mean mixed systems',
+          description:
+            'Houses here range from 1971 to 2024 on the same streets. A 1970s cottage may have no original system or a partial add-on, and a 2022 house may have a system installed by the builder that was never tuned to the actual yard. Backflow devices, valve boxes, and pipe routes should be inspected on the walk, because we cannot infer them from the year built.'
         }
       ]}
       pricing={[
@@ -246,186 +194,144 @@ export default function MarshallCreekPage() {
         { label: 'Drainage planning and install', range: '$1,900–$7,500' }
       ]}
       processSteps={[
-        'Marshall Creek site assessment and issue mapping, including Sycamore Lane turf, side-yard overspray, and any patio low on Branyon clay',
-        'Flow, pressure, and runtime diagnosis',
-        'Repair and upgrade recommendations with City of Roanoke watering days and the office-versus-house calendar in mind',
-        'Implementation, cleanup, and zone testing',
+        'Marshall Creek site assessment, including what is buried, which zones face a fence, the street, or a neighbor, and which soil you are on',
+        'Pressure, flow, and runtime diagnosis, plus a check that the controller matches the Roanoke odd or even assignment for the house number',
+        'Repair and upgrade recommendations that fit the city watering rules, with drip at foundations and beds',
+        'Implementation, cleanup, and zone testing so spray stays off the neighbor, the drive, and the street',
         'Walkthrough, seasonal schedule, and 3-year new-install warranty if a new system is installed'
       ]}
       faqs={[
         {
-          question: 'Do I need city approval for sprinkler or drainage work in Marshall Creek?',
+          question: 'Which streets and years does this Marshall Creek page cover?',
           answer:
-            'Plan on the city when the system is new or expanded. The City of Roanoke requires an irrigation permit for systems tied to city water, plus a backflow test report; applications go to permits@roanoketexas.com from the Permits page at City Hall, 500 S. Oak Street. The city’s irrigation permit application lists a $50 residential fee — confirm the current amount before you file. Ordinary head and pipe repairs that stay inside the existing layout usually do not need a new city permit, but we still describe the visible scope before work starts. Ordinance 2014-114 sets development standards for this plat and does not name a residential association. A licensed irrigator (we are LI22462) should design or alter the system. Dig Tess (811) locates public lines. We do not file city applications for you unless that is arranged separately.'
+            'It covers the Marshall Creek neighborhood in the City of Roanoke, ZIP 76262, with a focus on Sycamore Lane, Elm Lane, Hackberry Lane, Ivy Lane, and Lakeview Road. Property-record summaries for those streets list homes built from 1971 through the 2020s, with the largest groups from the 1970s and 1980s and a second group built since 2015. Marshall Creek Road and Schooling Road are also in Roanoke on OpenStreetMap, but we have not sampled their houses for this page.'
         },
         {
-          question: 'How should we water Marshall Creek clay and compact lots?',
+          question: 'Which watering days apply in Marshall Creek?',
           answer:
-            'Use cycle-and-soak on Sanger, Branyon, and Mingo clay, separate shade versus sun times, and drip at foundation beds. Fifty-foot pads need matched nozzles so spray stays off the 5-foot side yard, the neighbor, and the street. Confirm the current City of Roanoke notice before you pick days — even Saturday/Wednesday, odd Sunday/Thursday, no 10 a.m.–6 p.m. spray, Monday off. Handheld hose, drip, soaker, and tree bubbler may run any day. We do not copy the Block A office Tuesday/Friday clock, a park clock, or a Trophy Club guess onto a house meter.'
+            'If your address is on City of Roanoke water, the city limits sprinkler use to two assigned days a week. Residential addresses ending in 1, 3, 5, 7, or 9 water Sunday and Thursday. Addresses ending in 2, 4, 6, 8, or 0 water Saturday and Wednesday. Non-residential customers water Tuesday and Friday. No watering is allowed on Monday, and sprinklers are off from 10 a.m. to 6 p.m. Handheld hose, drip, soaker hose, and tree bubbler may run any day. Call 817-491-6099 with questions, and confirm the current notice on the city page before you change a clock.'
         },
         {
-          question: 'What do repairs vs drip vs drainage typically cost here?',
+          question: 'Why does my lawn run off in one spot and dry out in another?',
           answer:
-            'Sibling neighborhood pages use these typical ranges: irrigation repair $180–$500, drip conversion or expansion $400–$1,400, and drainage planning and install $1,900–$7,500. Clay, access, existing pipe condition, lot width, and whether grade holds water on a Branyon flat or sheds on a Sanger slope change price. An on-site quote is required; these figures are planning ranges, not a bid.'
+            'The soil changes across Marshall Creek. Sycamore Lane maps to Branyon clay, which is very slowly permeable and sits on nearly level ground. Elm Lane, Hackberry Lane, and Lakeview Road map to Sanger clay on a gentle slope. Ivy Lane maps to a gravelly loam that drains much faster. A runtime that works on one soil overwaters or underwaters the next. We set runtimes by zone after we see where water goes.'
         },
         {
-          question: 'How fast can a leak or dry zone be diagnosed in Marshall Creek?',
+          question: 'My house is from the 1970s. Does it already have a sprinkler system?',
           answer:
-            'Most common head, valve, and controller issues can be diagnosed on the first visit, and many repairs finish the same day when standard parts are on the truck. Wiring faults or main-line leaks may need a follow-up. Drainage that needs layout drawings also takes a second trip. Same-week scheduling is typical; active leaks get priority. Call (817) 304-7896. We do not treat US 377 or Oak Street traffic as a reason to skip walking the lot.'
+            'We cannot tell from the year built. Some cottage lots in older parts of town have no system, some have a partial add-on, and some have a full system installed by a later owner. We locate the valves and test zones before we recommend anything, and we describe what we found so you can choose between repair, a partial upgrade, or a new design from a licensed irrigator.'
         },
         {
-          question: 'How do you set controllers for Marshall Creek watering rules here?',
+          question: 'Do I need city approval for sprinkler or drainage work?',
           answer:
-            'Confirm the current notice on roanoketexas.gov/448/Watering-Restrictions before you change days. Roanoke assigns two watering days from the last digit of the physical address (even Saturday and Wednesday, odd Sunday and Thursday), bans spray from 10 a.m. to 6 p.m., and keeps Monday off. Businesses, parks, and common areas water Tuesday and Friday — that is the calendar for the Block A office lots, not for a Sycamore Lane house meter. We program start times that match the city notice, add rain and freeze protection where hardware allows, and use cycle-and-soak so group D clay is not running water into the street. New sod or hydromulch needs a city variance. Always confirm the latest city notice before changing days yourself. Watering questions: 817-491-6099.'
+            'New or expanded irrigation connected to city water may require a city permit or inspection, and rules change. Ask the City of Roanoke before you start, and ask us what documentation we need from you. Ordinary head and valve repairs that stay inside the existing layout usually do not change the system, but we still describe the scope before work starts. Call 811 before any digging.'
+        },
+        {
+          question: 'What do repairs, drip, and drainage typically cost here?',
+          answer:
+            'Neighborhood pages on this site use these typical planning ranges: irrigation repair $180–$500, drip conversion or expansion $400–$1,400, and drainage planning and install $1,900–$7,500. Lot size, pipe condition, soil, access, and grade change the price. An on-site quote is required. These figures are planning ranges, not a bid, and they are not a count of work in Marshall Creek.'
         }
       ]}
       relatedAreas={[
         {
           name: 'Fairway Ranch',
           description:
-            'A separately listed Roanoke neighborhood on Litsey Road. A different street pattern than Sycamore Lane and Schooling Road.',
-          link: '/roanoke'
+            'A newer planned Roanoke community with its own streets, lot pattern, and clay profile, covered on its own page.',
+          link: '/roanoke/fairway-ranch'
         },
         {
           name: 'Briarwyck',
           description:
-            'Roanoke lists Briarwyck separately. Marshall Creek Road continues past this plat; it is not a substitute name for these lots.',
-          link: '/roanoke'
+            'A planned Roanoke community of 114 lots on Hackworth, Manchester, and Lancelot, covered on its own page.',
+          link: '/roanoke/briarwyck'
         },
         {
-          name: 'Woodcreek',
-          description:
-            'Another name on the Roanoke neighborhoods list. Do not treat it as a Marshall Creek Block A or Block B street.',
-          link: '/roanoke'
-        },
-        {
-          name: "Hogan's Glen",
-          description:
-            'Trophy Club’s gated Indian Creek enclave on Trophy Club MUD water — nearby, not City of Roanoke billing.',
-          link: '/trophy-club/hogans-glen'
-        },
-        {
-          name: 'Historic Downtown Roanoke',
-          description:
-            'Oak Street and City Hall at 500 S. Oak. Compact township storefronts, not a Sycamore Lane house pad.',
+          name: 'Roanoke',
+          description: 'City hub for sprinkler repair, drip, drainage, and the Roanoke neighborhoods we publish.',
           link: '/roanoke'
         }
       ]}
       popularServices={[
         {
           title: 'Sprinkler Repair',
-          description: 'Head replacement, valve leaks, dry spots, and pressure issues on compact Marshall Creek clay lots.',
+          description: 'Head replacement, valve leaks, dry spots, and pressure issues on older and newer Marshall Creek lots.',
           link: '/services/sprinkler-repair'
         },
         {
           title: 'Drip Irrigation',
-          description: 'Foundation and bed drip so brick and stone stop getting soaked by leftover spray on 50-foot Sycamore Lane fronts.',
+          description: 'Foundation and bed drip so brick and fences stop getting soaked by leftover spray on half-size lots.',
           link: '/services/drip-irrigation'
         },
         {
           title: 'Drainage Solutions',
-          description: 'Planning for patio lows on Branyon clay and runoff that moves down a Sanger slope after storms.',
+          description: 'Planning for patio lows on Branyon clay and runoff that moves down a Sanger clay slope after storms.',
           link: '/services/drainage-solutions'
         }
       ]}
       attractions={[
         {
-          name: 'City of Roanoke',
-          url: 'https://roanoketexas.gov/',
-          description:
-            'City Hall at 500 S. Oak Street is the official source for ordinances, utility billing, and permits — and the civic neighbor to the private lots this page is about.'
-        },
-        {
-          name: 'Ordinance 2014-114',
-          url: 'https://www.roanoketexas.gov/DocumentCenter/View/4068/Marshall-Creek-PD-2014-16',
-          description:
-            'The planned-development ordinance for Lots 1–10, Block A, including the 5,000-square-foot lot minimums and the office-use note for that block.'
-        },
-        {
-          name: 'Roanoke watering restrictions',
+          name: 'City of Roanoke watering restrictions',
           url: 'https://roanoketexas.gov/448/Watering-Restrictions',
           description:
-            'Year-round even/odd days, the 10 a.m.–6 p.m. ban, Monday off, and the drip and soaker exception. Watering questions: 817-491-6099.'
+            'The official assignment by last digit of the address, the 10 a.m. to 6 p.m. restriction, the any-day exceptions, and the variance rule for new turf.'
         },
         {
-          name: 'City of Roanoke permits',
-          url: 'https://roanoketexas.gov/485/Permits',
+          name: 'Water is Awesome',
+          url: 'https://waterisawesome.com/',
           description:
-            'Irrigation permit applications go to permits@roanoketexas.com. The published residential irrigation permit fee is $50 — confirm it on the current application.'
+            'Regional weekly watering advice that helps keep a controller from staying on a peak-summer runtime into fall.'
         },
         {
-          name: 'Marshall Creek Park lease',
-          url: 'https://www.swf-wc.usace.army.mil/grapevine/Recreation/Parks/Leaseparks.shtml',
+          name: 'Branyon and Sanger soil series',
+          url: 'https://soilseries.sc.egov.usda.gov/OSD_Docs/B/Branyon.html',
           description:
-            'The Corps of Engineers lists Marshall Creek Park as a Grapevine Lake lease managed by the Town of Trophy Club. Park turf is not a private Marshall Creek backyard.'
+            'USDA official series descriptions for the clay soils mapped on Sycamore Lane and on Elm Lane, Hackberry Lane, and Lakeview Road. Sanger has its own description on the same site.'
+        },
+        {
+          name: 'Somervell soil series',
+          url: 'https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SOMERVELL.html',
+          description:
+            'USDA official series description for the gravelly loam mapped at the Ivy Lane point check.'
         }
       ]}
       localLivingContent={
         <>
           <p>
-            Daily life around Marshall Creek is tied to the{' '}
-            <a
-              href="https://roanoketexas.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
+            Marshall Creek is inside the{' '}
+            <Ext dark href="https://roanoketexas.gov/">
               City of Roanoke
-            </a>{' '}
-            at 500 S. Oak Street. Sycamore Lane sits a short drive from Oak Street and US 377, and Marshall Creek
-            Road, Schooling Road, Lakeview Drive, and Marshall Creek Boulevard frame the Block A lots in Ordinance
-            2014-114. Families heading east on Marshall Creek Road reach the Corps of Engineers lease the Army calls{' '}
-            <a
-              href="https://www.swf-wc.usace.army.mil/grapevine/Recreation/Parks/Leaseparks.shtml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Marshall Creek Park
-            </a>
-            , managed by the Town of Trophy Club. That park clock is not a house schedule on this plat.
+            </Ext>
+            , and public-records roll-ups list Northwest ISD as its school district. Confirm the campus for a specific
+            address with the district. Roanoke&apos;s water comes wholesale from Fort Worth, and the city publishes its
+            twice-weekly schedule on its{' '}
+            <Ext dark href="https://roanoketexas.gov/448/Watering-Restrictions">
+              Lawn &amp; Landscape Irrigation Restrictions
+            </Ext>{' '}
+            page. The regional{' '}
+            <Ext dark href="https://waterisawesome.com/">
+              Water is Awesome
+            </Ext>{' '}
+            site offers weekly advice that is useful for adjusting a controller through the season.
           </p>
           <p>
-            Outdoor watering follows the city&apos;s year-round Fort Worth wholesale schedule, not a Trophy Club MUD
-            clock. Check the city&apos;s{' '}
-            <a
-              href="https://roanoketexas.gov/448/Watering-Restrictions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              watering restrictions page
-            </a>
+            Our <Int dark href="/services/sprinkler-repair">sprinkler repair</Int>,{' '}
+            <Int dark href="/services/drip-irrigation">drip irrigation</Int>, and{' '}
+            <Int dark href="/services/drainage-solutions">drainage solutions</Int> pages cover the service in general, and the{' '}
+            <Int dark href="/roanoke">Roanoke hub</Int> lists the neighborhoods we publish. For a newer planned community, see{' '}
+            <Int dark href="/roanoke/fairway-ranch">Fairway Ranch</Int> or <Int dark href="/roanoke/briarwyck">Briarwyck</Int>.
+            Soil context for Marshall Creek is the USDA{' '}
+            <Ext dark href="https://soilseries.sc.egov.usda.gov/OSD_Docs/B/Branyon.html">
+              Branyon
+            </Ext>
             ,{' '}
-            <a
-              href="https://roanoketexas.gov/485/Permits"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              irrigation permit requirements
-            </a>
-            , the{' '}
-            <a
-              href="https://www.roanoketexas.gov/DocumentCenter/View/4068/Marshall-Creek-PD-2014-16"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              2014 planned-development ordinance
-            </a>
-            , and weekly advice from{' '}
-            <a
-              href="https://waterisawesome.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Water is Awesome
-            </a>
-            . This is Marshall Creek on City of Roanoke water — not Fairway Ranch, not Briarwyck, and not Hogan&apos;s
-            Glen. Office frontage and Corps park turf are not a reason to ignore drip at foundations or drainage after
-            storms on group D clay.
+            <Ext dark href="https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SANGER.html">
+              Sanger
+            </Ext>
+            , and{' '}
+            <Ext dark href="https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SOMERVELL.html">
+              Somervell
+            </Ext>{' '}
+            series. New or altered systems should be designed by a licensed irrigator. Call (817) 304-7896.
           </p>
         </>
       }
