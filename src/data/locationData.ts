@@ -183,7 +183,8 @@ export const locationData = {
       },
       {
         name: 'Highland Oaks',
-        description: 'Irrigation repair and drainage support for established treed lots near Rufe Snow Drive and North Tarrant Parkway.',
+        description:
+          'Sprinkler repair, drip, and drainage for Highland Oaks Addition homes in Keller ZIP 76248, built 1991 to 1998 on Highland Oaks Drive, Holly Ridge Court, Magnolia Court, and Heather Lane, on Crosstell sandy loam over clay. Click to learn more →',
         link: '/keller/highland-oaks'
       },
       {
@@ -503,7 +504,7 @@ export const locationData = {
       {
         name: 'Marshall Creek',
         description:
-          'Sprinkler repair, drip conversion, and drainage for compact Marshall Creek lots on Sycamore Lane and Marshall Creek Road — Sanger and Branyon clay on City of Roanoke water. Click to learn more →',
+          'Sprinkler repair, drip, and drainage for Marshall Creek homes on Sycamore, Elm, Hackberry, and Ivy Lane and Lakeview Road, where 1970s cottages sit beside new infill on Branyon, Sanger, and gravelly Somervell soils. Click to learn more →',
         link: '/roanoke/marshall-creek'
       },
       {

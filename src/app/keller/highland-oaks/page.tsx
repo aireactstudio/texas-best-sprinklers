@@ -3,8 +3,9 @@ import { pageMetadata } from '@/lib/seo';
 import HighlandOaksPage from '@/components/neighborhoods/HighlandOaksPage';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Highland Oaks Sprinkler Services | Keller, TX | Texas Best Sprinklers',
-  description: "Sprinkler repair, irrigation tune-ups, and drainage planning for Highland Oaks homes in Keller, TX. Licensed local service. Call (817) 304-7896.",
+  title: 'Highland Oaks Sprinkler Repair & Drainage | Keller, TX | Texas Best Sprinklers',
+  description:
+    'Sprinkler repair, drip, and drainage for Highland Oaks Addition homes in Keller, TX 76248, on Highland Oaks Drive, Holly Ridge Court, Magnolia Court, and Heather Lane. Licensed irrigator LI22462. Call (817) 304-7896.',
   path: '/keller/highland-oaks',
   image: 'sprinkler',
 });
