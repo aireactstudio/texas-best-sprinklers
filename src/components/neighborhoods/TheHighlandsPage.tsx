@@ -6,6 +6,36 @@ const fortWorthReview = curatedReviews.find((review) => review.location === 'For
 const kellerReview = curatedReviews.find((review) => review.location === 'Keller');
 const colleyvilleReview = curatedReviews.find((review) => review.location === 'Colleyville');
 
+const curatedReviewItems = [fortWorthReview, kellerReview, colleyvilleReview]
+  .filter((review): review is NonNullable<typeof review> => Boolean(review))
+  .map((review) => ({
+    reviewer: review.name,
+    location: `${review.location}, TX`,
+    date: review.time,
+    quote: review.content,
+    stars: review.stars
+  }));
+
+const bodyLink =
+  'font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4';
+const darkLink = 'font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4';
+
+function Ext({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
+
+function Int({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
+
 export default function TheHighlandsPage() {
   return (
     <NeighborhoodPageTemplate
@@ -13,224 +43,134 @@ export default function TheHighlandsPage() {
       citySlug="trophy-club"
       neighborhoodName="The Highlands"
       canonicalUrl="https://sprinkleranddrains.com/trophy-club/the-highlands"
-      pageTitle="The Highlands Sprinkler Repair & Drainage in Trophy Club, TX"
-      metaDescription="Irrigation repair, drip upgrades, and drainage for Trophy Club’s Highlands PID lots on TCMUD water in ZIP 76262. Licensed irrigator LI22462. Call (817) 304-7896."
-      heroTitle="The Highlands Sprinkler Repair & Drainage"
-      heroDescription="The Highlands is Trophy Club’s multi-section planned development — Neighborhoods 1–9, Abbey Moor, and Turnberry on the same clay ridge, not a single gated HOA. House meters follow Trophy Club MUD even/odd days while PID commons, parks, and school lawns often run Tuesday and Friday. Those yards need cycle-and-soak, drip at foundations, and a controller that matches the house address, not a copied park or Hogan’s Glen clock."
-      introHeading="PID commons clocks are not a house-meter schedule"
+      pageTitle="The Highlands Sprinkler Repair, Drip & Drainage in Trophy Club, TX"
+      metaDescription="Sprinkler repair, drip, and drainage for The Highlands in Trophy Club, TX 76262: Parkview Drive clay, Alisa Lane loam, Abbey Moor and Turnberry lots. Call (817) 304-7896."
+      heroTitle="The Highlands Sprinkler Repair, Drip & Drainage"
+      heroDescription="The Highlands is the 2010s-built part of Trophy Club, built inside the town’s Public Improvement District and split among three homeowner associations. Soil changes from block to block, from Branyon clay beside Parkview Drive to Ponder loam on Alisa Lane and Glasgow Drive, so a runtime that works on one street can drown or starve the next."
+      introHeading="One planned district, three associations, and six different soils"
       intro={
         <>
           <p>
-            The Highlands is a numbered-neighborhood planned development inside the Town of Trophy Club, Denton County,
-            ZIP 76262 — not Hogan&apos;s Glen, not Old Town, not Trophy Wood civic streets, and not the Roanoke list
-            that also uses the name Highlands. The Town of Trophy Club created Public Improvement District No. 1 here on
-            April 16, 2007, for most of the Highlands planned development (about 609 of roughly 696 acres). The town
-            describes it as the first municipally bonded PID in Texas. PID assessments paid for roads, drainage, trails,
-            parks, entry monuments, and landscaping irrigation on common ground. The town&apos;s HOA directory splits
-            the same map three ways: Neighborhoods 1, 2, 5, 6, 7, and 9 under The Highlands at Trophy Club HOA
-            (Principal Management Group); Abbey Moor as Neighborhood 8 (Neighborhood Management Inc.); and Turnberry as
-            Neighborhoods 3 and 4 (CMA Management). Streets used on this page come from plats and listings, not from a
-            realtor tour: Trophy Club Drive in Neighborhood 1, Parkview Drive along Samuel Beck Elementary and Medlin
-            Middle, Village Trail at Lakeview Elementary, Earl Drive / Nottingham Drive / Sherwood Drive / Exeter Drive
-            in Abbey Moor, Alisa Lane and Abby Lane in Turnberry, plus Glasgow Drive and Carrick Drive in the wider
-            Highlands plats. Lot types in the PID plan run from about 3,000 square feet up to 12,000. A controller
-            copied from Independence Park, a school lawn, or a gated Indian Creek lot will soak a Parkview strip while a
-            shaded Glasgow side yard stays brown.
+            The Highlands sits in the northern part of Trophy Club, Denton County, ZIP 76262. In 2007 the Town of Trophy Club
+            created Public Improvement District No. 1 here, which the town describes as the first municipally bonded PID in
+            Texas, and the town’s own PID page says the Highlands development is the Trophy Club PID. Lots in the district carry
+            a fixed assessment that pays for the infrastructure built to open the land, and the town’s assessment page sorts
+            those lots into five lot types. Since October 1, 2015, PID homes have also paid a monthly surcharge on the utility
+            bill toward the operating and capital budget of the water district. We mention the PID because it explains the
+            age of the housing. Homes were built after the district was formed, and the ones we looked at date from the early
+            2010s. Public listing records for a house on Alisa Lane show a 2011 build year, and one on Exeter Drive shows 2013.
+            A local real estate guide describes most of the Highlands as built between about 2010 and 2015. That puts a typical
+            Highlands irrigation system at somewhere around eleven to sixteen years old, which is the age when valve diaphragms
+            harden, rotor gears wear, and spray nozzles that were never swapped for matched-precipitation heads start to show
+            dry arcs.
           </p>
           <p>
-            Texas Best Sprinklers, Drainage and Lighting services The Highlands as part of our Trophy Club and Highway
-            114 work. We are a licensed irrigator (LI22462). Most addresses sit on{' '}
-            <a
-              href="https://www.tcmud.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              Trophy Club Municipal Utility District No. 1
-            </a>{' '}
-            at 100 Municipal Drive. The district buys wholesale water from the City of Fort Worth and keeps Monday off so
-            tanks can refill and avoid peak-usage charges. Year-round Stage 1 on the{' '}
-            <a
-              href="https://www.tcmud.org/watering-schedule"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              TCMUD watering schedule
-            </a>{' '}
-            is twice weekly: even last digits Wednesday and Saturday, odd last digits Thursday and Sunday, and
-            commercial or common areas Tuesday and Friday. Spray is banned from 10 a.m. to 6 p.m. Drip and soaker hoses
-            may run any day except Monday. We do not copy a Hogan&apos;s Glen gate clock, a Roanoke guess, or the PID
-            commons Tuesday/Friday program onto a Trophy Club Drive house meter. We follow{' '}
-            <a
-              href="https://waterisawesome.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              Water is Awesome
-            </a>{' '}
-            weekly advice instead of leaving a peak-summer runtime into fall. New or expanded irrigation in town needs
-            an irrigation permit and a backflow test through the{' '}
-            <a
-              href="https://www.trophyclub.org/210/When-a-Permit-is-Required"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              Town of Trophy Club Permit Department
-            </a>
-            . Architecture review is not one form for the whole map — Neighborhoods 1, 2, 5, 6, 7, and 9 use the
-            Highlands HOA TownSq portal, Abbey Moor uses its own association, and Turnberry uses CMA. We do not claim a
-            count of jobs on Trophy Club Drive, Parkview Drive, Earl Drive, Alisa Lane, or Glasgow Drive, and we do not
-            treat Independence Park, Samuel Beck, Lakeview, or Medlin turf as a substitute for diagnosing a private
-            yard. We walk zones, keep spray off drives and sidewalks, and quote through{' '}
-            <a href="/contact" className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4">
-              /contact
-            </a>
-            .
+            Governance here is more layered than in a single-HOA subdivision. The town’s HOA directory lists The Highlands in
+            three pieces. Neighborhoods 1, 2, 5, 6, 7, and 9 belong to The Highlands at Trophy Club association. Abbey Moor,
+            Neighborhood 8, has its own association and its own management company. Turnberry, which covers Neighborhoods 3 and
+            4, has a third. Each runs its own architectural review, so a change that is visible from the street, such as moving
+            a head out of a front bed, adding landscape lighting, or regrading a side yard, should be cleared with the
+            association that covers your lot before work starts. The Abbey Moor association states on its own site that the
+            town may also require a permit for outbuildings and similar projects.
+          </p>
+          <p>
+            The streets on this page are Trophy Club Drive, Parkview Drive, Village Trail, Highlands Drive, Alisa Lane,
+            Glasgow Drive, Carrick Drive, Earl Drive, Nottingham Drive, Sherwood Drive, and Exeter Drive. We looked each one up
+            in OpenStreetMap through Nominatim and all of them return as streets in Trophy Club with ZIP 76262. Texas Best
+            Sprinklers, Drainage and Lighting works in the Highlands as part of our{' '}
+            <Int href="/trophy-club">Trophy Club sprinkler and drainage service area</Int>. We are a licensed irrigator
+            (LI22462). We do not publish a job count for any Highlands street. We walk each zone, test pressure and coverage,
+            and quote through <Int href="/contact">our contact page</Int>.
           </p>
         </>
       }
       highlights={[
-        'The Highlands sits on Trophy Club MUD No. 1 — Fort Worth wholesale with Monday off so tanks refill. Copying a PID, park, or school Tuesday/Friday clock is the wrong starting point for a house meter.',
-        'Parkview Drive fronts are judged from weekday school and Independence Park traffic. Tilted heads and overspray show because Beck Elementary, Indy West, and Medlin Middle sit on the same corridor.',
-        'Clay sheds a long first cycle on both 12,000-square-foot pads and tighter Abbey Moor / patio-scale lots. Cycle-and-soak and foundation drip matter more here than another hour of spray.',
-        'This is not Hogan’s Glen’s gated Indian Creek enclave, not Old Town, not Trophy Wood civic streets, and not Roanoke’s similarly named list. The PID and three HOAs are the map.'
+        'The Highlands is the Trophy Club Public Improvement District created by the town in 2007. Homes are mostly 2010s construction, so many irrigation systems are in their second decade.',
+        'Three associations cover the district: The Highlands at Trophy Club (Neighborhoods 1, 2, 5, 6, 7, and 9), Abbey Moor (Neighborhood 8), and Turnberry (Neighborhoods 3 and 4).',
+        'Soil point checks from the USDA Web Soil Survey found six soil series across nine streets, including Branyon clay at Parkview Drive, Navo clay loam at Trophy Club Drive, Ponder loam at Alisa Lane and Glasgow Drive, and Altoga silty clay at Nottingham Drive.',
+        'Trophy Club MUD allows two assigned watering days. Even addresses water Wednesday and Saturday, odd addresses Thursday and Sunday, never on Monday and never between 10 a.m. and 6 p.m.'
       ]}
       serviceFocus={[
-        'Sprinkler repair for broken heads, leaking valves, buried nozzles, and dry bands along Trophy Club Drive, Parkview Drive, Earl Drive, Alisa Lane, and Glasgow Drive.',
-        'Drip conversion at foundation beds and street-facing planting so brick and stone stop getting hit by leftover spray on HOA-visible lots.',
-        'Controller programming, rain/freeze sensors, and cycle-and-soak windows that fit the current TCMUD even/odd day — not a copied park, school, or Hogan’s Glen calendar.',
-        'Drainage planning for patio lows, PID storm lines, and runoff that follows Parkview and trail grade after storms on clay.',
-        'Outdoor lighting repair and additions for entries and drives that stay visible from Parkview and Trophy Club Drive without changing the section’s street character.'
+        'Sprinkler repair for failed valves, cracked risers, worn rotors, and nozzles that no longer match, which are the usual faults on systems installed in the early 2010s.',
+        'Separate runtimes for clay lots near Parkview Drive and Highlands Drive and for loam lots near Alisa Lane and Glasgow Drive, so one program is not forced onto soils that behave differently.',
+        'Drip conversion at foundations and planting beds, which TCMUD allows on any day except Monday, to keep slab-edge clay at a steadier moisture level.',
+        'Controller programming that matches the TCMUD even and odd assignment for the house number, with rain and freeze sensors added where the hardware allows.',
+        'Drainage planning for patio lows, downspout discharge, and side-yard runoff on lots with very slowly permeable clay beneath the lawn.'
       ]}
       localTips={[
-        'Confirm the current TCMUD Stage 1 notice before you pick watering days. Highlands house meters do not follow Independence Park or school Tuesday/Friday clocks.',
-        'Use the last digit of the physical address: even Wednesday/Saturday, odd Thursday/Sunday. Skip 10 a.m. to 6 p.m. and leave Monday off.',
-        'Use shorter cycle-and-soak windows so Highlands clay can absorb water instead of sending it toward a Parkview sidewalk or a patio low.',
-        'Ask which HOA actually reviews your lot — Highlands TownSq, Abbey Moor, or Turnberry — before you change visible heads, lighting, or grade.',
-        'Ask whether a PID, park, or common-area clock already waters a shared edge. A house-only controller on Trophy Club Drive should not copy that runtime.',
-        'Drop summer runtimes when nights cool. Water is Awesome publishes weekly ET-based advice, and park-facing clocks often stay stuck on a peak-heat program.'
+        'Find the last digit of your street number. Even digits water Wednesday and Saturday, odd digits Thursday and Sunday. Monday is off for everyone, and sprinklers stay off from 10 a.m. to 6 p.m. on any day.',
+        'Soaker hoses and drip lines may run any day except Monday, and a hand-held hose may be used any time. Put foundation beds and trees on drip so your two spray days go to turf.',
+        'Check which soil you are on before you copy a neighbor’s runtime. A clay lot near Parkview Drive needs short repeat cycles. A loam lot near Alisa Lane takes water faster and tolerates a longer first pass.',
+        'Ask your association before changing anything visible from the street. Abbey Moor, Turnberry, and the main Highlands association each keep their own architectural request process.',
+        'New sod or seed can water daily for the first 30 days only with a variance from the district, and Monday and the 10 a.m. to 6 p.m. window still apply.',
+        'Update the controller when the seasons change. Water is Awesome publishes weekly advice for North Texas lawns, and a summer program left running through October wastes water.'
       ]}
       trustCards={[
         {
-          title: 'Three HOAs, not one ACC form',
+          title: 'Eleven to sixteen years of wear',
           description:
-            'Neighborhoods 1, 2, 5, 6, 7, and 9 file architecture requests through The Highlands at Trophy Club HOA. Abbey Moor (Neighborhood 8) and Turnberry (Neighborhoods 3 and 4) are separate associations. Tilted heads on Earl Drive or Alisa Lane still show from the street, but the paperwork is not the Hogan’s Glen gate packet and not a town-wide one-form ACC.'
+            'Most Highlands homes date from about 2010 to 2015. Valve diaphragms, rotor gears, and pop-up seals are in the age range where we see leaks, stuck zones, and tilted heads. We replace what has failed and leave the rest alone.'
         },
         {
-          title: 'TCMUD even/odd rules, not a PID Tuesday/Friday guess',
+          title: 'Three associations, one set of water rules',
           description:
-            'Most Highlands meters sit on Trophy Club MUD No. 1. Stage 1 is twice a week by address digit, with a 10 a.m.–6 p.m. ban and Monday off so tanks refill. PID landscaping irrigation and Independence Park clocks are common-area calendars. We set house controllers for the current district notice, not a school lawn and not a Roanoke or Westlake calendar.'
+            'Architectural review depends on which of the three associations covers your lot, but watering days are set by the water district. We confirm both before we propose a change.'
         },
         {
-          title: 'Parkview school-corridor clay next to trail-backed shade',
+          title: 'Soil-specific runtimes',
           description:
-            'Beck Elementary at 401 Parkview, Independence Park West at 501 Parkview, and Medlin Middle at 601 Parkview put weekday traffic on the same fronts. Trail-backed and Glasgow / Carrick lots often sit in more canopy. One long cycle floods a street strip while a shaded corner stays brown. This is not Hogan’s Glen’s gated golf-edge map.'
+            'A USDA Web Soil Survey point check at each street returned different map units, from very slowly permeable clay to loam. We set cycle length and soak time for the soil you actually have.'
         },
         {
-          title: 'Foundation drip and PID drainage, not more spray',
+          title: 'Drip at the slab',
           description:
-            'Brick and stone do better on drip than leftover spray. After heavy rain we look at patio lows and downspouts so irrigation is not fighting standing water next to the PID storm system the town already bonded. Civic park and campus turf is not a private Highlands backyard.'
+            'Branyon, Navo, Wilson, and the other clay soils here swell and crack with moisture swings. A drip line at the foundation keeps the swings smaller than a spray head can.'
         }
       ]}
-      reviews={[
-        fortWorthReview
-          ? {
-              reviewer: fortWorthReview.name,
-              location: 'Fort Worth, TX',
-              date: fortWorthReview.time,
-              quote: fortWorthReview.content,
-              stars: fortWorthReview.stars
-            }
-          : {
-              reviewer: 'Michael Thompson',
-              location: 'Fort Worth, TX',
-              date: '2 months ago',
-              quote:
-                'Texas Best Sprinklers transformed our lawn with a state-of-the-art irrigation system. Our water bills have decreased, and the lawn has never looked better.',
-              stars: 5
-            },
-        kellerReview
-          ? {
-              reviewer: kellerReview.name,
-              location: 'Keller, TX',
-              date: kellerReview.time,
-              quote: kellerReview.content,
-              stars: kellerReview.stars
-            }
-          : {
-              reviewer: 'David Rodriguez',
-              location: 'Keller, TX',
-              date: '1 month ago',
-              quote:
-                'I partner with Texas Best Sprinklers on all my client projects. Their attention to detail and technical expertise ensures landscape designs have the right irrigation support.',
-              stars: 5
-            },
-        colleyvilleReview
-          ? {
-              reviewer: colleyvilleReview.name,
-              location: 'Colleyville, TX',
-              date: colleyvilleReview.time,
-              quote: colleyvilleReview.content,
-              stars: colleyvilleReview.stars
-            }
-          : {
-              reviewer: 'Robert Johnson',
-              location: 'Colleyville, TX',
-              date: '4 months ago',
-              quote:
-                'Called Texas Best Sprinklers for a repair on my existing system. They diagnosed the problem quickly and had it fixed the same day.',
-              stars: 5
-            }
-      ]}
+      includeReviewSchema={false}
+      reviews={curatedReviewItems}
       gallery={[
         {
           src: '/assets/images/optimized/Sprinkler-Repair.png',
           alt: 'Sprinkler zone repair and nozzle matching on a North Texas lawn',
-          caption: 'Zone repair and nozzle matching — nearby DFW, not a claimed Highlands street photo'
+          caption: 'Zone repair and nozzle matching, nearby DFW project photo, not a named Highlands street'
         },
         {
           src: '/assets/images/optimized/drainage/3249.webp',
           alt: 'Drainage work from a Texas Best Sprinklers North Texas project',
-          caption: 'Drainage work — nearby DFW project photo, not a named Highlands street'
+          caption: 'Drainage work, nearby DFW project photo, not a named Highlands street'
         },
         {
           src: '/assets/images/optimized/lighting/3419.webp',
           alt: 'Outdoor lighting on trees and a walkway from a Texas Best Sprinklers project',
-          caption: 'Landscape lighting at trees and walkways — nearby DFW project photo'
+          caption: 'Landscape lighting at trees and walkways, nearby DFW project photo'
         }
       ]}
-      caseStudy={{
-        heading: 'Featured work for homes like these in The Highlands',
-        title: 'The Parkview strip looked soaked while a Glasgow corner stayed brown',
-        image: '/assets/images/optimized/Irrigation-Repair.png',
-        imageAlt: 'Irrigation diagnostic and repair work on a North Texas residential system',
-        locationNote:
-          'Composite of typical Trophy Club / nearby DFW service — not a named Highlands street, and not work at Independence Park, Samuel Beck Elementary, Lakeview Elementary, or Medlin Middle School.',
-        body: 'A common Highlands call looks like this: a controller on Trophy Club Drive, Parkview Drive, Earl Drive, or Alisa Lane is still running one long summer cycle, and the day pattern was copied from Independence Park, a school lawn, or a Hogan’s Glen gated guess. Clay sheds the first pass. Leftover spray hits the drive while a shaded Glasgow or Carrick corner stays brown because canopy grew in after the lot was finished. Across the street, a west-facing Parkview strip cooks against pavement and needs drip, not more spray. An Abbey Moor lot on Nottingham or Exeter may already sit next to a PID-maintained edge that does not match the house meter. Stage 1 only allows two assigned days from the last address digit, with Monday off so MUD tanks refill, so a leftover everyday program wastes water and can draw a district notice. Lot size in the PID plan is not one number — 12,000-square-foot pads and tighter 3,000-square-foot lots do not share a rotor runtime. We map which zones the owner actually controls, check the meter against the current TCMUD notice, match nozzles so spray stays off drives and sidewalks, and move foundation beds onto drip where spray was hitting brick. Runtimes split into cycle-and-soak windows on the assigned days rather than a park or school guess. If the low patio is irrigation plus a downspout next to PID drainage, we talk through drainage instead of adding spray. No invented pipe footage — the right scope comes from walking the lot.'
-      }}
       considerations={[
         {
-          title: 'The Highlands clay and cycle-and-soak',
+          title: 'Branyon clay at Parkview Drive and Highlands Drive',
           description:
-            'Expansive North Texas clay on these 76262 lots often rejects a long first cycle. Shorter repeats let water move into the root zone instead of sliding toward Parkview sidewalks, Trophy Club Drive, and patio lows. This is not Hogan’s Glen gated-golf saturation and not Old Town compact-pad runoff — it is Highlands PID clay on Trophy Club MUD.'
+            'Point checks at Parkview Drive and Highlands Drive returned Branyon clay, at 0 to 1 percent slope and 1 to 3 percent slope. The USDA series description calls Branyon moderately well drained and very slowly permeable, with high runoff on slopes under 1 percent and very high runoff from 1 to 3 percent. Water enters rapidly when the clay is dry and cracked and very slowly when it is moist. In the survey data, Branyon has the highest shrink-swell figure of any soil on this page, about 10 percent linear extensibility in the top 31 centimeters. On this soil, run short cycles with a soak gap, and expect the first minutes of a dry-season cycle to disappear into cracks.'
         },
         {
-          title: 'Heat, ET, and TCMUD controller schedules in The Highlands',
+          title: 'Navo clay loam on Trophy Club Drive',
           description:
-            'Pavement along Parkview and Trophy Club Drive holds heat after sunset, and Stage 1 already bans spray from 10 a.m. to 6 p.m. House controllers still need the correct even/odd day, rain and freeze sensors, and Water is Awesome weekly guidance so they are not stuck on a peak-heat runtime after nights cool in October. A PID or Independence Park Tuesday/Friday clock is not a substitute for the current district notice.'
+            'The point check on Trophy Club Drive, close to Glasgow Drive, returned Navo clay loam, 1 to 3 percent slopes. Navo is moderately well drained with medium runoff and very slow permeability, and the survey lists a clay-loam surface layer about 13 centimeters deep over a heavier subsoil. That thin surface layer fills quickly. Once it is wet, additional minutes of spray mostly leave the yard as runoff toward the street.'
         },
         {
-          title: 'Parkview fronts versus trail-backed lots in The Highlands',
+          title: 'Ponder loam on Alisa Lane and Glasgow Drive',
           description:
-            'Lots on Parkview Drive are judged from weekday school and park traffic at Beck, Indy West, and Medlin. Trail-backed and Glasgow / Carrick pads often sit closer to canopy. Shared runtimes overwater the street strip and starve a shaded corner. Separate nozzle types and zone timing keep both sides of a Highlands lot honest without changing the HOA curb look.'
+            'Alisa Lane and Glasgow Drive both returned Ponder loam, 0 to 1 percent slopes. Ponder is moderately well drained with medium runoff and slow permeability. Its top 15 centimeters has a higher saturated conductivity figure in the survey than the Branyon or Sanger surface layers, so these lots accept a first pass more readily. The subsoil below is still clay-rich, so water can perch there after long cycles. A moderate cycle length with one soak gap usually fits better than the very short cycles clay lots need.'
         },
         {
-          title: 'Three HOAs, PID drainage, and foundation drip in The Highlands',
+          title: 'Wilson clay loam on Carrick Drive and Earl Drive',
           description:
-            'Visible head, lighting, or grading changes go through the correct association — Highlands TownSq, Abbey Moor, or Turnberry — not a copied Hogan’s Glen ACC packet. Patio lows and downspouts add to clay that already drains slowly toward the PID storm system. Foundations belong on drip, not another hour of spray. Do not confuse this map with Old Town, Trophy Wood, or Westlake’s Vaquero.'
+            'Carrick Drive and Earl Drive both returned Wilson clay loam, 0 to 1 percent slopes. The USDA description says Wilson is moderately well drained and very slowly permeable, with high runoff on level ground and very slow internal drainage. It adds that the surface layer and upper subsoil are saturated for 10 to 30 days at a time in winter and spring. Lots on Wilson can stay soft after wet weeks, which is a reason to switch off a controller or rely on a rain sensor in cool months.'
+        },
+        {
+          title: 'Altoga silty clay on Nottingham Drive, Sanger clay on Village Trail',
+          description:
+            'Nottingham Drive returned Altoga silty clay, 2 to 5 percent slopes, a well-drained soil with moderate permeability and low runoff on gentle slopes. That is a faster-draining profile than Earl Drive, which is less than a quarter mile away and returned Wilson. Village Trail returned Sanger clay, 1 to 3 percent slopes, which the USDA describes as well drained but very slowly permeable and cracking when dry. Soil maps are drawn at a scale that cannot resolve a single lot, so treat each result as the likely soil near that street and not a guarantee for your yard.'
         }
       ]}
       pricing={[
@@ -239,239 +179,173 @@ export default function TheHighlandsPage() {
         { label: 'Drainage planning and install', range: '$1,900–$7,500' }
       ]}
       processSteps={[
-        'The Highlands site assessment and issue mapping, including Parkview-facing turf, PID-edge lows, and any trail-backed grade',
-        'Flow, pressure, and runtime diagnosis',
-        'Repair and upgrade recommendations with TCMUD Stage 1 days, the correct HOA curb appeal, and park-corridor overspray in mind',
-        'Implementation, cleanup, and zone testing',
+        'Highlands site assessment: which association covers the lot, what the water bill says about the district, and which soil the yard sits on',
+        'Pressure, flow, and zone-by-zone coverage tests, with the controller checked against the even or odd assignment for the house number',
+        'Repair and upgrade options sorted by what has failed and what is only aging, with drip proposed for foundations and beds',
+        'Implementation, cleanup, and zone testing so spray stays on turf and off walks, drives, and the street',
         'Walkthrough, seasonal schedule, and 3-year new-install warranty if a new system is installed'
       ]}
       faqs={[
         {
-          question: 'Do I need HOA or city approval for sprinkler or drainage work in The Highlands?',
+          question: 'Which part of The Highlands does this page cover?',
           answer:
-            'Yes, plan on both when the work is visible — and confirm which HOA actually reviews your lot. Neighborhoods 1, 2, 5, 6, 7, and 9 use The Highlands at Trophy Club HOA (Principal Management Group / TownSq architecture requests). Abbey Moor is Neighborhood 8. Turnberry covers Neighborhoods 3 and 4. The Town of Trophy Club charges an $85 irrigation permit for new or expanded systems and expects a backflow test; the Permit Department is at 1 Trophy Wood Drive (682-237-2917, permitting@trophyclub.org). Ordinary head and pipe repairs that stay inside the existing layout usually do not need a new town permit, but we still describe the visible scope before work starts. A licensed irrigator (we are LI22462) should design or alter the system. Dig Tess (811) locates public lines; the town does not mark private property. We do not file town or HOA applications for you unless that is arranged separately.'
+            'It covers the Highlands PID area of Trophy Club in ZIP 76262, which the town splits into three associations: The Highlands at Trophy Club for Neighborhoods 1, 2, 5, 6, 7, and 9, Abbey Moor for Neighborhood 8, and Turnberry for Neighborhoods 3 and 4. The streets we checked are Trophy Club Drive, Parkview Drive, Village Trail, Highlands Drive, Alisa Lane, Glasgow Drive, Carrick Drive, Earl Drive, Nottingham Drive, Sherwood Drive, and Exeter Drive. For Hogan’s Glen, The Lakes, and Old Town, see their own pages from the Trophy Club hub.'
         },
         {
-          question: 'How should we water The Highlands clay, shade, and school-corridor lots?',
+          question: 'Which days can I water in The Highlands?',
           answer:
-            'Use cycle-and-soak on clay, separate shade versus sun times, and drip at foundation beds. Parkview-facing turf often belongs on a shorter throw or drip, not a long rotor cycle copied from a backyard or from Independence Park. Confirm the current TCMUD Stage 1 notice before you pick days — even Wednesday/Saturday, odd Thursday/Sunday, no 10 a.m.–6 p.m. spray, Monday off. Drip and soaker hoses may run any day except Monday. We do not copy a PID commons Tuesday/Friday clock or a Hogan’s Glen gated guess onto a Highlands house meter. Do not copy Samuel Beck, Lakeview, or Medlin civic irrigation onto a house controller.'
+            'Trophy Club MUD publishes a year-round schedule. Addresses ending in an even digit water Wednesday and Saturday, and odd digits water Thursday and Sunday. Commercial accounts water Tuesday and Friday. No one waters on Monday, and sprinkler watering is not allowed between 10 a.m. and 6 p.m. Soaker hoses and drip irrigation may run any day except Monday, and a hand-held hose or bucket may be used at any time. The town also adopted its own conservation and drought plan for residents inside the PID in April 2014, so confirm the current notice from the water district or the town if your bill or a mailer says otherwise.'
         },
         {
-          question: 'What do repairs vs drip vs drainage typically cost here?',
+          question: 'Do I need a permit for sprinkler work in The Highlands?',
           answer:
-            'Sibling neighborhood pages use these typical ranges: irrigation repair $180–$500, drip conversion or expansion $400–$1,400, and drainage planning and install $1,900–$7,500. Clay, access, existing pipe condition, lot size (PID lot types range from about 3,000 to 12,000 square feet), HOA appearance rules, MUD pressure, and grade toward Parkview or trail edges change price. An on-site quote is required; these figures are planning ranges, not a bid.'
+            'The Town of Trophy Club lists irrigation among the permit applications it takes, and a new or expanded system should be checked with the permit desk at Town Hall, 1 Trophy Wood Drive, before work starts. Replacing a head, a valve, or a section of pipe inside an existing layout does not usually change the permitted scope. Visible changes can also need approval from your association. Call 811 before any digging so public utility lines are marked. We do not file permit or association paperwork unless that is agreed in writing.'
         },
         {
-          question: 'How fast can a leak or dry zone be diagnosed in The Highlands?',
+          question: 'Why does one side of my lawn stay wet while the other dries out?',
           answer:
-            'Most common head, valve, and controller issues can be diagnosed on the first visit, and many repairs finish the same day when standard parts are on the truck. HOA notice, wiring faults, or main-line leaks may need a follow-up. Drainage that needs layout drawings also takes a second trip. Same-week scheduling is typical; active leaks get priority. Parkview school drop-off and Independence Park events can slow truck access — we plan around that corridor instead of treating it like a gated Hogan’s Glen entrance.'
+            'In The Highlands that pattern usually comes from soil and slope. A lot on Branyon or Wilson clay accepts water slowly once it is damp and sheds the rest toward the street, while a lot on Ponder loam or Altoga silty clay takes water faster. Zones that mix sun and shade, or turf and bed, make it worse. We check each zone for matched nozzles, head spacing, and runtime before recommending more water.'
         },
         {
-          question: 'How do you set controllers for The Highlands watering rules here?',
+          question: 'How old is my Highlands sprinkler system, and what usually fails first?',
           answer:
-            'Confirm the current Stage 1 notice on tcmud.org/watering-schedule before you change days. TCMUD assigns two watering days from the last digit of the physical address (even Wednesday and Saturday, odd Thursday and Sunday), bans spray from 10 a.m. to 6 p.m., and keeps Monday off so tanks refill. Commercial and common areas water Tuesday and Friday — that is the PID / park / school-style calendar, not the house-meter calendar. We program start times that match the district notice, add rain and freeze protection where hardware allows, and use cycle-and-soak so clay is not running water toward sidewalks. New sod needs a MUD variance for the first 30 days and still cannot water Monday or between 10 a.m. and 6 p.m. Always confirm the latest district notice before changing days yourself.'
+            'Most Highlands homes were built from about 2010 to 2015, so systems are typically eleven to sixteen years old. The faults we expect at that age are valve diaphragms that no longer seal, rotor gears that stick, nozzles that no longer match their neighbors, and risers cracked by mowers. A first visit usually settles which of those you have, and we replace only what has failed.'
+        },
+        {
+          question: 'Does the PID change how my irrigation is billed or permitted?',
+          answer:
+            'The PID adds an assessment and a monthly utility surcharge, which are billing items from the town and the water district. They do not change how a sprinkler repair is done. What the PID does change is the conservation plan, because the town adopted its own plan for residents inside the district in 2014. If you are unsure which notice applies to your address, ask the water district or the town before you reprogram a controller.'
+        },
+        {
+          question: 'What do repairs, drip, and drainage usually cost?',
+          answer:
+            'Our planning ranges are $180 to $500 for irrigation repair, $400 to $1,400 for drip conversion or expansion, and $1,900 to $7,500 for drainage planning and installation. These are planning ranges and not a bid. Lot size, access, pipe condition, grade, and association rules change the price, and we quote only after walking the property.'
         }
       ]}
       relatedAreas={[
         {
+          name: 'Trophy Club',
+          description: 'The town hub for sprinkler repair, drip, drainage, and the Trophy Club neighborhoods we publish.',
+          link: '/trophy-club'
+        },
+        {
           name: "Hogan's Glen",
-          description:
-            'Gated Indian Creek enclave next to the Hogan championship course — a different HOA, gate, and golf-edge map than the Highlands PID.',
+          description: 'A Trophy Club community with its own association and street layout, covered on its own page.',
           link: '/trophy-club/hogans-glen'
         },
         {
+          name: 'The Lakes of Trophy Club',
+          description: 'A Trophy Club community with its own association and street layout, covered on its own page.',
+          link: '/trophy-club/the-lakes'
+        },
+        {
           name: 'Old Town',
-          description:
-            'Earlier Trophy Club streets closer to the original club development. A different pad and canopy pattern than numbered Highlands neighborhoods.',
-          link: '/trophy-club'
-        },
-        {
-          name: 'Trophy Wood',
-          description:
-            'Town Hall sits at 1 Trophy Wood Drive. Civic and hillside streets here are not a substitute for diagnosing Parkview or Trophy Club Drive.',
-          link: '/trophy-club'
-        },
-        {
-          name: 'Vaquero',
-          description:
-            'Westlake’s guard-gated golf community on former Circle T Ranch land — nearby on 114, not Trophy Club MUD water.',
-          link: '/westlake/vaquero'
+          description: 'The older part of Trophy Club near the country club and Trophy Club Park, covered on its own page.',
+          link: '/trophy-club/old-town'
         },
         {
           name: 'Glenwyck Farms',
-          description:
-            'Westlake wooded lots beside the nature preserve. Similar clay, different city utility and HOA map.',
+          description: 'A Westlake neighborhood near Trophy Club, covered on its own page.',
           link: '/westlake/glenwyck-farms'
         }
       ]}
       popularServices={[
         {
           title: 'Sprinkler Repair',
-          description: 'Head replacement, valve leaks, dry spots, and pressure issues on Highlands PID clay lots.',
+          description: 'Valves, rotors, risers, and nozzles on Highlands systems from the early 2010s.',
           link: '/services/sprinkler-repair'
         },
         {
           title: 'Drip Irrigation',
-          description: 'Foundation and bed drip so brick and stone stop getting soaked by leftover spray on Parkview and Trophy Club Drive fronts.',
+          description: 'Foundation and bed drip for the clay soils around Parkview Drive and Trophy Club Drive.',
           link: '/services/drip-irrigation'
         },
         {
           title: 'Drainage Solutions',
-          description: 'Planning for patio lows, clay saturation, and runoff that moves toward Parkview and trail grade after storms.',
+          description: 'Patio lows, downspouts, and runoff on very slowly permeable Branyon, Navo, and Wilson clay.',
           link: '/services/drainage-solutions'
         }
       ]}
       attractions={[
         {
-          name: 'Town of Trophy Club',
-          url: 'https://www.trophyclub.org/',
+          name: 'Trophy Club MUD watering schedule',
+          url: 'https://www.tcmud.org/watering-schedule',
           description:
-            'Town Hall at 1 Trophy Wood Drive is the official source for agendas, ordinances, PID questions, and permits — and the civic neighbor to the private lots this page is about.'
+            'The district’s assigned days, the 10 a.m. to 6 p.m. restriction, the Monday rule, and the 30-day new-grass variance.'
+        },
+        {
+          name: 'Town of Trophy Club PID page',
+          url: 'https://www.trophyclub.org/361/Public-Improvement-District-PID',
+          description: 'The town’s explanation of Public Improvement District No. 1, which is The Highlands development.'
+        },
+        {
+          name: 'Trophy Club HOA directory',
+          url: 'https://www.trophyclub.org/BusinessDirectoryII.aspx?lngBusinessCategoryID=26',
+          description:
+            'The town’s list that shows which association and management company covers Highlands Neighborhoods 1 through 9.'
         },
         {
           name: 'Independence Park',
           url: 'https://www.trophyclub.org/474/Independence-Park',
           description:
-            'Twenty-three acres on both sides of Parkview. Independence Park West at 501 Parkview sits between Beck Elementary and Medlin Middle. Civic irrigation, not a house-meter substitute.'
+            'A 23-acre town park on both sides of Parkview Drive, with ball fields, courts, and a pathway system. The town community pool is at 500 Parkview Drive.'
         },
         {
-          name: 'Samuel Beck Elementary',
-          url: 'https://beck.nisdtx.org/',
+          name: 'USDA Web Soil Survey',
+          url: 'https://websoilsurvey.nrcs.usda.gov/',
           description:
-            'Northwest ISD campus at 401 Parkview Drive. School-zone traffic is why tilted heads get noticed on Highlands fronts — still not a campus irrigation contract.'
-        },
-        {
-          name: 'Lakeview Elementary',
-          url: 'https://lakeview.nisdtx.org/',
-          description:
-            'Northwest ISD campus at 100 Village Trail. One of the on-site schools the Highlands HOA lists inside the planned development. Civic turf, not a private backyard.'
-        },
-        {
-          name: 'Trophy Club MUD watering schedule',
-          url: 'https://www.tcmud.org/watering-schedule',
-          description:
-            'Stage 1 even/odd days, the 10 a.m.–6 p.m. ban, Monday-off tank refill, and sod-variance rules live on the district site. Civic guidance for MUD customers — not a private-yard substitute.'
+            'The official soil maps and data we used for the street-by-street soil checks on this page. Enter your own address to see your map unit.'
         }
       ]}
       localLivingContent={
         <>
           <p>
-            Daily life in The Highlands is tied to the{' '}
-            <a
-              href="https://www.trophyclub.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Town of Trophy Club
-            </a>{' '}
-            at 1 Trophy Wood Drive, the town&apos;s{' '}
-            <a
-              href="https://www.trophyclub.org/361/Public-Improvement-District-PID"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Public Improvement District
-            </a>{' '}
-            for this planned development, and campuses in{' '}
-            <a
-              href="https://www.trophyclub.org/284/Northwest-Independent-School-District-NI"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Northwest ISD
-            </a>
-            {' '}
-            — including{' '}
-            <a
-              href="https://beck.nisdtx.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Samuel Beck Elementary
-            </a>{' '}
-            at 401 Parkview Drive,{' '}
-            <a
-              href="https://lakeview.nisdtx.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Lakeview Elementary
-            </a>{' '}
-            at 100 Village Trail, and{' '}
-            <a
-              href="https://medlin.nisdtx.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Medlin Middle School
-            </a>{' '}
-            at 601 Parkview Drive. Architecture requests for Neighborhoods 1, 2, 5, 6, 7, and 9 go through{' '}
-            <a
-              href="https://www.thehighlandsattrophyclubhoa.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              The Highlands at Trophy Club HOA
-            </a>
-            ; Abbey Moor and Turnberry keep their own associations. Families use{' '}
-            <a
-              href="https://www.trophyclub.org/474/Independence-Park"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
+            The Highlands is close to its own civic anchors. The town runs{' '}
+            <Ext href="https://www.trophyclub.org/474/Independence-Park" dark>
               Independence Park
-            </a>{' '}
-            on Parkview for sports and play; those civic clocks are not a Highlands house schedule.
+            </Ext>{' '}
+            on both sides of Parkview Drive, and the town community pool is at 500 Parkview Drive. Northwest ISD campuses in
+            the district include{' '}
+            <Ext href="https://beck.nisdtx.org/" dark>
+              Samuel Beck Elementary
+            </Ext>{' '}
+            at 401 Parkview Drive,{' '}
+            <Ext href="https://lakeview.nisdtx.org/" dark>
+              Lakeview Elementary
+            </Ext>{' '}
+            at 100 Village Trail, and{' '}
+            <Ext href="https://medlin.nisdtx.org/" dark>
+              Medlin Middle School
+            </Ext>{' '}
+            at 601 Parkview Drive. Water service and watering rules come from{' '}
+            <Ext href="https://www.tcmud.org/" dark>
+              Trophy Club Municipal Utility District No. 1
+            </Ext>{' '}
+            at 100 Municipal Drive. The district buys wholesale water from the City of Fort Worth and keeps Monday off the
+            schedule so its tanks can refill.
           </p>
           <p>
-            Outdoor watering follows{' '}
-            <a
-              href="https://www.tcmud.org/watering-schedule"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Trophy Club MUD Stage 1
-            </a>{' '}
-            days and the current district notice, plus the town&apos;s{' '}
-            <a
-              href="https://www.trophyclub.org/384/Water-Conservation-Restrictions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
+            Permits and PID questions go to Town Hall at 1 Trophy Wood Drive through the{' '}
+            <Ext href="https://www.trophyclub.org/187/Permitting" dark>
+              town permitting page
+            </Ext>
+            , and the town’s{' '}
+            <Ext href="https://www.trophyclub.org/384/Water-Conservation-Restrictions" dark>
               water conservation page
-            </a>
-            . New or expanded irrigation may go through{' '}
-            <a
-              href="https://www.trophyclub.org/210/When-a-Permit-is-Required"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              When a Permit is Required
-            </a>
-            . Check weekly advice from{' '}
-            <a
-              href="https://waterisawesome.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Water is Awesome
-            </a>
-            . This is The Highlands on Trophy Club MUD and PID No. 1 — not Hogan&apos;s Glen, not Old Town, not Trophy
-            Wood civic streets, and not a Roanoke neighborhood that happens to share the name. Park turf and campus lawns
-            are civic access — not a reason to treat every lot as a sports field or to ignore drip at foundations after
-            storms.
+            </Ext>{' '}
+            explains the plan it adopted for residents inside the PID. If you are choosing between neighborhoods in town, the{' '}
+            <Int href="/trophy-club" dark>
+              Trophy Club hub
+            </Int>{' '}
+            lists every area we cover. For equipment and repair questions, our{' '}
+            <Int href="/services/irrigation-repair" dark>
+              irrigation repair
+            </Int>{' '}
+            and{' '}
+            <Int href="/services/sprinkler-system-check-up" dark>
+              sprinkler system check-up
+            </Int>{' '}
+            pages explain what a visit covers.
           </p>
         </>
       }

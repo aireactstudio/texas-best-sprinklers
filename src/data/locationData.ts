@@ -427,7 +427,7 @@ export const locationData = {
       {
         name: 'The Highlands',
         description:
-          'Irrigation repair, drip conversion, and drainage for Trophy Club Highlands PID lots on Trophy Club Drive, Parkview Drive, and Abbey Moor / Turnberry clay — house even/odd days, not a park or school clock. Click to learn more →',
+          'Sprinkler repair, drip, and drainage for The Highlands in Trophy Club, the 2010s PID district from Parkview Drive and Trophy Club Drive to Alisa Lane, Abbey Moor, and Turnberry, with six different soils. Click to learn more →',
         link: '/trophy-club/the-highlands'
       },
       {
@@ -510,7 +510,7 @@ export const locationData = {
       {
         name: 'Fairway Ranch',
         description:
-          'Sprinkler repair, drip conversion, and drainage for Wilbow’s ~500-home Fairway Ranch lots on Fairway Ranch Parkway, Broadmoor Way, and Highpoint Way — ridge clay next to city-park and greenbelt grade on City of Roanoke water. Click to learn more →',
+          'Sprinkler repair, drip, and drainage for Fairway Ranch in Roanoke, the former Byron Nelson ranch: gravelly soil about a foot deep on Highpoint Way and Fairway Ranch Parkway, clay slopes on Broadmoor Way. Click to learn more →',
         link: '/roanoke/fairway-ranch'
       },
       'The Highlands',
