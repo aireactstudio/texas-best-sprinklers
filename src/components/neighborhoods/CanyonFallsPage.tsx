@@ -2,9 +2,39 @@ import React from 'react';
 import NeighborhoodPageTemplate from '@/components/templates/NeighborhoodPageTemplate';
 import { curatedReviews } from '@/data/curated-reviews';
 
+const fortWorthReview = curatedReviews.find((review) => review.location === 'Fort Worth');
 const kellerReview = curatedReviews.find((review) => review.location === 'Keller');
 const southlakeReview = curatedReviews.find((review) => review.location === 'Southlake');
-const colleyvilleReview = curatedReviews.find((review) => review.location === 'Colleyville');
+
+const curatedReviewItems = [fortWorthReview, kellerReview, southlakeReview]
+  .filter((review): review is NonNullable<typeof review> => Boolean(review))
+  .map((review) => ({
+    reviewer: review.name,
+    location: `${review.location}, TX`,
+    date: review.time,
+    quote: review.content,
+    stars: review.stars
+  }));
+
+const bodyLink =
+  'font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4';
+const darkLink = 'font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4';
+
+function Ext({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
+
+function Int({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
 
 export default function CanyonFallsPage() {
   return (
@@ -13,189 +43,148 @@ export default function CanyonFallsPage() {
       citySlug="argyle"
       neighborhoodName="Canyon Falls"
       canonicalUrl="https://sprinkleranddrains.com/argyle/canyon-falls"
-      pageTitle="Canyon Falls Sprinkler Repair & Drainage in Argyle, TX"
-      metaDescription="Irrigation repair, drip upgrades, and drainage for Canyon Falls in Argyle, TX. Licensed irrigator LI22462. Call (817) 304-7896."
-      heroTitle="Canyon Falls Sprinkler Repair & Drainage"
-      heroDescription="Canyon Falls sits on rolling Denton County clay north of FM 1171, with HOA front lawns, builder-default controllers, and lots that fall toward Graham Branch. We diagnose leaks, split shade versus sun zones, and plan drainage that stays on the pad instead of running toward trails and ponds."
-      introHeading="Slope toward Graham Branch changes how a Canyon Falls lawn should be watered"
+      pageTitle="Canyon Falls Sprinkler Repair, Drip & Drainage in Northlake, Flower Mound & Argyle, TX"
+      metaDescription="Sprinkler repair, drip, and drainage for Canyon Falls on Canyon Falls Drive, Westbridge Drive, and Hickory Falls Drive. Mixed soils and three towns' watering rules. Call (817) 304-7896."
+      heroTitle="Canyon Falls Sprinkler Repair, Drip & Drainage"
+      heroDescription="Canyon Falls is one 1,199-acre community split across Northlake, Flower Mound, and the Town of Argyle’s extraterritorial jurisdiction. A USDA point check on each street found everything from shallow gravelly loam over limestone to cracking Branyon clay, and two neighbors can sit under different town watering days."
+      introHeading="One HOA, three towns’ watering rules, and soil that changes from street to street"
       intro={
         <>
           <p>
-            Canyon Falls is a roughly 1,200-acre master-planned community on the north side of Cross Timbers Road (FM
-            1171), between US 377 and I-35W. The plat crosses Town of Argyle, Town of Northlake, and Flower Mound lines,
-            so a house in Wildwood, Knollwood, Timberland, Huntleigh, Parkdale, or Oak Alley can share the same HOA
-            while sitting under a different city watering rule. Rolling prairie, high bluffs, and the 200-acre Graham
-            Branch Creek Preserve mean many lots are not flat builder pads: turf on the street side bakes, a back
-            corner stays damp under oaks, and leftover spray follows sidewalks and trail easements after a long cycle.
-            Homes are typically large (about 2,700 to 5,000-plus square feet) with builder irrigation that still runs
-            like it is August. SBB Community Management administers the HOA, and front-yard maintenance is part of the
-            assessment — which is why tilted heads, overspray onto walks, and dry strips show up as association
-            appearance issues, not just private lawn complaints.
+            Canyon Falls is a master-planned community by Newland, north of FM 1171 and west of US 377 in Denton County. The
+            developer describes it as 1,199 acres in Northlake, Flower Mound, and Argyle, built around the 200-acre Graham
+            Branch Creek Preserve, about 10 miles of paved trails, and roughly 4 miles of natural trails. Its own address for
+            the Canyon Falls Club is 6950 Canyon Falls Drive. Homes run from about 2,700 to more than 5,000 square feet, the
+            HOA is managed by SBB Community Management, and the community is built in phases, so one block can have a
+            brand-new controller while the next has been running for years. The community is zoned to both Argyle ISD and
+            Northwest ISD. We list it under Argyle because that is how many buyers search for it. The land itself is divided
+            by town, and that division matters more for a sprinkler system than the mailing address does.
           </p>
           <p>
-            Texas Best Sprinklers, Drainage and Lighting services Canyon Falls as part of our{' '}
-            <a href="/argyle" className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4">
-              Argyle
-            </a>{' '}
-            work. We are a licensed irrigator (LI22462). Water may come from the Town of Northlake, the Town of Flower
-            Mound, or Argyle MUD depending on the address, and Upper Trinity Regional Water District guidance is
-            two-day-per-week outdoor watering. Northlake-served even addresses typically water Wednesday and Saturday;
-            odd addresses Thursday and Sunday; no automatic watering Monday or between 10 a.m. and 6 p.m.; handheld,
-            drip, and soaker use is treated differently than spray. We program controllers for the provider that
-            actually bills the meter, follow{' '}
-            <a
-              href="https://utrwd.com/saving-water/save-outdoors/water-less-yall/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              UTRWD outdoor watering advice
-            </a>
-            , and do not claim a count of jobs on Canyon Falls Drive or a named village street. Quotes go through{' '}
-            <a href="/contact" className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4">
-              /contact
-            </a>
-            .
+            The community’s village exhibit, dated February 4, 2021, colors each village by municipality: Town of Northlake,
+            Town of Flower Mound, or Town of Argyle (ETJ). In practice the western villages around Westbridge Drive,
+            Meridian Drive, Parkdale Drive, and Uplands Drive are mapped in OpenStreetMap as Northlake, while the eastern
+            streets along Hickory Falls Drive, Pedernales Falls Drive, and Dolan Falls Drive are mapped as Flower Mound. Those
+            two towns publish different outdoor schedules. Northlake lets even-numbered homes water Wednesday and Saturday and
+            odd-numbered homes Thursday and Sunday. Flower Mound flips that pattern: even-numbered homes water Tuesday and
+            Friday, and odd-numbered homes Wednesday and Saturday. A controller copied from a neighbor one village over can
+            therefore be a day off the rules. Both towns bar automatic sprinklers from 10 a.m. to 6 p.m. Northlake also
+            bans Monday watering. Parts of Canyon Falls fall in Argyle’s extraterritorial jurisdiction, and the Town of Argyle
+            says its own water comes from Argyle Water Supply, which it notes is not part of the Town. For any lot, read the
+            water bill to see who serves the meter, then check that provider’s current notice. Those rules were checked in
+            December 2026 and can change with drought stage.
+          </p>
+          <p>
+            The soil is the second thing that makes one Canyon Falls lot unlike another. We ran a USDA Web Soil Survey point
+            check at one location on each street named here. Westborough Drive, Tanglewood Trail, Barberry Lane, and Misty
+            Meadow Lane returned Somervell gravelly loam, 1 to 5 percent slopes, with limestone bedrock at about 69
+            centimeters, or 27 inches. Parkdale Drive, Uplands Drive, and Little Elm Creek Road returned Medlin-Sanger clay,
+            5 to 15 percent slopes. Meridian Drive returned Sanger clay, 3 to 5 percent slopes, and Slumber Falls Drive and
+            Stonecrest Road returned Sanger clay, 1 to 3 percent slopes. Twistleaf Road and Dolan Falls Drive returned Branyon
+            clay, 1 to 3 percent slopes. Westbridge Drive returned Ponder loam, Big Sky Circle returned Lewisville clay loam,
+            and Canyon Falls Drive at the Flower Mound end returned Altoga silty clay on 5 to 8 percent slopes. Further east,
+            Pedernales Falls Drive and Smoky Oak Trail returned Gasil fine sandy loam, Sycamore Falls Drive returned Wilson
+            clay loam, and Hickory Falls Drive and Lost Falls Drive returned the Birome-Rayex-Aubrey complex, which has
+            bedrock as shallow as about 38 centimeters, or 15 inches, in the Rayex part. Soil maps are not drawn lot by lot,
+            so treat each result as a starting guess that we confirm in the yard.
+          </p>
+          <p>
+            The streets above all appear on that village exhibit, and each one returned in OpenStreetMap through
+            Nominatim as a street at the matching spot inside Canyon Falls. Texas Best Sprinklers, Drainage and Lighting
+            serves Canyon Falls as part of our <Int href="/argyle">Argyle service area</Int>, and we also work in neighboring{' '}
+            <Int href="/northlake">Northlake</Int> and <Int href="/flower-mound">Flower Mound</Int>. We are a licensed
+            irrigator (LI22462). We do not publish a job count for any street. We walk each zone, check pressure and
+            coverage, and quote through <Int href="/contact">our contact page</Int>.
           </p>
         </>
       }
       highlights={[
-        'Lots that fall toward Graham Branch or HOA trails shed a long first cycle. Cycle-and-soak is a layout issue, not extra runtime.',
-        'HOA front-yard maintenance makes tilted heads, misting, and sidewalk overspray a curb-appeal problem as soon as the street view is mowed.',
-        'Shade along preserve oaks stays wet while the FM 1171–facing strip burns if both sides share one zone and one runtime.',
-        'Watering days depend on whether Northlake, Flower Mound, or Argyle MUD serves the meter — one controller template does not fit the whole community.'
+        'The community is split by town. OpenStreetMap files Westbridge Drive, Parkdale Drive, and Meridian Drive under Northlake and Hickory Falls Drive and Pedernales Falls Drive under Flower Mound, and the two towns use different even and odd watering days.',
+        'A one-point-per-street USDA check found Somervell gravelly loam over limestone at about 27 inches on Westborough Drive and Tanglewood Trail, but Branyon clay on Twistleaf Road and Dolan Falls Drive. Those two soils need opposite runtimes.',
+        'Sanger, Medlin, and Branyon clays have a published saturated conductivity near 0.2 to 0.9 micrometers per second, roughly 0.03 to 0.13 inch per hour, so a long cycle on a slope mostly runs off.',
+        'Lots on Hickory Falls Drive and Lost Falls Drive map to the Birome-Rayex-Aubrey complex, with weathered bedrock as shallow as 15 to 31 inches, which limits stake and trench depth.'
       ]}
       serviceFocus={[
-        'Sprinkler repair for broken heads, leaking valves, buried nozzles, and dry bands on HOA-visible front turf and side yards.',
-        'Drip conversion at foundation beds, tree rings, and shade plantings so spray stops hitting mulch, trunks, and brick.',
-        'Controller programming and cycle-and-soak matched to the lot’s water provider, North Texas clay, and 10 a.m.–6 p.m. spray limits.',
-        'Drainage planning for sloped pads, patio pooling, and runoff that follows sidewalks toward preserve trailheads after storms.',
-        'Outdoor lighting repair and additions that keep entries and oaks visible without changing HOA street character.'
+        'Controller programming that starts from the water bill: Northlake days, Flower Mound days, or the provider that serves an Argyle ETJ lot, rather than a single Canyon Falls template.',
+        'Cycle-and-soak schedules matched to the soil under each zone, with short repeated runs on Sanger, Medlin, and Branyon clay and longer runs on the Gasil and Altoga areas.',
+        'Sprinkler repair for clogged nozzles, tilted heads, cracked risers, and stuck valves on large front lawns that face the street.',
+        'Drip conversion for foundation beds, tree rings, and preserve-edge plantings. Flower Mound allows drip at any time, and Northlake allows hand-held watering on any day.',
+        'Drainage planning for slopes, downspout discharge, and low corners where water collects after a storm, including check valves on downhill heads.'
       ]}
       localTips={[
-        'Confirm which utility bills the house before changing watering days. Canyon Falls addresses are not all on the same provider.',
-        'Use shorter cycle-and-soak windows so clay can absorb water instead of sending it to Canyon Falls sidewalks, ponds, or Graham Branch edges.',
-        'Walk zones after mowing. Settling heads on HOA front lawns tilt quickly and stripe the street view the association already maintains.',
-        'Drop summer runtimes when nights cool. UTRWD two-day guidance still assumes you are not running a peak-heat program in October.',
-        'On sloped lots, check the last downhill head. Pressure and drainage there are often why the back corner stays soggy while the front strip looks fine.'
+        'Look at the water bill before you pick days. Even-numbered Northlake homes water Wednesday and Saturday, while even-numbered Flower Mound homes water Tuesday and Friday.',
+        'Tell the controller about the soil, not just the season. On a Branyon or Sanger clay lot, split a cycle into short runs with an hour between them so the clay can take the water.',
+        'On the Somervell lots near Westborough Drive and Tanglewood Trail, remember the root zone is shallow. Short, more frequent cycles keep water from leaving the pad over the limestone.',
+        'Walk the front lawn after mowing. A sunken head or a dry stripe on the street side shows up quickly on a large lot.',
+        'Use drip or a hand-held hose for foundations and new trees. Flower Mound allows drip and hand-held watering at any time, and Northlake allows hand-held watering on any day.',
+        'If a lot sits at the bottom of a slope near the preserve or a pond, check the lowest head first. Pressure and standing water there often explain a soggy corner.'
       ]}
       trustCards={[
         {
-          title: 'HOA curb-appeal compliance',
+          title: 'Three jurisdictions on one HOA',
           description:
-            'Canyon Falls assessments include front-yard landscape maintenance, so street-facing turf is watched. We match head types, straighten risers, and cut overspray so the HOA view stays even without unauthorized layout changes.'
+            'Northlake, Flower Mound, and Argyle’s ETJ all touch Canyon Falls, and the first two publish different watering days. We confirm who serves the meter before we set the clock.'
         },
         {
-          title: 'Water efficiency under Denton County rules',
+          title: 'Soil checked street by street',
           description:
-            'Providers here sit under Upper Trinity two-day outdoor watering. Northlake-served lots typically use even Wednesday/Saturday or odd Thursday/Sunday windows, with no spray 10 a.m.–6 p.m. We set the controller for the meter that actually serves the house.'
+            'USDA point checks returned gravelly loam over rock, cracking clays, loams, and a fine sandy loam within the same community. We use them to choose cycle length and drip placement, then confirm in the yard.'
         },
         {
-          title: 'Clay, slope, and preserve-edge shade',
+          title: 'Front lawns that face the street',
           description:
-            'Rolling Canyon Falls lots combine expansive clay, grade toward Graham Branch, and oak canopy at preserve edges. Long single cycles create runoff; shade pockets stay wet. We rebalance zones instead of just adding minutes.'
+            'Large lots with front lawns that face the street make overspray, tilted heads, and dry arcs noticeable. We match nozzles and trim arcs so spray stays on turf.'
         },
         {
-          title: 'Drip, smart controllers, and storm drainage',
+          title: 'Slope and preserve edges',
           description:
-            'Foundation drip, pressure-regulated heads, and seasonal programs help large builder lots. After heavy rain we look at patio lows and downspout discharge so irrigation is not fighting water headed toward HOA trails or fishing ponds.'
+            'Lots near Graham Branch Creek Preserve, the trails, and the fishing ponds often drain toward them. We check for runoff, check valves, and shade pockets that need their own zone.'
         }
       ]}
-      reviews={[
-        kellerReview
-          ? {
-              reviewer: kellerReview.name,
-              location: 'Keller, TX',
-              date: kellerReview.time,
-              quote: kellerReview.content,
-              stars: kellerReview.stars
-            }
-          : {
-              reviewer: 'David Rodriguez',
-              location: 'Keller, TX',
-              date: '1 month ago',
-              quote:
-                'I partner with Texas Best Sprinklers on all my client projects. Their attention to detail and technical expertise ensures landscape designs have the right irrigation support.',
-              stars: 5
-            },
-        southlakeReview
-          ? {
-              reviewer: southlakeReview.name,
-              location: 'Southlake, TX',
-              date: southlakeReview.time,
-              quote: southlakeReview.content,
-              stars: southlakeReview.stars
-            }
-          : {
-              reviewer: 'Jennifer Martinez',
-              location: 'Southlake, TX',
-              date: '2 months ago',
-              quote:
-                'We had Texas Best Sprinklers install a complete irrigation system for our new landscaping. The team was professional, efficient, and the quality of work was outstanding.',
-              stars: 5
-            },
-        colleyvilleReview
-          ? {
-              reviewer: colleyvilleReview.name,
-              location: 'Colleyville, TX',
-              date: colleyvilleReview.time,
-              quote: colleyvilleReview.content,
-              stars: colleyvilleReview.stars
-            }
-          : {
-              reviewer: 'Robert Johnson',
-              location: 'Colleyville, TX',
-              date: '4 months ago',
-              quote:
-                'They diagnosed the problem quickly and had it fixed the same day. The technician showed me how to program the controller for water conservation.',
-              stars: 5
-            }
-      ]}
+      includeReviewSchema={false}
+      reviews={curatedReviewItems}
       gallery={[
         {
           src: '/assets/images/optimized/Sprinkler-Repair.png',
-          alt: 'Sprinkler system work on a North Texas residential lawn',
-          caption: 'Zone repair and nozzle matching — nearby DFW, not a claimed Canyon Falls street photo'
+          alt: 'Sprinkler zone repair and nozzle matching on a North Texas lawn',
+          caption: 'Zone repair and nozzle matching, nearby DFW project photo, not a named Canyon Falls street'
         },
         {
           src: '/assets/images/optimized/drainage/3249.webp',
-          alt: 'Drainage work on a Texas Best Sprinklers project in North Texas',
-          caption: 'Yard drainage at a low grade — nearby DFW project photo'
+          alt: 'Yard drainage work from a Texas Best Sprinklers North Texas project',
+          caption: 'Drainage at a low grade, nearby DFW project photo, not a named Canyon Falls street'
         },
         {
           src: '/assets/images/optimized/lighting/3419.webp',
-          alt: 'Outdoor lighting on a Texas Best Sprinklers North Texas project',
-          caption: 'Entry and tree lighting — nearby DFW project photo'
+          alt: 'Entry and tree lighting from a Texas Best Sprinklers North Texas project',
+          caption: 'Entry and tree lighting, nearby DFW project photo'
         }
       ]}
-      caseStudy={{
-        heading: 'Featured work for homes like these in Canyon Falls',
-        title: 'A downhill back corner stayed wet while the HOA front strip stayed brown',
-        image: '/assets/images/optimized/Irrigation-Repair.png',
-        imageAlt: 'Irrigation diagnostic and repair work on a North Texas residential system',
-        locationNote: 'Composite of typical Argyle-area / nearby DFW service — not a named Canyon Falls village street.',
-        body: 'A common call on Canyon Falls’ sloped builder lots looks like this: the controller is still on one long summer cycle, the last downhill heads mist or dump onto clay, and the HOA-visible front strip stays tan because water never soaks in before it leaves the pad. Shade at a preserve-edge oak holds moisture against the slab, then leftover irrigation and downspout water follow the sidewalk toward a trail or pond. We map zones, check static and operating pressure, match nozzles so throw and precipitation line up, and move foundation and tree watering onto drip where spray was hitting trunks and brick. Controller runtimes split into cycle-and-soak windows that fit the lot’s actual water provider — Northlake, Flower Mound, or Argyle MUD — not a generic DFW template. If the low pad is irrigation plus stormwater, we talk through drainage options instead of pretending more spray will dry it out. No invented pipe footage — the right scope comes from walking the lot.'
-      }}
       considerations={[
         {
-          title: 'Canyon Falls clay and cycle-and-soak',
+          title: 'Somervell gravelly loam on Westborough Drive, Tanglewood Trail, and Barberry Lane',
           description:
-            'Expansive North Texas clay on Canyon Falls lots often rejects a long first cycle. Shorter repeats let water move into the root zone instead of sliding toward sidewalks, fishing ponds, and Graham Branch trail edges.'
+            'Each of these streets returned Somervell gravelly loam, 1 to 5 percent slopes. The USDA profile lists a lithic bedrock layer at about 69 centimeters, or 27 inches, and a saturated conductivity of about 7 to 9 micrometers per second in the soil above it. That is a shallow root zone that drains quickly and sheds water along the grade. We water in shorter, more frequent cycles and warn you when a trench or stake hits rock.'
         },
         {
-          title: 'Heat, ET, and Canyon Falls controller schedules',
+          title: 'Medlin-Sanger clay on Parkdale Drive, Uplands Drive, and Little Elm Creek Road',
           description:
-            'Denton County summers push evapotranspiration hard. We set seasonal programs around the meter’s two-day window and point homeowners to UTRWD outdoor guidance so Canyon Falls systems are not stuck on a peak-heat runtime in cooler months.'
+            'The Medlin-Sanger map unit on 5 to 15 percent slopes is a Vertisol-type clay with very high runoff and a saturated conductivity of about 0.2 micrometers per second, or roughly 0.03 inch per hour. When the clay is dry it cracks and swallows the first minutes of a cycle, and once it is wet it takes water very slowly. A single long run on a slope mostly leaves the lot, so we split cycles and leave a soak gap.'
         },
         {
-          title: 'HOA head and nozzle appearance in Canyon Falls',
+          title: 'Sanger and Branyon clay on Meridian Drive, Slumber Falls Drive, Twistleaf Road, and Dolan Falls Drive',
           description:
-            'Front lawns are association-maintained and highly visible from Canyon Falls Drive and village streets. Matched precipitation, pressure regulation, and clean head alignment keep the landscape looking intentional without changing the approved layout.'
+            'Meridian Drive, Slumber Falls Drive, and Stonecrest Road returned Sanger clay, and Twistleaf Road and Dolan Falls Drive returned Branyon clay. The USDA lists Branyon with a linear extensibility near 13 percent, which is a high shrink-swell rating, so soil movement can stress risers, valve boxes, and lateral pipe as the ground wets and dries. Drip at the foundation and a controller that avoids long wet-dry swings are the usual answers.'
         },
         {
-          title: 'Slope, shade, and preserve drainage on Canyon Falls lots',
+          title: 'Loams and silty clay near Westbridge Drive, Big Sky Circle, and the Flower Mound end of Canyon Falls Drive',
           description:
-            'Lots that fall toward Graham Branch or HOA trails need check valves on downhill heads and, where water stands after storms, a drainage plan that respects existing landscape character. Oaks at preserve edges create shade pockets next to full-sun turf that should not share one runtime.'
+            'Westbridge Drive returned Ponder loam, Big Sky Circle returned Lewisville clay loam, and Canyon Falls Drive near the Flower Mound line returned Altoga silty clay on 5 to 8 percent slopes. These soils take water faster than the clays, with saturated conductivity in the range of about 1 to 9 micrometers per second in the USDA profiles. The Altoga slope still sheds a long cycle, so cycle-and-soak applies even though the soil is more open.'
+        },
+        {
+          title: 'Gasil, Wilson, and the Birome-Rayex-Aubrey complex in the east villages',
+          description:
+            'Pedernales Falls Drive and Smoky Oak Trail returned Gasil fine sandy loam, which drains faster than the clay villages. Sycamore Falls Drive returned Wilson clay loam. Hickory Falls Drive and Lost Falls Drive returned the Birome-Rayex-Aubrey complex on 2 to 15 percent slopes, with weathered bedrock at about 38 to 79 centimeters depending on the component. Two lots on the same street can need different runtimes.'
         }
       ]}
       pricing={[
@@ -204,202 +193,170 @@ export default function CanyonFallsPage() {
         { label: 'Drainage planning and install', range: '$1,900–$7,500' }
       ]}
       processSteps={[
-        'Canyon Falls site assessment and issue mapping',
-        'Flow, pressure, and runtime diagnosis',
-        'Repair and upgrade recommendations with HOA front-yard appearance in mind',
-        'Implementation, cleanup, and zone testing',
+        'Canyon Falls site assessment: which town or utility serves the meter, slope, sun and shade, and what shows from the street',
+        'Pressure, flow, and zone-by-zone coverage tests, with the controller checked against the right town’s even and odd schedule',
+        'Repair and upgrade options sorted by what has failed and what is only aging, with drip proposed for foundations, beds, and trees',
+        'Implementation, cleanup, and zone testing so spray stays on turf and off walks, drives, and trails',
         'Walkthrough, seasonal schedule, and 3-year new-install warranty if a new system is installed'
       ]}
       faqs={[
         {
-          question: 'Do I need HOA or city approval for sprinkler or drainage work in Canyon Falls?',
+          question: 'Which watering days apply in Canyon Falls?',
           answer:
-            'Irrigation repairs that replace heads, valves, or controller settings usually stay within the existing layout. Drainage that changes grading, visible piping, or trail-adjacent edges, and lighting that alters the street view, may need Canyon Falls HOA (SBB Community Management) architectural review and, for some drainage work, guidance from the town that actually governs the lot — Argyle, Northlake, or Flower Mound. Ordinary head and pipe repairs usually do not need a new irrigation permit; a new system might. We describe the visible scope before work starts so you can check association rules. We do not file HOA applications for you unless that is arranged separately.'
+            'It depends on who serves the water meter. Under the Town of Northlake schedule, even-numbered addresses water Wednesday and Saturday and odd-numbered addresses Thursday and Sunday, with no Monday watering. Under the Town of Flower Mound schedule, even-numbered homes water Tuesday and Friday and odd-numbered homes Wednesday and Saturday, while HOA lots, common areas, commercial properties, and multi-family properties use Monday and Thursday. Both towns prohibit automatic sprinklers from 10 a.m. to 6 p.m. Lots in the Argyle ETJ pieces should confirm their provider from the bill. The Town of Argyle says its water comes from Argyle Water Supply, which is not part of the Town. These are the rules published in December 2026 and they can change with drought stage.'
         },
         {
-          question: 'How should we water Canyon Falls clay, shade, and sloped lots?',
+          question: 'Is Canyon Falls in Argyle, Northlake, or Flower Mound?',
           answer:
-            'Most Canyon Falls yards need cycle-and-soak on turf, separate runtimes for preserve-edge shade versus full sun, and drip at foundation beds. Sloped lots often need check valves and pressure regulation so downhill heads do not dump. We set programs around the two-day window for the lot’s water provider, keep automatic spray out of the 10 a.m.–6 p.m. heat, and fine-tune after watching how clay absorbs on your pad.'
+            'All three. The developer describes the community as 1,199 acres in Northlake, Flower Mound, and Argyle, and the 2021 village exhibit marks each village as Northlake, Flower Mound, or Argyle ETJ. The Canyon Falls Club lists a Northlake address at 6950 Canyon Falls Drive. We file the page under Argyle because many homeowners search for it that way, but we set each controller for the town and utility that actually serve the house.'
         },
         {
-          question: 'What do repairs vs drip vs drainage typically cost here?',
+          question: 'What soil should I expect on my lot?',
           answer:
-            'Sibling neighborhood pages use these typical ranges: irrigation repair $180–$500, drip conversion or expansion $400–$1,400, and drainage planning and install $1,900–$7,500. Clay, access, existing pipe condition, lot slope toward Graham Branch, and HOA front-yard constraints change price. An on-site quote is required; these figures are planning ranges, not a bid.'
+            'Our USDA point checks found gravelly loam over limestone near Westborough Drive and Tanglewood Trail, Medlin-Sanger and Sanger clay near Parkdale Drive and Meridian Drive, Branyon clay near Twistleaf Road and Dolan Falls Drive, loam and silty clay near Westbridge Drive and Canyon Falls Drive, and Gasil fine sandy loam near Pedernales Falls Drive. That is one point per street. Grading during construction can also change the surface, so we check a lot in person before we set cycle lengths.'
         },
         {
-          question: 'How fast can a leak or dry zone be diagnosed in Canyon Falls?',
+          question: 'Do I need HOA or town approval for sprinkler or drainage work?',
           answer:
-            'Most common head, valve, and controller issues can be diagnosed on the first visit, and many repairs finish the same day when standard parts are on the truck. Wiring faults, main-line leaks, or drainage that needs layout drawings may need a follow-up. Same-week scheduling is typical; active leaks get priority.'
+            'Replacing heads, valves, or controller settings usually stays inside the approved layout. Drainage that changes grading, adds visible piping, or reaches the trail and pond edges, and lighting that changes the street view, may need review from the HOA, managed by SBB Community Management, and sometimes guidance from the town that governs the lot. A new system may also need a permit and a backflow device. We describe the visible scope before work starts so you can check association rules, and we do not file HOA applications unless that is arranged separately.'
         },
         {
-          question: 'How do you set controllers for local watering rules?',
+          question: 'Why does one part of my lawn flood while the rest stays dry?',
           answer:
-            'First we confirm whether Northlake, Flower Mound, or Argyle MUD serves the meter. Northlake-served even addresses typically water Wednesday and Saturday; odd addresses Thursday and Sunday; no automatic watering Monday or between 10 a.m. and 6 p.m. Upper Trinity asks the region to stay on two days per week. We program start times that fit current provider rules, add rain and freeze protection where hardware allows, and use cycle-and-soak so clay is not running water into the street. Always confirm the latest town or MUD notice before changing days yourself.'
+            'On clay slopes, water moves downhill faster than it soaks in, so the high strip dries while the low corner collects the runoff. On the gravelly loam lots, a thin root zone dries out between cycles. The usual fixes are shorter cycles with a soak gap, nozzles matched so each head applies a similar depth, check valves on the downhill heads, and separate zones for shade and full sun.'
+        },
+        {
+          question: 'What do repairs, drip, and drainage usually cost?',
+          answer:
+            'Our planning ranges are $180 to $500 for irrigation repair, $400 to $1,400 for drip conversion or expansion, and $1,900 to $7,500 for drainage planning and installation. These are planning ranges and not a bid. Slope, soil, access, and pipe condition change the price, so an on-site quote is required.'
+        },
+        {
+          question: 'How fast can a leak or dry zone be diagnosed?',
+          answer:
+            'Most head, valve, and controller problems can be diagnosed on the first visit, and many are fixed the same day if standard parts are on the truck. Wiring faults, main-line leaks, and drainage that needs a layout may take a follow-up visit. Active leaks get priority.'
         }
       ]}
       relatedAreas={[
         {
-          name: 'Argyle Meadows',
-          description: 'Sprinkler repair, irrigation tuning, and drainage planning for nearby Argyle homes and landscape beds.',
-          link: '/argyle/argyle-meadows'
+          name: 'Argyle',
+          description: 'The Argyle hub for sprinkler repair, drip, drainage, and every Argyle neighborhood we publish.',
+          link: '/argyle'
         },
         {
           name: 'Harvest',
-          description: 'Irrigation and drainage support for growing landscape areas in the Argyle / Northlake corridor.',
-          link: '/argyle'
+          description: 'A neighboring Argyle and Northlake community with its own soil and watering questions.',
+          link: '/argyle/harvest'
         },
         {
-          name: 'Cross Oaks',
-          description: 'Coverage troubleshooting and water-efficient irrigation support near Argyle Meadows and Canyon Falls.',
-          link: '/argyle'
+          name: 'Argyle Meadows',
+          description: 'Established Argyle homes where the same Denton County clay meets older irrigation systems.',
+          link: '/argyle/argyle-meadows'
         },
         {
           name: '5T Ranch',
-          description: 'Sprinkler repair and seasonal controller tuning for nearby Argyle-area properties.',
-          link: '/argyle'
+          description: 'A nearby Argyle community with its own lot sizes and irrigation needs.',
+          link: '/argyle/5t-ranch'
+        },
+        {
+          name: 'Pecan Square',
+          description: 'A Northlake community that shares the Town of Northlake watering schedule.',
+          link: '/northlake/pecan-square'
         }
       ]}
       popularServices={[
         {
           title: 'Sprinkler Repair',
-          description:
-            'Head replacement, valve leaks, dry spots, and pressure issues on HOA front lawns and sloped builder systems.',
+          description: 'Head replacement, valve leaks, dry arcs, and pressure problems on large front lawns.',
           link: '/services/sprinkler-repair'
         },
         {
           title: 'Drip Irrigation',
-          description: 'Foundation-bed and tree-ring drip so spray stops soaking mulch, brick, and preserve-edge oaks.',
+          description: 'Foundation-bed and tree-ring drip for cracking clay and preserve-edge plantings.',
           link: '/services/drip-irrigation'
         },
         {
           title: 'Drainage Solutions',
-          description: 'Planning for patio lows, clay saturation, and runoff that moves toward trails, ponds, and Graham Branch.',
+          description: 'Slope and downspout drainage for lots that shed water toward trails and ponds.',
           link: '/services/drainage-solutions'
         }
       ]}
       attractions={[
         {
-          name: 'Canyon Falls Community & Graham Branch Preserve',
+          name: 'Canyon Falls community and Graham Branch Creek Preserve',
           url: 'https://www.canyonfallstx.com/community/',
           description:
-            'The master-planned amenities — Canyon Falls Club at 6950 Canyon Falls Drive, pools, splash pad, Pooch Park, hay barn, and the 200-acre Graham Branch Creek Preserve — sit on the same rolling clay that sheds a long watering cycle toward trails and ponds.'
+            'The developer lists a 200-acre preserve, about 10 miles of paved trails, catch-and-release fishing ponds, a splash pad, a dog park, and a historic hay barn. These are the HOA amenities that border many lots.'
         },
         {
-          name: 'Unity Park',
-          url: 'https://www.argyletx.com/138/Unity-Park',
+          name: 'Canyon Falls community association',
+          url: 'https://www.canyonfallscommunity.com/',
           description:
-            'Argyle’s sports hub at 135 Crawford Road, with baseball fields, soccer, and a 1.25-mile path along a creek. A town park, not a reason to ignore lot-level drainage on a Canyon Falls pad.'
-        },
-        {
-          name: 'Argyle Public Parks',
-          url: 'https://www.argyletx.com/408/Public-Parks',
-          description:
-            'Town listings for public parks and trails. Useful context for how Argyle talks about trees, clay, and open space — different from HOA common area inside Canyon Falls.'
+            'The resident site run with SBB Community Management, the HOA manager listed by the developer. Check it before changing visible landscape or drainage features.'
         },
         {
           name: 'Argyle Independent School District',
           url: 'https://www.argyleisd.com/',
           description:
-            'Several Canyon Falls villages zone to Argyle ISD, including Argyle South Elementary, Argyle Middle, and Argyle High School at 6601 Canyon Falls Drive. Other villages zone to Northwest ISD — confirm by address.'
+            'The developer says part of Canyon Falls is zoned to Argyle ISD. Confirm your address, since attendance zones can change.'
         },
         {
-          name: 'Liberty Christian School',
-          url: 'https://www.libertychristian.com/',
+          name: 'Northwest Independent School District',
+          url: 'https://www.nisdtx.org/',
           description:
-            'A nearby Argyle campus on US 377. School-year traffic on 377 and FM 1171 is part of daily life for Canyon Falls families heading in and out of the community.'
+            'The other district that serves Canyon Falls villages. Zoning is by address.'
         }
       ]}
       localLivingContent={
         <>
           <p>
-            Daily life around Canyon Falls is tied to the{' '}
-            <a
-              href="https://argyletx.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Town of Argyle
-            </a>
-            , campuses in the{' '}
-            <a
-              href="https://www.argyleisd.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Argyle Independent School District
-            </a>
-            , and — for some villages —{' '}
-            <a
-              href="https://www.nisdtx.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Northwest ISD
-            </a>
-            . Families use{' '}
-            <a
-              href="https://www.argyletx.com/408/Public-Parks"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Argyle public parks
-            </a>{' '}
-            and{' '}
-            <a
-              href="https://www.argyletx.com/138/Unity-Park"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Unity Park
-            </a>
-            , plus HOA trails listed by the{' '}
-            <a
-              href="https://www.canyonfallstx.com/community/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Canyon Falls community
-            </a>
-            . That mix of town parks and HOA front lawns is why overspray onto walks and uneven street turf gets noticed quickly.
+            Start with the water bill, because the schedule follows the provider. The{' '}
+            <Ext href="https://town.northlake.tx.us/292/Water-Stage" dark>
+              Town of Northlake water conservation page
+            </Ext>{' '}
+            and the{' '}
+            <Ext href="https://www.flowermound.gov/621/Water-Conservation" dark>
+              Town of Flower Mound water conservation page
+            </Ext>{' '}
+            publish the current days, and the Town of Argyle’s{' '}
+            <Ext href="https://www.argyletx.com/228/Utility-Providers/" dark>
+              utility providers page
+            </Ext>{' '}
+            names Argyle Water Supply for water in the Town. The{' '}
+            <Ext href="https://utrwd.com/saving-water/save-outdoors/water-less-yall/" dark>
+              Upper Trinity Regional Water District
+            </Ext>{' '}
+            adds regional advice such as cycle-and-soak runs of 5 to 6 minutes with an hour between them, and{' '}
+            <Ext href="https://waterisawesome.com/" dark>
+              Water is Awesome
+            </Ext>{' '}
+            publishes weekly guidance on how much to apply.
           </p>
           <p>
-            Outdoor watering here follows Denton County supply reality, not a Tarrant-only template. Confirm the schedule
-            with your provider —{' '}
-            <a
-              href="https://town.northlake.tx.us/292/Water-Stage"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Town of Northlake watering stages
-            </a>
-            , the Town of Flower Mound, or Argyle MUD — and regional two-day guidance from the{' '}
-            <a
-              href="https://utrwd.com/saving-water/save-outdoors/water-less-yall/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Upper Trinity Regional Water District
-            </a>
-            . Weekly ET context from{' '}
-            <a
-              href="https://waterisawesome.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Water is Awesome
-            </a>{' '}
-            is still useful for how much to apply, even when your legal watering days come from a Denton County utility.
-            Graham Branch trails and fishing ponds are HOA amenities, not a reason to ignore lot-level irrigation, drip
-            at foundations, or drainage after storms.
+            For the community itself, the{' '}
+            <Ext href="https://www.canyonfallstx.com/community/" dark>
+              Canyon Falls community page
+            </Ext>{' '}
+            lists the preserve, trails, and amenities, and the{' '}
+            <Ext href="https://www.canyonfallstx.com/community/faq/" dark>
+              developer’s FAQ
+            </Ext>{' '}
+            explains the school districts and the HOA manager. If you are comparing areas, the{' '}
+            <Int href="/argyle" dark>
+              Argyle hub
+            </Int>{' '}
+            lists every neighborhood we cover nearby, and our{' '}
+            <Int href="/services/sprinkler-repair" dark>
+              sprinkler repair
+            </Int>
+            ,{' '}
+            <Int href="/services/drip-irrigation" dark>
+              drip irrigation
+            </Int>
+            , and{' '}
+            <Int href="/services/yard-drainage-systems" dark>
+              yard drainage
+            </Int>{' '}
+            pages explain what a visit covers.
           </p>
         </>
       }

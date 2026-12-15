@@ -3,9 +3,9 @@ import { pageMetadata } from '@/lib/seo';
 import DowntownWeatherfordPage from '@/components/neighborhoods/DowntownWeatherfordPage';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Downtown Weatherford Sprinkler Repair & Drainage | Weatherford, TX | Texas Best Sprinklers',
+  title: 'Historic Downtown Weatherford Sprinkler Repair, Drip & Drainage | Weatherford, TX | Texas Best Sprinklers',
   description:
-    'Irrigation repair, drip upgrades, and drainage for Downtown Weatherford in Weatherford, TX. Licensed irrigator LI22462. Call (817) 304-7896.',
+    'Sprinkler repair, drip, and drainage around the Parker County courthouse square in Weatherford, TX, from Palo Pinto Street to West Lee Avenue. Sandy loam over clay. Call (817) 304-7896.',
   path: '/weatherford/downtown',
   image: 'sprinkler',
 });
