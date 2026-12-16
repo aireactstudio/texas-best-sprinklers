@@ -4,7 +4,37 @@ import { curatedReviews } from '@/data/curated-reviews';
 
 const fortWorthReview = curatedReviews.find((review) => review.location === 'Fort Worth');
 const kellerReview = curatedReviews.find((review) => review.location === 'Keller');
-const arlingtonReview = curatedReviews.find((review) => review.location === 'Arlington');
+const southlakeReview = curatedReviews.find((review) => review.location === 'Southlake');
+
+const curatedReviewItems = [fortWorthReview, kellerReview, southlakeReview]
+  .filter((review): review is NonNullable<typeof review> => Boolean(review))
+  .map((review) => ({
+    reviewer: review.name,
+    location: `${review.location}, TX`,
+    date: review.time,
+    quote: review.content,
+    stars: review.stars
+  }));
+
+const bodyLink =
+  'font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4';
+const darkLink = 'font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4';
+
+function Ext({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
+
+function Int({ href, dark = false, children }: { href: string; dark?: boolean; children: React.ReactNode }) {
+  return (
+    <a href={href} className={dark ? darkLink : bodyLink}>
+      {children}
+    </a>
+  );
+}
 
 export default function DowntownWeatherfordPage() {
   return (
@@ -13,191 +43,142 @@ export default function DowntownWeatherfordPage() {
       citySlug="weatherford"
       neighborhoodName="Downtown Weatherford"
       canonicalUrl="https://sprinkleranddrains.com/weatherford/downtown"
-      pageTitle="Downtown Weatherford Sprinkler Repair & Drainage in Weatherford, TX"
-      metaDescription="Irrigation repair, drip upgrades, and drainage for Downtown Weatherford lots around the Parker County Courthouse square. Licensed irrigator LI22462. Call (817) 304-7896."
-      heroTitle="Downtown Weatherford Sprinkler Repair & Drainage"
-      heroDescription="Downtown Weatherford is the courthouse-square district in ZIP 76086 — storefronts on the square and compact historic lots a block off South Main — not a Hudson Oaks HOA plat and not rural well acreage west of town. Clay, mature shade, and Town Creek grades need cycle-and-soak irrigation, drip at brick foundations, and drainage that stays on the lot."
-      introHeading="Courthouse-square clay and shade need a different clock than an Aledo acre"
+      pageTitle="Historic Downtown Weatherford Sprinkler Repair, Drip & Drainage in Weatherford, TX"
+      metaDescription="Sprinkler repair, drip, and drainage around the Parker County courthouse square in Weatherford, TX, from Palo Pinto Street to West Lee Avenue. Sandy loam over clay. Call (817) 304-7896."
+      heroTitle="Downtown Weatherford Sprinkler Repair, Drip & Drainage"
+      heroDescription="Downtown Weatherford is the National Register historic district around the 1886 Parker County courthouse. Federal soil data shows sandy loam over a tighter clay layer under much of it, plus pavement and storefronts, so irrigation here is about fast-drying turf, hard surfaces, and a creek corridor close by."
+      introHeading="Sandy topsoil, a clay layer below it, and pavement on every side"
       intro={
         <>
           <p>
-            Downtown Weatherford is the original Parker County seat around the limestone courthouse at 1 Courthouse Square.
-            City Hall sits at 303 Palo Pinto Street. The streets that actually ring the square are Palo Pinto Street, York
-            Avenue, Church Street, Waco Street, and Main Street. One block off the square, South Main, North Main, West
-            Church, and West Lee hold brick bungalows, early-twentieth-century houses, and a few commercial courtyards on
-            compact clay pads. That mix is the irrigation problem: a controller that treats a storefront planter like a
-            quarter-acre lawn will soak the sidewalk on York while a shaded South Main side yard stays brown. Mature pecans
-            and oaks throw deep shade next to west-facing turf that bakes against courthouse-square pavement. Town Creek
-            already carries stormwater south toward Holland Lake Park at 1419 Holland Lake Road. Extra spray just adds
-            runoff toward Santa Fe Drive, Jack Borden Way, and the trail corridor. Realtor pages sometimes lump this district
-            with Hudson Oaks or Aledo. This page is the courthouse-square and near-square residential blocks only.
+            Downtown Weatherford is built around the Parker County courthouse at 1 Courthouse Square. The county says the
+            1886 building was designed by architect W. C. Dodson, and the City of Weatherford’s offices sit nearby at 303
+            Palo Pinto Street. The National Park Service record for the Weatherford Downtown Historic District describes it
+            as roughly bounded by Waco, Water, Walnut, and Lee Streets and lists periods of significance from the 1850s into
+            the 1940s. The streets we use as reference points are Palo Pinto Street, York Avenue, West Church Street, East
+            Church Street, North Waco Street, South Waco Street, North Main Street, South Main Street, West Lee Avenue, East
+            Lee Avenue, West Water Street, East Water Street, North Walnut Street, South Walnut Street, North Alamo Street,
+            South Alamo Street, North Elm Street, South Elm Street, West Oak Street, West Columbia Street, and Austin Avenue.
+            Santa Fe Drive and Jack Borden Way run along the eastern side. Each one returned in OpenStreetMap through
+            Nominatim as a street in Weatherford.
           </p>
           <p>
-            Texas Best Sprinklers, Drainage and Lighting services Downtown Weatherford as part of our Weatherford and Parker
-            County work. We are a licensed irrigator (LI22462). Weatherford Municipal Utilities updated its Water
-            Conservation and Drought Contingency Plan on April 9, 2024, and kept a year-round outdoor watering schedule:
-            no sprinkler irrigation Monday; residential even addresses Wednesday and Saturday; odd addresses Thursday and
-            Sunday; apartments, businesses, churches, parks, and other non-residential meters Tuesday and Friday; and no
-            outdoor watering with sprinklers between 10 a.m. and 6 p.m. any day. Foundation soaker or drip within 24 inches
-            of the slab may run up to two hours without spraying above ground. Most downtown listings show no HOA, so the
-            house or shop controller is the only clock on the lot. We program that clock for the current city notice and
-            follow{' '}
-            <a
-              href="https://waterisawesome.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
-            >
-              Water is Awesome
-            </a>{' '}
-            weekly advice instead of leaving a peak-summer runtime into fall. We do not claim a count of jobs on Palo Pinto
-            Street or South Main, and we do not treat Chandor Gardens or courthouse-square civic irrigation as a substitute
-            for diagnosing a private yard. We walk zones, keep spray off walks, and quote through{' '}
-            <a href="/contact" className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4">
-              /contact
-            </a>
-            .
+            What sits under those streets is not the heavy clay many people assume for Parker County. A USDA Web Soil Survey
+            point check on each street returned sandy soils over a firmer layer. York Avenue, West Church Street, East Church
+            Street, North Waco Street, North Main Street, South Walnut Street, North Elm Street, and Austin Avenue all
+            returned Windthorst-Urban land complex, 2 to 8 percent slopes. The Windthorst surface is a very fine sandy loam
+            about 25 centimeters, or 10 inches, deep, and below it is sandy clay with about 38 percent clay and a saturated
+            conductivity of about 2.7 micrometers per second, against about 28 at the surface. Palo Pinto Street, South Waco
+            Street, East Lee Avenue, West Columbia Street, and East Water Street returned Duffau-Urban land complex, 3 to 8
+            percent slopes, whose loamy fine sand surface runs about 9 inches over sandy clay loam. West Lee Avenue, West
+            Oak Street, North Alamo Street, and South Elm Street returned Venus-Urban land complex, a clay loam, and South
+            Main Street returned Selden-Urban land complex, with loamy fine sand about 18 inches deep over sandy clay loam.
+          </p>
+          <p>
+            Every one of those map units includes roughly 40 percent Urban land, which is the survey’s term for ground covered
+            by buildings, streets, and parking. That is the other half of the picture. The courthouse lawn, the sidewalks, and the
+            storefront roofs shed rain quickly, and the survey puts the Urban land component in hydrologic group D, its highest runoff class.
+            Soil under pavement was not mapped in detail, so the soil description is only a guide for the planters, side yards,
+            and lawns we actually work on. On Jack Borden Way the survey shows something different, Santo and Bunyan soils on
+            0 to 1 percent slopes that are mapped as frequently flooded, which fits a creek corridor. Santa Fe Drive returned Clairette loam, and Holland Lake Drive, near the park, returned Venus loam, both on 3 to 5 percent slopes.
+          </p>
+          <p>
+            In practice that mix explains what we see downtown. A sandy surface drains fast and dries quickly, so a sunny
+            strip beside brick or a courthouse-side curb can wilt first, while the layer of sandy clay underneath holds water
+            and can leave a shaded side yard wet a day later. Texas Best Sprinklers, Drainage and Lighting serves downtown as
+            part of our <Int href="/weatherford">Weatherford sprinkler and drainage service area</Int>. We are a licensed
+            irrigator (LI22462). We do not publish a job count for any street. We walk each zone, test pressure and coverage,
+            and quote through <Int href="/contact">our contact page</Int>.
           </p>
         </>
       }
       highlights={[
-        'Storefront planters and amenity strips on the square sit against heat-island pavement, so they brown or pond on the same clock that would look fine on a Willow Park lot.',
-        'Compact historic pads a block off South Main and West Church throw leftover spray onto walks and neighbor fences faster than a typical Parker County acre.',
-        'There is usually no HOA watering the front. The house or shop controller has to follow Weatherford’s year-round days on its own — unlike newer Hudson Oaks subdivisions.',
-        'Do not confuse this district with Hudson Oaks, Willow Park, Aledo acreage, or rural well properties west of town. Downtown Weatherford is the 76086 courthouse-square core next to Town Creek.'
+        'USDA point checks on York Avenue, West Church Street, and North Waco Street returned Windthorst very fine sandy loam about 10 inches deep over sandy clay, so surface water drains quickly but the layer below it takes water slowly.',
+        'Each of the four main map units under downtown carries about 40 percent Urban land, meaning buildings and pavement that shed rain fast, so storefront planters and side yards often receive runoff from a roof or sidewalk as well as the sprinkler.',
+        'Jack Borden Way returned Santo and Bunyan soils mapped as frequently flooded, a sign that the east side sits close to a creek corridor and its floodplain.',
+        'The City of Weatherford bars sprinklers on Monday and from 10 a.m. to 6 p.m., sends residential houses to Wednesday and Saturday or Thursday and Sunday by address, and gives businesses, churches, schools, and parks Tuesday and Friday.'
       ]}
       serviceFocus={[
-        'Sprinkler repair for broken heads, leaking valves, buried nozzles, and dry bands along South Main, West Church, and near-square side yards.',
-        'Drip conversion at foundation beds, street trees, and storefront planters so brick and limestone stop getting hit by leftover spray.',
-        'Controller programming, rain/freeze sensors, and cycle-and-soak windows that fit Weatherford’s Monday-off, twice-a-week calendar and 10 a.m.–6 p.m. ban.',
-        'Drainage planning for patio lows, alley grades, and runoff that follows Town Creek toward Holland Lake Park and Heritage Park after storms.',
-        'Outdoor lighting repair and additions for entries and walks that stay visible on the way to the square without changing the historic street character.'
+        'Sprinkler repair for broken heads, cracked risers, stuck valves, and dry arcs on older systems in compact lots near the square.',
+        'Drip conversion for foundation beds, street trees, and storefront planters, so water goes to roots instead of brick, limestone, and sidewalks.',
+        'Controller programming that matches the City of Weatherford’s assigned days for a house, a business, or a church, with rain and freeze sensors where the hardware allows.',
+        'Drainage planning for patio lows, alley grades, downspout discharge, and runoff from roofs and pavement.',
+        'Outdoor lighting repair and additions for entries and walks that keep the historic street character.'
       ]}
       localTips={[
-        'Confirm whether the meter is residential or non-residential before you pick days. A shop or apartment on the square is Tuesday and Friday, not Wednesday/Saturday.',
-        'Use shorter cycle-and-soak windows so Downtown Weatherford clay can absorb water instead of sending it across York Avenue sidewalks or toward Town Creek.',
-        'Walk zones after mowing and after First Monday weekends. Heads along the square get kicked, buried, or tilted by foot traffic and parking.',
-        'Keep spray off walks, drives, and neighboring lots. City rules prohibit irrigation that runs off or pools on streets and parking lots.',
-        'Drop summer runtimes when nights cool. Water is Awesome publishes weekly ET-based advice, and a controller still on August wastes water in October.'
+        'Check the meter type before you pick days. A house follows the even or odd schedule, while a shop, church, or office on the square follows the Tuesday and Friday schedule.',
+        'On the sandy surface soils, run shorter cycles and check the sunny strip first. It often dries before the shaded side yard does.',
+        'Do not judge a zone by the top inch. The sandy clay layer below can hold water after the surface looks dry, so probe before adding minutes.',
+        'Point downspouts and splash blocks away from planters and foundations. On a lot with a lot of roof and pavement, runoff can add more water than the sprinkler does.',
+        'After a First Monday weekend, walk the zones near any gathering area and look for heads that were kicked, buried, or tilted.',
+        'Ask about historic district rules before you change anything visible from the street, such as a fence, a lighting fixture, or new hardscape.'
       ]}
       trustCards={[
         {
-          title: 'Curb appeal without an HOA watering the front',
+          title: 'A historic district with its own character',
           description:
-            'Most Downtown Weatherford lots have no association irrigation. Tilted heads, misting, and dry strips show on South Main and West Church because the owner owns the whole street view. We match nozzles and cut overspray without inventing an HOA scope that is not there.'
+            'The downtown district is listed on the National Register and the city runs a historic preservation program. We keep repairs inside the existing layout and describe visible work before we start.'
         },
         {
-          title: 'Weatherford Municipal Utility days, not a Tarrant guess',
+          title: 'Sandy soil over a firmer layer',
           description:
-            'Year-round irrigation is banned from 10 a.m. to 6 p.m. Monday is off. Even houses water Wednesday and Saturday; odd houses Thursday and Sunday; businesses and common areas Tuesday and Friday. We set Downtown Weatherford controllers for the current city notice, not a Fort Worth or Hudson Oaks calendar.'
+            'USDA point checks found fine sandy loam and loamy fine sand over sandy clay under the square. We use that to set short cycles and to place drip where roots can reach it.'
         },
         {
-          title: 'Historic clay pads next to courthouse-square heat',
+          title: 'Pavement and roofs everywhere',
           description:
-            'Compact 76086 lots and mature shade are the Downtown Weatherford challenge. One long cycle floods the neighbor walk while a sunny planter on Palo Pinto cooks. This is not a rural well-pressure problem and not a new-subdivision rotor problem.'
+            'About 40 percent of each mapped unit is Urban land. We account for roof, sidewalk, and parking runoff when we plan zones and drainage.'
         },
         {
-          title: 'Foundation drip and Town Creek drainage',
+          title: 'City days for houses and businesses',
           description:
-            'Brick and limestone do better on drip than leftover spray. City rules already allow foundation soaker or drip within 24 inches of the slab. After heavy rain we look at patio lows and downspouts so irrigation is not fighting standing water headed toward Town Creek, Holland Lake, and Heritage Park.'
+            'Weatherford sets different days for residential and non-residential meters. We set the controller to the one that matches the address.'
         }
       ]}
-      reviews={[
-        fortWorthReview
-          ? {
-              reviewer: fortWorthReview.name,
-              location: 'Fort Worth, TX',
-              date: fortWorthReview.time,
-              quote: fortWorthReview.content,
-              stars: fortWorthReview.stars
-            }
-          : {
-              reviewer: 'Michael Thompson',
-              location: 'Fort Worth, TX',
-              date: '2 months ago',
-              quote:
-                'Texas Best Sprinklers transformed our lawn with a state-of-the-art irrigation system. Our water bills have decreased, and the lawn has never looked better.',
-              stars: 5
-            },
-        kellerReview
-          ? {
-              reviewer: kellerReview.name,
-              location: 'Keller, TX',
-              date: kellerReview.time,
-              quote: kellerReview.content,
-              stars: kellerReview.stars
-            }
-          : {
-              reviewer: 'David Rodriguez',
-              location: 'Keller, TX',
-              date: '1 month ago',
-              quote:
-                'I partner with Texas Best Sprinklers on all my client projects. Their attention to detail and technical expertise ensures landscape designs have the right irrigation support.',
-              stars: 5
-            },
-        arlingtonReview
-          ? {
-              reviewer: arlingtonReview.name,
-              location: 'Arlington, TX',
-              date: arlingtonReview.time,
-              quote: arlingtonReview.content,
-              stars: arlingtonReview.stars
-            }
-          : {
-              reviewer: 'Sarah Johnson',
-              location: 'Arlington, TX',
-              date: '3 months ago',
-              quote:
-                'As a property manager, I have worked with many irrigation companies. Texas Best Sprinklers is professional and reliable, and their controller work has cut water waste.',
-              stars: 5
-            }
-      ]}
+      includeReviewSchema={false}
+      reviews={curatedReviewItems}
       gallery={[
         {
           src: '/assets/images/optimized/Sprinkler-Repair.png',
           alt: 'Sprinkler zone repair and nozzle matching on a North Texas lawn',
-          caption: 'Zone repair and nozzle matching — nearby DFW, not a claimed Downtown Weatherford street photo'
+          caption: 'Zone repair and nozzle matching, nearby DFW project photo, not a downtown Weatherford street'
         },
         {
-          src: '/assets/images/optimized/drainage-weatherford.png',
-          alt: 'Drainage work from a Texas Best Sprinklers Weatherford-area project',
-          caption: 'Drainage work — Weatherford-area project photo, not a named downtown street'
+          src: '/assets/images/optimized/drainage/3249.webp',
+          alt: 'Yard drainage work from a Texas Best Sprinklers North Texas project',
+          caption: 'Drainage at a low grade, nearby DFW project photo, not a downtown Weatherford street'
         },
         {
           src: '/assets/images/optimized/lighting/3419.webp',
-          alt: 'Outdoor lighting on trees and a walkway from a Texas Best Sprinklers project',
-          caption: 'Landscape lighting at trees and walkways — nearby DFW project photo'
+          alt: 'Entry and tree lighting from a Texas Best Sprinklers North Texas project',
+          caption: 'Entry and tree lighting, nearby DFW project photo'
         }
       ]}
-      caseStudy={{
-        heading: 'Featured work for homes like these in Downtown Weatherford',
-        title: 'The square-side planter looked wet while a shaded South Main corner stayed brown',
-        image: '/assets/images/optimized/Irrigation-Repair.png',
-        imageAlt: 'Irrigation diagnostic and repair work on a North Texas residential system',
-        locationNote:
-          'Composite of typical Weatherford / nearby DFW service — not a named Downtown Weatherford street, and not work at Chandor Gardens, the courthouse, or Holland Lake Park.',
-        body: 'A common Downtown Weatherford call looks like this: a controller on South Main or West Church is still running one long summer cycle. Clay sheds the first pass. Leftover spray hits the sidewalk, which Weatherford treats as wasteful runoff, while a shaded corner toward Town Creek stays brown because canopy grew in after the historic pad was finished. Across the square, a storefront planter on Palo Pinto or York cooks against pavement and needs drip, not more spray. There is no HOA front system to hide the stripes. The clock may still be watering Monday or running through the 10 a.m.–6 p.m. window. We map which zones the owner actually controls, check whether the meter is residential or a shop, match nozzles so spray stays off walks, and move foundation beds onto drip where spray was hitting brick. Runtimes split into cycle-and-soak windows that fit city hours and even/odd days. If the low patio is irrigation plus a downspout, we talk through drainage instead of adding spray that will run toward Santa Fe Drive, Heritage Park, and Holland Lake. No invented pipe footage — the right scope comes from walking the lot.'
-      }}
       considerations={[
         {
-          title: 'Downtown Weatherford clay and cycle-and-soak',
+          title: 'Windthorst very fine sandy loam on York Avenue, the church streets, and North Waco Street',
           description:
-            'Expansive North Texas clay on these 76086 lots often rejects a long first cycle. Shorter repeats let water move into the root zone instead of sliding toward York Avenue sidewalks, alley gravel, and Town Creek. This is not lake-edge saturation from Lake Weatherford — it is historic clay on compact pads that happen to sit next to the square.'
+            'This map unit covers most of the blocks closest to the square. The surface is about 10 inches of very fine sandy loam with a saturated conductivity near 28 micrometers per second, then sandy clay that is closer to 2.7. Water moves through the top quickly and slows at the clay, so we favor short cycles and a probe check before adding runtime.'
         },
         {
-          title: 'Heat, ET, and Downtown Weatherford controller schedules',
+          title: 'Duffau loamy fine sand on Palo Pinto Street, South Waco Street, and East Lee Avenue',
           description:
-            'Courthouse-square pavement holds heat after sunset, and the city bans sprinkler irrigation from 10 a.m. to 6 p.m. every day. House-only and shop controllers still need seasonal programs, rain and freeze sensors, and Water is Awesome weekly guidance so they are not stuck on a peak-heat runtime after nights cool in October.'
+            'Duffau has a loamy fine sand surface about 9 inches deep with a conductivity near 91 micrometers per second in the survey, which is very fast. Below it the soil is sandy clay loam at about 9. A shallow, fast-draining topsoil dries out quickly in July, so turf here can show stress before the neighbor’s heavier soil does.'
         },
         {
-          title: 'Historic-lot shade versus square heat in Downtown Weatherford',
+          title: 'Venus clay loam on West Lee Avenue, West Oak Street, and North Alamo Street',
           description:
-            'Pecans and oaks a block off South Main create deep shade next to a west-facing strip that bakes against the square. Shared runtimes overwater the shade pocket and starve the sunny planter. Separate nozzle types and zone timing keep both sides of a Downtown Weatherford lot honest without changing the historic street view.'
+            'Venus is a clay loam with carbonate layers below the surface, and it stays a clay loam through the full surveyed profile. It holds more water than the sandy units and drains more slowly, so a slope in this unit can run off before it soaks. We split cycles and look at grade where a lot falls toward a street.'
         },
         {
-          title: 'Town Creek drainage and foundation drip in Downtown Weatherford',
+          title: 'Selden on South Main Street and the Santo and Bunyan floodplain by Jack Borden Way',
           description:
-            'Town Creek already moves stormwater from the Chamber trailhead at 401 Fort Worth Highway toward Holland Lake Park. Patio lows and downspouts on near-square lots add to that path. Brick and limestone foundations belong on drip or soaker within 24 inches of the slab — which Weatherford already allows any day — not another hour of spray. Do not confuse this district with Hudson Oaks, Willow Park, or Aledo acreage.'
+            'South Main Street returned Selden-Urban land complex, with loamy fine sand about 18 inches deep over sandy clay loam and an aquic classification, meaning it can be wet for part of the year. Jack Borden Way returned soils mapped as frequently flooded. Low lots near the creek need drainage planning, not more water.'
+        },
+        {
+          title: 'Backflow assemblies and older systems near the square',
+          description:
+            'The City of Weatherford says backflow prevention assemblies must be tested on installation, repair, or relocation, and recommends testing them each year. Testers must be registered with the city through the Building Division. Older downtown systems may predate the current device, so we look at the assembly at every visit.'
         }
       ]}
       pricing={[
@@ -206,219 +187,186 @@ export default function DowntownWeatherfordPage() {
         { label: 'Drainage planning and install', range: '$1,900–$7,500' }
       ]}
       processSteps={[
-        'Downtown Weatherford site assessment and issue mapping, including square-facing planters and any Town Creek-side grade',
-        'Flow, pressure, and runtime diagnosis',
-        'Repair and upgrade recommendations with Weatherford watering days, historic curb appeal, and close-lot overspray in mind',
-        'Implementation, cleanup, and zone testing',
+        'Downtown site assessment: meter type, roof and pavement runoff, shade, and what is visible from the street',
+        'Pressure, flow, and zone-by-zone coverage tests, with the controller checked against the right City of Weatherford schedule',
+        'Repair and upgrade options sorted by what has failed and what is only aging, with drip proposed for foundations and planters',
+        'Implementation, cleanup, and zone testing so spray stays off brick, glass, walks, and neighbors',
         'Walkthrough, seasonal schedule, and 3-year new-install warranty if a new system is installed'
       ]}
       faqs={[
         {
-          question: 'Do I need HOA or city approval for sprinkler or drainage work in Downtown Weatherford?',
+          question: 'Which part of Weatherford does this page cover?',
           answer:
-            'Most Downtown Weatherford listings show no HOA, so irrigation repairs that replace heads, valves, or controller settings usually stay within the existing layout and do not need association review. If your deed or a downtown overlay has a restriction, check it before changing visible piping or lighting. New irrigation system installations typically go through City of Weatherford Development Services / residential permitting, and a licensed irrigator (we are LI22462) should design or alter the system. Ordinary head and pipe repairs usually do not need a new-system permit. We describe the visible scope before work starts. We do not file city applications for you unless that is arranged separately.'
+            'It covers the courthouse-square district and the residential blocks around it, roughly from Palo Pinto Street and York Avenue out to West Lee Avenue and Santa Fe Drive. The National Park Service describes the historic district as roughly bounded by Waco, Water, Walnut, and Lee Streets. For Hudson Oaks, Willow Park, Aledo, or rural acreage, see the other Weatherford neighborhood pages.'
         },
         {
-          question: 'How should we water Downtown Weatherford clay, shade, and square-facing lots?',
+          question: 'What watering days apply in downtown Weatherford?',
           answer:
-            'Use cycle-and-soak on clay, separate shade versus sun times, and drip at foundation beds and storefront planters. Tight South Main and West Church lots need short throw so spray stays off walks and neighbor fences. Square-facing planters often belong on drip, not rotors. Program around Weatherford’s year-round 10 a.m.–6 p.m. ban. Even addresses water Wednesday and Saturday; odd addresses Thursday and Sunday; shops and common areas Tuesday and Friday; Monday is off. Do not copy a Hudson Oaks HOA calendar or Holland Lake Park days onto a house clock.'
+            'The City of Weatherford keeps a year-round schedule. Sprinklers and irrigation are not allowed on Monday or between 10 a.m. and 6 p.m. any day. Residential addresses ending in 0, 2, 4, 6, or 8 water Wednesday and Saturday, and those ending in 1, 3, 5, 7, or 9 water Thursday and Sunday. Non-residential locations, including businesses, churches, schools, government buildings, parks, and medians, water Tuesday and Friday. The city approved the schedule on April 9, 2024, and it can change with drought stage, so confirm it on the city’s page before you reprogram.'
         },
         {
-          question: 'What do repairs vs drip vs drainage typically cost here?',
+          question: 'Is downtown Weatherford clay soil?',
           answer:
-            'Sibling neighborhood pages use these typical ranges: irrigation repair $180–$500, drip conversion or expansion $400–$1,400, and drainage planning and install $1,900–$7,500. Clay, access, existing pipe condition, lot width, and slope toward Town Creek change price. An on-site quote is required; these figures are planning ranges, not a bid.'
+            'Not under most of the blocks we checked. The USDA point checks along York Avenue, West Church Street, and North Waco Street returned very fine sandy loam about 10 inches deep over sandy clay, and Palo Pinto Street and East Lee Avenue returned loamy fine sand. West Lee Avenue and West Oak Street returned a clay loam. Roughly 40 percent of each mapped unit is buildings and pavement, so the soil we work in is often a planter, a side yard, or a strip beside a sidewalk.'
         },
         {
-          question: 'How fast can a leak or dry zone be diagnosed in Downtown Weatherford?',
+          question: 'Do I need a permit or historic review for sprinkler or drainage work?',
           answer:
-            'Most common head, valve, and controller issues can be diagnosed on the first visit, and many repairs finish the same day when standard parts are on the truck. Parking on the square, alley access, and wiring faults or main-line leaks may need a follow-up. Drainage that needs layout drawings also takes a second trip. Same-week scheduling is typical; active leaks get priority.'
+            'Repairs that replace heads, valves, or controller settings usually stay inside the existing layout. A new system, a new backflow assembly, grading changes, or any visible exterior change in the historic district may involve the City of Weatherford, including its Building Division and its historic preservation program in Development Services. We describe the scope before work starts so you can check the rules, and we do not file city applications unless that is arranged separately.'
         },
         {
-          question: 'How do you set controllers for Weatherford watering rules here?',
+          question: 'Why does my planter on the square dry out while the lawn behind the shop stays wet?',
           answer:
-            'The city’s April 9, 2024, conservation plan keeps a year-round twice-a-week schedule. Sprinkler irrigation is prohibited between 10 a.m. and 6 p.m. Monday is a no-irrigation day. Residential even addresses water Wednesday and Saturday; odd addresses Thursday and Sunday. Apartments, businesses, churches, parks, and other non-residential meters water Tuesday and Friday. Foundation soaker or drip within 24 inches of the slab may run up to two hours without spraying above ground. Runoff onto streets and parking lots is prohibited. We program start times and day patterns that match the current city notice, add rain and freeze protection where hardware allows, and use cycle-and-soak so clay is not running water into walks. Always confirm the latest Weatherford Utilities notice before changing days yourself.'
+            'A planter beside a sidewalk or brick wall is mostly sandy soil with hard surfaces around it, so it drains fast and bakes. A shaded lawn on sandy clay holds water longer. Drip for the planter, shorter cycles for the lawn, and separate zones for sun and shade are the usual fixes.'
+        },
+        {
+          question: 'What do repairs, drip, and drainage usually cost?',
+          answer:
+            'Our planning ranges are $180 to $500 for irrigation repair, $400 to $1,400 for drip conversion or expansion, and $1,900 to $7,500 for drainage planning and installation. These are planning ranges and not a bid. Access, pipe condition, and how much pavement surrounds the work change the price, so an on-site quote is required.'
+        },
+        {
+          question: 'Can you work on a business or church lawn on the square?',
+          answer:
+            'Yes. Those meters follow the city’s non-residential days, Tuesday and Friday, so we set the controller to that schedule and keep spray off sidewalks, glass, and parked cars.'
         }
       ]}
       relatedAreas={[
         {
+          name: 'Weatherford',
+          description: 'The city hub for sprinkler repair, drip, drainage, and every Weatherford neighborhood we publish.',
+          link: '/weatherford'
+        },
+        {
           name: 'Hudson Oaks',
-          description:
-            'Nearby Parker County city east of Weatherford — a different municipal water calendar and usually an HOA street view, not this courthouse-square district.',
+          description: 'Newer subdivisions east of downtown along I-20, with clay lots and HOA plats.',
           link: '/weatherford/hudson-oaks'
         },
         {
           name: 'Willow Park',
-          description:
-            'Parker County city along I-20 toward Fort Worth. Larger lots and a different city utility — not Downtown Weatherford’s compact historic pads.',
+          description: 'A growing town east of Weatherford with its own neighborhoods and lot sizes.',
           link: '/weatherford/willow-park'
         },
         {
           name: 'Aledo',
-          description:
-            'Southeast Parker County railroad town in ZIP 76008. Irrigation here is not a substitute for diagnosing a South Main or Palo Pinto lot.',
+          description: 'Aledo-area homes and larger lots southeast of Weatherford.',
           link: '/weatherford/aledo'
         },
         {
-          name: 'Brock',
-          description:
-            'Rural Parker County community west of Weatherford. Well pressure and open acreage are a different problem than courthouse-square clay.',
-          link: '/weatherford/brock'
-        },
-        {
           name: 'Annetta',
-          description:
-            'Small Parker County city south of I-20. We serve it from Weatherford — it is not a Downtown Weatherford street.',
-          link: '/weatherford'
+          description: 'Homes in and around Annetta, east of Weatherford.',
+          link: '/weatherford/annetta'
         }
       ]}
       popularServices={[
         {
           title: 'Sprinkler Repair',
-          description: 'Head replacement, valve leaks, dry spots, and pressure issues on compact historic Downtown Weatherford lots.',
+          description: 'Head replacement, valve leaks, dry arcs, and pressure problems on older downtown systems.',
           link: '/services/sprinkler-repair'
         },
         {
           title: 'Drip Irrigation',
-          description: 'Foundation and planter drip so brick and limestone stop getting soaked by leftover spray on the square and South Main.',
+          description: 'Planter, tree, and foundation drip that keeps water off brick and limestone.',
           link: '/services/drip-irrigation'
         },
         {
           title: 'Drainage Solutions',
-          description: 'Planning for patio lows, clay saturation, and runoff that moves toward Town Creek, Heritage Park, and Holland Lake.',
+          description: 'Roof, patio, and alley drainage for lots surrounded by pavement.',
           link: '/services/drainage-solutions'
         }
       ]}
       attractions={[
         {
-          name: 'Holland Lake Park',
-          url: 'https://weatherfordtx.gov/461/Holland-Lake-Park',
+          name: 'Historic Parker County Courthouse',
+          url: 'https://www.parkercountytx.gov/326/Historic-Parker-County-Courthouse',
           description:
-            'Forty-acre city park at 1419 Holland Lake Road and a Town Creek trailhead. Useful stormwater context south of the square — not a private Downtown Weatherford amenity and not Lake Weatherford.'
+            'The 1886 courthouse at 1 Courthouse Square anchors the district. The county describes it as the crown jewel of downtown, with a clock tower and a restored interior.'
         },
         {
-          name: 'Heritage Park — Friendship Playground',
-          url: 'https://www.weatherfordtx.gov/3014/Heritage-Park---Friendship-Playground',
+          name: 'Chandor Gardens',
+          url: 'https://weatherfordtx.gov/170/Chandor-Gardens',
           description:
-            'City playground at 379 Jack Borden Way next to the Town Creek trail, dog park, and amphitheater. First Monday event grounds sit in this civic park cluster, not on a South Main residential lot.'
+            'A 3.5-acre garden at 711 West Lee Avenue, inside the historic district. It is a city attraction and not a substitute for diagnosing a private yard.'
+        },
+        {
+          name: 'First Monday Trade Days',
+          url: 'https://weatherfordtx.gov/883/First-Monday-Trade-Days',
+          description:
+            'The city runs the market in the historic district, with parking on Santa Fe Drive, from Friday through Sunday before the first Monday each month.'
         },
         {
           name: 'Town Creek Hike & Bike Trail',
           url: 'https://weatherfordtx.gov/1240/Town-Creek-Hike-Bike-Trail',
           description:
-            'A 4.34-mile paved trail opened in 2011, with trailheads at 401 Fort Worth Highway, 801 Santa Fe Drive, Holland Lake Park, and Bose Ikard Elementary. The creek corridor that downtown runoff already follows.'
+            'A 4.34-mile trail along Town Creek with a trailhead at the Town Creek Bridge, 801 Santa Fe Drive.'
+        },
+        {
+          name: 'Holland Lake Park',
+          url: 'https://weatherfordtx.gov/461/Holland-Lake-Park',
+          description:
+            'A 40-acre city park with trails and a softball complex, and a trailhead for the Town Creek trail.'
         },
         {
           name: 'Weatherford Public Library',
           url: 'https://weatherfordtx.gov/142/Library',
           description:
-            'City library at 1014 Charles Street, a short drive south of the courthouse on South Main, then Russell to Charles. A regular stop for Weatherford ISD families — not a reason to ignore patio drainage on West Church.'
-        },
-        {
-          name: 'City of Weatherford',
-          url: 'https://www.weatherfordtx.gov/',
-          description:
-            'City Hall at 303 Palo Pinto Street sits on the square. The official source for utilities, parks, and permits — and the civic neighbor to the private lots this page is about.'
+            'The city library page lists hours and services for residents near the square.'
         }
       ]}
       localLivingContent={
         <>
           <p>
-            Daily life around Downtown Weatherford is tied to the{' '}
-            <a
-              href="https://www.weatherfordtx.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
+            The{' '}
+            <Ext href="https://www.weatherfordtx.gov/" dark>
               City of Weatherford
-            </a>
-            , campuses in{' '}
-            <a
-              href="https://www.weatherfordisd.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Weatherford ISD
-            </a>
-            , and the{' '}
-            <a
-              href="https://weatherfordtx.gov/142/Library"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Weatherford Public Library
-            </a>{' '}
-            on Charles Street. Families also use{' '}
-            <a
-              href="https://weatherfordtx.gov/461/Holland-Lake-Park"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Holland Lake Park
-            </a>
-            ,{' '}
-            <a
-              href="https://www.weatherfordtx.gov/3014/Heritage-Park---Friendship-Playground"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Heritage Park
-            </a>
-            , and the{' '}
-            <a
-              href="https://weatherfordtx.gov/1240/Town-Creek-Hike-Bike-Trail"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Town Creek Hike &amp; Bike Trail
-            </a>
-            . Chandor Gardens on West Lee Avenue is a city-owned historic garden in the same district — civic landscape, not a private South Main backyard.
+            </Ext>{' '}
+            publishes the current schedule on its{' '}
+            <Ext href="https://www.weatherfordtx.gov/1478/Water-Conservation" dark>
+              water conservation page
+            </Ext>
+            , with the drought stages on its{' '}
+            <Ext href="https://weatherfordtx.gov/1479/Conservation-Stages/" dark>
+              conservation stages page
+            </Ext>{' '}
+            and billing and service information on the{' '}
+            <Ext href="https://www.weatherfordtx.gov/3657/Residential" dark>
+              residential utilities page
+            </Ext>
+            . Backflow testing is covered on the city’s{' '}
+            <Ext href="https://weatherfordtx.gov/3116/Cross-Connection-ControlBackflow" dark>
+              cross-connection control page
+            </Ext>
+            . For how much to apply, weekly guidance is posted by{' '}
+            <Ext href="https://waterisawesome.com/" dark>
+              Water is Awesome
+            </Ext>
+            .
           </p>
           <p>
-            Outdoor watering follows Weatherford’s{' '}
-            <a
-              href="https://www.weatherfordtx.gov/1478/Water-Conservation"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Water Conservation
-            </a>{' '}
-            schedule and the posted{' '}
-            <a
-              href="https://weatherfordtx.gov/1479/Conservation-Stages/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              conservation stages
-            </a>
-            . New work may go through{' '}
-            <a
-              href="https://www.weatherfordtx.gov/3657/Residential"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Residential permitting
-            </a>
-            . Check weekly advice from{' '}
-            <a
-              href="https://waterisawesome.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Water is Awesome
-            </a>
-            . This is Parker County municipal water, not a Tarrant Regional Water District suburb. Town Creek and Holland Lake
-            are civic Weatherford access — not a reason to treat every downtown lot as waterfront or to ignore drip at
-            foundations after storms.
+            Downtown families use{' '}
+            <Ext href="https://www.weatherfordtx.gov/3014/Heritage-Park---Friendship-Playground" dark>
+              Heritage Park
+            </Ext>{' '}
+            and the Town Creek trail, and students zone to{' '}
+            <Ext href="https://www.weatherfordisd.com/" dark>
+              Weatherford ISD
+            </Ext>{' '}
+            campuses by address. If you are comparing areas, the{' '}
+            <Int href="/weatherford" dark>
+              Weatherford hub
+            </Int>{' '}
+            lists every neighborhood we cover nearby, and our{' '}
+            <Int href="/services/sprinkler-repair" dark>
+              sprinkler repair
+            </Int>
+            ,{' '}
+            <Int href="/services/drip-irrigation" dark>
+              drip irrigation
+            </Int>
+            , and{' '}
+            <Int href="/services/yard-drainage-systems" dark>
+              yard drainage
+            </Int>{' '}
+            pages explain what a visit covers.
           </p>
         </>
       }

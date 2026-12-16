@@ -107,7 +107,7 @@ export const locationData = {
       {
         name: 'Downtown Weatherford',
         description:
-          'Irrigation repair, drip conversion, and drainage for courthouse-square storefronts and compact historic lots in ZIP 76086. Click to learn more →',
+          'Sprinkler repair, drip, and drainage around the Parker County courthouse square: sandy loam over clay on York Avenue and Church Street, runoff from pavement, and City of Weatherford watering days. Click to learn more →',
         link: '/weatherford/downtown'
       },
       {
@@ -622,7 +622,7 @@ export const locationData = {
       {
         name: 'Canyon Falls',
         description:
-          'Irrigation repair, drip conversion, and drainage for rolling Canyon Falls lots north of FM 1171, including HOA front lawns and clay that sheds toward Graham Branch. Click to learn more →',
+          'Sprinkler repair, drip, and drainage for Canyon Falls, a 1,199-acre community across Northlake, Flower Mound, and Argyle ETJ, with gravelly loam on Westborough Drive, Branyon clay on Twistleaf Road, and different town watering days. Click to learn more →',
         link: '/argyle/canyon-falls'
       },
       {
