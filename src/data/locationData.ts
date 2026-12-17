@@ -470,7 +470,7 @@ export const locationData = {
       },
       {
         name: 'Pantego',
-        description: 'Sprinkler repair, irrigation tuning, drainage planning, and lighting support for Pantego homeowners in Arlington, TX.',
+        description: 'Sprinkler repair, drip, and drainage for the Town of Pantego, a separate town surrounded by Arlington with its own water utility: sandy loam on Cresthaven Drive and Kidd Drive, clay on Smith Barry Road, and the town’s 10 a.m. to 6 p.m. sprinkler ban. Click to learn more →',
         link: '/arlington/pantego'
       },
       {
@@ -480,7 +480,7 @@ export const locationData = {
       },
       {
         name: 'Interlochen',
-        description: 'Sprinkler repair, irrigation tuning, drainage planning, and lighting support for Interlochen homeowners in Arlington, TX.',
+        description: 'Sprinkler repair, drip, and lakefront drainage for Lake Interlochen in northwest Arlington: canal-fill soils on Westwood Drive, sandy loam over clay on sloping Crowley Road and Pin Oak Lane, and City of Arlington watering hours. Click to learn more →',
         link: '/arlington/interlochen'
       },
       {
