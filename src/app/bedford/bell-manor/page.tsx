@@ -3,9 +3,9 @@ import { pageMetadata } from '@/lib/seo';
 import BellManorPage from '@/components/neighborhoods/BellManorPage';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Bell Manor Sprinkler Repair & Drainage | Bedford, TX | Texas Best Sprinklers',
+  title: 'Bell Manor Irrigation, Drip & Yard Drainage | Bedford, TX | Texas Best Sprinklers',
   description:
-    'Irrigation repair, drip upgrades, and drainage for Bell Manor in Bedford, TX. Licensed irrigator LI22462. Call (817) 304-7896.',
+    'Sprinkler repair, foundation drip, and drainage around Winchester Way, Chattanooga Drive, Memphis Drive, and Central Drive in Bell Manor, Bedford. Cross Timbers sandy-loam and clay-pan soils, Bedford 10 a.m.–6 p.m. rules. Call (817) 304-7896.',
   path: '/bedford/bell-manor',
   image: 'sprinkler',
 });

@@ -633,7 +633,8 @@ export const locationData = {
       },
       {
         name: 'Argyle Meadows',
-        description: 'Sprinkler repair, irrigation tuning, drainage planning, and lighting support for Argyle Meadows homes and landscape beds.',
+        description:
+          'Soil-matched sprinkler repair, AWSC-exempt drip conversions, and drainage for Argyle Meadows and East FM 407, Frenchtown Road, and Country Club Road lots. Click to learn more →',
         link: '/argyle/argyle-meadows'
       },
       'Cross Oaks',
@@ -688,7 +689,7 @@ export const locationData = {
       {
         name: 'Bell Manor',
         description:
-          'Irrigation repair, drip conversion, and drainage planning for 1960s–70s Bell Manor lots on Winchester Way and Chattanooga Drive. Click to learn more →',
+          'Sprinkler repair, foundation drip, and yard drainage for Bell Manor lots along Winchester Way, Chattanooga Drive, Memphis Drive, and Central Drive across Cross Timbers sandy-loam and clay-pan soils. Click to learn more →',
         link: '/bedford/bell-manor'
       },
       {

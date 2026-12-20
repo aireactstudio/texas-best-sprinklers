@@ -1,10 +1,5 @@
 import React from 'react';
 import NeighborhoodPageTemplate from '@/components/templates/NeighborhoodPageTemplate';
-import { curatedReviews } from '@/data/curated-reviews';
-
-const fortWorthReview = curatedReviews.find((review) => review.location === 'Fort Worth');
-const arlingtonReview = curatedReviews.find((review) => review.location === 'Arlington');
-const kellerReview = curatedReviews.find((review) => review.location === 'Keller');
 
 export default function BellManorPage() {
   return (
@@ -13,26 +8,46 @@ export default function BellManorPage() {
       citySlug="bedford"
       neighborhoodName="Bell Manor"
       canonicalUrl="https://sprinkleranddrains.com/bedford/bell-manor"
-      pageTitle="Bell Manor Sprinkler Repair & Drainage in Bedford, TX"
-      metaDescription="Irrigation repair, drip upgrades, and drainage for Bell Manor in Bedford, TX. Licensed irrigator LI22462. Call (817) 304-7896."
-      heroTitle="Bell Manor Sprinkler Repair & Drainage"
-      heroDescription="1960s and 1970s brick ranches on Winchester Way and Chattanooga Drive sit on clay quarter-acre lots with oak and elm shade. We diagnose aging zones, convert foundation spray to drip, and plan drainage where settled yards now send stormwater toward slabs."
-      introHeading="Aging irrigation, mature canopy, and clay on Bell Manor lots"
+      pageTitle="Bell Manor Irrigation, Drip & Yard Drainage in Bedford, TX"
+      metaDescription="Sprinkler repair, foundation drip, and drainage around Winchester Way, Chattanooga Drive, Memphis Drive, and Central Drive in Bell Manor, Bedford. Cross Timbers sandy-loam and clay-pan soils, Bedford 10 a.m.–6 p.m. rules. Call (817) 304-7896."
+      heroTitle="Bell Manor Irrigation, Drip & Yard Drainage"
+      heroDescription="Established brick homes along Winchester Way, Chattanooga Drive, Memphis Drive, and Central Drive sit across three distinct Cross Timbers soil complexes—from fast-draining Silstid loamy sand to Crosstell clay-pan subsoils. We repair root-pinched lines, convert brick-wall beds to drip, and resolve side-yard runoff."
+      introHeading="Why Bell Manor yards behave differently block by block"
       intro={
         <>
           <p>
-            Bell Manor is an established Bedford subdivision of single-family brick homes, most built in the late 1960s and early
-            1970s. Streets such as Winchester Way and Chattanooga Drive sit just east of Forest Ridge Drive, with Airport Freeway
-            (SH 183) a short drive north. Bell Manor Elementary is on Winchester Way inside the neighborhood, so weekday traffic
-            and school-zone parking are part of daily life. Lots are typically around a quarter acre. Post oak and cedar elm
-            canopies that have grown for fifty years now split each yard into deep shade and a few full-sun strips. Original
-            irrigation, where it still exists, was laid out for younger trees and flatter grade. Roots crush PVC, heads sink below
-            the turf, and settled side yards hold water against the foundation after Mid-Cities storms.
+            Bell Manor is one of south-central Bedford’s long-standing single-family neighborhoods, anchored by Bell Manor
+            Elementary at 1300 Winchester Way and framed by Central Drive on the east, Stadium Drive and Airport Freeway
+            (SH 183) to the north, and the Forest Ridge Drive corridor just to the west. Residential blocks along
+            Winchester Way, Memphis Drive, Lexington Place, Chattanooga Drive, Schumac Lane, Oak Creek Lane, and Hoot
+            Smith Drive were largely built out in the late 1960s and 1970s. Five decades of post oak, live oak, and cedar
+            elm growth have reshaped how sunlight and rain hit every parcel. A front yard that once sat in open sun now
+            splits into dense canopy shade near the street and narrow high-evaporation strips beside the driveway or curb.
           </p>
           <p>
-            Texas Best Sprinklers, Drainage and Lighting services Bell Manor as part of our Bedford and Mid-Cities work. We are a
-            licensed irrigator (LI22462). We program controllers around the City of Bedford request to avoid watering between 10
-            a.m. and 6 p.m., and we follow{' '}
+            Many Mid-Cities irrigation pages lump all of Bedford into generic heavy clay, but USDA Soil Survey point
+            checks inside Bell Manor show a much sharper split. Around Bell Manor Elementary on Winchester Way and north
+            toward Stadium Drive, the mapped soil is the Crosstell-Urban land complex (map unit CuC, 1 to 5 percent
+            slopes): roughly five inches of fine sandy loam (68 percent sand) sitting abruptly over a dense 48 percent
+            clay subsoil in Hydrologic Group D. Move east and south toward Chattanooga Drive, Lexington Place, and Central
+            Drive and the map shifts to the Silstid-Urban land complex (map unit SsC, 1 to 5 percent slopes), a well-drained
+            Hydrologic Group B loamy fine sand that runs 83 percent sand down past two feet. Along the western edge
+            toward Schumac Lane, Oak Creek Lane, and Forest Ridge Drive, USDA maps the Gasil-Urban land complex (map unit
+            GuC, 1 to 8 percent slopes), another well-drained Group B fine sandy loam over sandy clay loam.
+          </p>
+          <p>
+            That soil transition explains why two neighbors three blocks apart in Bell Manor can run the exact same
+            controller schedule and get opposite failures. On a Crosstell lot, a single twenty-minute spray cycle fills
+            the thin sandy surface in minutes, hits the clay pan, and sheets laterally toward a settled side yard or brick
+            foundation. On a Silstid lot near Chattanooga Drive, short clay-style bursts barely wet the upper root zone
+            before midday heat dries out the sandy strip along the curb. Effective irrigation work here starts by checking
+            which soil profile sits under your turf, how mature tree roots have shifted older PVC laterals, and where
+            stormwater actually travels after a heavy Tarrant County downpour.
+          </p>
+          <p>
+            Texas Best Sprinklers, Drainage and Lighting serves Bell Manor homeowners under Texas licensed irrigator
+            LI22462. We program controllers around the City of Bedford’s daily 10 a.m. to 6 p.m. watering restriction and
+            two-day-or-less watering guidance, pair seasonal adjustments with{' '}
             <a
               href="https://waterisawesome.com/"
               target="_blank"
@@ -41,286 +56,252 @@ export default function BellManorPage() {
             >
               Water is Awesome
             </a>{' '}
-            weekly ET advice instead of leaving an August schedule running into fall. We do not claim a count of jobs on Winchester
-            Way or any other Bell Manor street. We do walk each zone, protect established landscaping, and quote through{' '}
-            <a href="/contact" className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4">
-              /contact
+            evapotranspiration updates, and walk every zone in person before quoting through our{' '}
+            <a
+              href="/contact"
+              className="font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4"
+            >
+              contact page
             </a>
             .
           </p>
         </>
       }
       highlights={[
-        'Original 1960s–70s irrigation often has buried heads, brittle pipe, and wiring that fails under mature post oak and cedar elm roots.',
-        'Quarter-acre lots mix deep shade under the street canopy with a few baked strips along drives and the front walk — one runtime cannot serve both.',
-        'Settled side yards and fence lines on older pads hold clay water against the slab after storms; more spray will not dry those spots.',
-        'Bell Manor Elementary on Winchester Way and Forest Ridge commuter traffic make tidy, contained work and school-hour awareness part of the job.'
+        'USDA point checks across Bell Manor span three distinct Cross Timbers soils: Crosstell clay-pan (CuC, Group D) on Winchester Way, well-drained Silstid loamy fine sand (SsC, Group B) toward Chattanooga Drive and Central Drive, and Gasil fine sandy loam (GuC, Group B) on 1–8% slopes toward Forest Ridge.',
+        'Fifty-year-old post oak and cedar elm root systems routinely pinch lateral pipes, heave valve boxes, and tilt spray risers along Memphis Drive, Lexington Place, and Schumac Lane—causing hidden pressure loss before brown turf appears.',
+        'Deep tree canopy beside hot concrete driveways creates split microclimates on the same quarter-acre parcel; matching nozzle precipitation rates and separating shade from sun prevents fungus under oaks while keeping curb strips green.',
+        'Settled perimeter grades around 1960s–70s slabs trap roof downspout runoff and lateral seepage from Crosstell subsoils; targeted French drains, surface catch basins, and foundation drip protect brick walls better than extra spray runtime.',
+        'Weekday school-zone congestion near Bell Manor Elementary on Winchester Way and commuter flow on Central Drive require clean, self-contained staging and scheduling that respects neighborhood access.'
       ]}
       serviceFocus={[
-        'Sprinkler repair for sunken heads, leaking valves, root-damaged laterals, and dry bands along sidewalks and drives.',
-        'Drip conversion at foundation beds so brick walls, window frames, and mulch stop getting soaked by high-pressure spray.',
-        'Controller programming and cycle-and-soak schedules for Bedford clay and the city’s 10 a.m. to 6 p.m. watering window.',
-        'Drainage planning for settled side yards, patio lows, and runoff that now aims at 50-year-old slabs.',
-        'Outdoor lighting for walkways, oaks, and front entries that matches traditional brick architecture without a modern HOA look.'
+        'Zone-by-zone sprinkler diagnostics and repair for root-crushed PVC laterals, weeping diaphragm valves, sunken risers, broken swing joints, and mismatched spray nozzles on aging Bedford systems.',
+        'Soil-matched controller programming using cycle-and-soak windows on Crosstell clay-pan lots and deeper, pressure-regulated cycles on Silstid and Gasil sandy-loam parcels—always outside Bedford’s 10 a.m. to 6 p.m. window.',
+        'Foundation and shrub-bed drip conversions with pressure regulation and filtration so water reaches azaleas, hollies, and foundation soils without soaking brick veneer, window trim, or cedar fencing.',
+        'Backflow prevention inspection and TCEQ-compliant assembly replacement aligned with the City of Bedford Cross Connection Control program for residential irrigation tie-ins.',
+        'Yard drainage planning and installation—downspout extensions, French drains, catch basins, and low-head check valves—for settled side yards, patio depressions, and 1–8% western slopes toward Forest Ridge.',
+        'Low-voltage architectural and tree-canopy outdoor lighting designed for mature oaks, brick front walks, and entry steps without glare onto neighboring windows or school-zone sidewalks.'
       ]}
       localTips={[
-        'Use shorter cycle-and-soak windows so Bedford clay can absorb water instead of sheeting toward Forest Ridge gutters or a low side yard.',
-        'Walk zones after mowing. Settling heads on 50-year-old lots tilt quickly and stripe the front lawn along Winchester and Chattanooga.',
-        'Keep spray off brick, windows, and the sidewalk. Established street views show misting and brown bands immediately.',
-        'Drop summer runtimes when nights cool. Bedford is not always under a drought stage, but Water is Awesome still publishes weekly ET advice.',
-        'Inspect valve boxes and low corners before peak heat. Slow leaks hide under oak leaves long before turf shows stress.'
+        'Identify whether your lot leans Crosstell (clay pan at 5 inches) or Silstid/Gasil (deep sandy loam). If water puddles or sheets off after 6 to 8 minutes, split the zone into two or three shorter cycles with a 45- to 60-minute soak gap.',
+        'Keep all automatic sprinkler runs finished before 10 a.m. or starting after 6 p.m. City of Bedford water conservation rules ask residents to avoid 10 a.m.–6 p.m. spraying year-round, even when no drought stage is declared.',
+        'Walk your curb line and driveway edge right after mowing. On older Bell Manor lots, sunken heads sit below St. Augustine or Bermuda thatch and dump water straight into the gutter instead of across the turf.',
+        'Check the lowest sprinkler head on sloped blocks near Oak Creek Lane and Schumac Lane five minutes after the zone shuts off. A steady trickle means the lateral is draining downhill and needs check-valve heads.',
+        'Disconnect summer schedules in October. Bedford’s watering advice notes that lawns need far less water in fall and winter—roughly an inch every two weeks in fall and even less once turf goes dormant.',
+        'Point roof downspouts away from narrow side-yard swales before blaming the sprinkler system for standing water. On Crosstell lots, trapped rainwater sits on the 48% clay subsoil for days after a storm.'
       ]}
       trustCards={[
         {
-          title: 'Curb appeal on established Mid-Cities streets',
+          title: 'Soil-mapped schedules, not guesswork',
           description:
-            'Bell Manor is not a gated HOA village, but neighbors and school traffic still see the front lawn every day. We match heads, straighten risers, and cut overspray so Winchester Way and Chattanooga Drive look even without a wholesale redesign.'
+            'Because Bell Manor straddles Crosstell Group D clay-pan soils and Silstid/Gasil Group B sandy loams, we test intake rate and static pressure on your lot instead of copying a generic Bedford clay runtime.'
         },
         {
-          title: 'Water efficiency under Bedford rules',
+          title: 'Root-safe repair on mature oak lots',
           description:
-            'Bedford asks residents to skip irrigation between 10 a.m. and 6 p.m. even when no drought stage is active. We set start times, rain and freeze sensors, and Water is Awesome weekly guidance so systems are not running like it is still August in October.'
+            'Decades-old oaks and elms on Winchester Way, Memphis Drive, and Chattanooga Drive leave tight corridors for trenching. We hand-dig around structural roots, isolate leaks cleanly, and reroute vulnerable laterals where needed.'
         },
         {
-          title: 'Clay, shade, and root-bound laterals',
+          title: 'Bedford conservation & backflow compliance',
           description:
-            'Expansive clay plus fifty years of oak and elm roots is the usual Bell Manor challenge. Long single cycles run off; shade pockets stay wet; PVC cracks. We rebalance zones and repair laterals instead of only adding runtime.'
+            'We configure controllers for Bedford’s 10 a.m. to 6 p.m. restriction, two-day-or-less watering guidance, rain/freeze shutoff sensors, and TCEQ-compliant backflow assemblies under Texas irrigator license LI22462.'
         },
         {
-          title: 'Foundation drip and storm drainage',
+          title: 'Slab-conscious drip and drainage',
           description:
-            '1960s–70s slabs do better with filtered drip at the beds than with spray hitting brick. After heavy rain we look at settled side yards and downspout discharge so irrigation is not fighting standing water against the foundation.'
+            'Older 1960s–70s brick ranches lose mulch and develop damp side yards when high-pressure spray hits walls. Converting beds to pressure-regulated drip and routing downspout water away from settled grade solves both issues together.'
         }
       ]}
-      reviews={[
-        fortWorthReview
-          ? {
-              reviewer: fortWorthReview.name,
-              location: 'Fort Worth, TX',
-              date: fortWorthReview.time,
-              quote: fortWorthReview.content,
-              stars: fortWorthReview.stars
-            }
-          : {
-              reviewer: 'Michael Thompson',
-              location: 'Fort Worth, TX',
-              date: '2 months ago',
-              quote:
-                'Texas Best Sprinklers transformed our lawn with a state-of-the-art irrigation system. Our water bills have decreased, and our lawn has never looked better.',
-              stars: 5
-            },
-        arlingtonReview
-          ? {
-              reviewer: arlingtonReview.name,
-              location: 'Arlington, TX',
-              date: arlingtonReview.time,
-              quote: arlingtonReview.content,
-              stars: arlingtonReview.stars
-            }
-          : {
-              reviewer: 'Sarah Johnson',
-              location: 'Arlington, TX',
-              date: '3 months ago',
-              quote:
-                'As a property manager, I have worked with many irrigation companies. Texas Best Sprinklers is professional and reliable, and the smart controller work saved water.',
-              stars: 5
-            },
-        kellerReview
-          ? {
-              reviewer: kellerReview.name,
-              location: 'Keller, TX',
-              date: kellerReview.time,
-              quote: kellerReview.content,
-              stars: kellerReview.stars
-            }
-          : {
-              reviewer: 'David Rodriguez',
-              location: 'Keller, TX',
-              date: '1 month ago',
-              quote:
-                'I partner with Texas Best Sprinklers on client projects. Their attention to detail and technical expertise keeps landscapes supported by the right irrigation.',
-              stars: 5
-            }
-      ]}
+      includeReviewSchema={false}
+      reviews={[]}
       gallery={[
         {
           src: '/assets/images/optimized/Sprinkler-Repair.png',
-          alt: 'Sprinkler zone repair and nozzle matching on a North Texas lawn',
-          caption: 'Zone repair and nozzle matching — nearby DFW, not a claimed Bell Manor street photo'
+          alt: 'Sprinkler zone repair and nozzle calibration on a North Texas residential lawn',
+          caption: 'Zone repair and matched-precipitation nozzle calibration — nearby DFW project photo'
         },
         {
           src: '/assets/images/optimized/drainage/3249.webp',
-          alt: 'Drainage work at a low patio on a Texas Best Sprinklers project',
-          caption: 'French drain at a low patio — nearby DFW project photo'
+          alt: 'Residential French drain and yard drainage installation along a low patio',
+          caption: 'French drain installation along a low side yard — nearby DFW project photo'
         },
         {
           src: '/assets/images/optimized/lighting/3419.webp',
-          alt: 'Outdoor lighting on trees and a walkway from a Texas Best Sprinklers project',
-          caption: 'Landscape lighting at trees and walkways — nearby DFW project photo'
+          alt: 'Low-voltage tree and walkway landscape lighting on a North Texas home',
+          caption: 'Low-voltage canopy and walkway lighting — nearby DFW project photo'
         }
       ]}
-      caseStudy={{
-        heading: 'Featured work for homes like these in Bell Manor',
-        title: 'Sunken heads, a wet side yard, and a controller still on a summer program',
-        image: '/assets/images/optimized/Irrigation-Repair.png',
-        imageAlt: 'Irrigation diagnostic and repair work on a North Texas residential system',
-        locationNote: 'Composite of typical Bedford / nearby DFW service — not a named Bell Manor street.',
-        body: 'A common call on 1960s–70s Bedford lots looks like this: the sunny strip by the driveway browns out, turf under the oaks stays dark and soft, and a side-yard corner holds water against the brick after storms. Clay sheds a long watering cycle before roots drink. Original heads have sunk below the mower line and spray the sidewalk. We map zones, check pressure and head height, match nozzles so throw and precipitation line up, and move foundation beds onto drip where spray was hitting walls and mulch. Controller runtimes move to cycle-and-soak windows that start before 10 a.m. If the wet corner is irrigation plus settled grade and downspouts, we talk through drainage options instead of pretending more spray will dry it out. No invented pipe footage — the right scope comes from walking the lot.'
-      }}
       considerations={[
         {
-          title: 'Bell Manor clay and cycle-and-soak',
+          title: 'Crosstell-Urban land complex (CuC) along Winchester Way and Stadium Drive',
           description:
-            'Expansive North Texas clay on Bell Manor lots often rejects a long first cycle. Shorter repeats let water move into the root zone instead of sliding toward Forest Ridge gutters, fence lines, and settled side yards.'
+            'USDA point checks around Bell Manor Elementary (1300 Winchester Way) and north toward Stadium Drive and Hoot Smith Drive return Crosstell-Urban land complex, 1 to 5 percent slopes (55% Crosstell, 30% Urban land, Hydrologic Group D). The top 0 to 13 cm (about 5 inches) is fine sandy loam with 68% sand and only 10% clay, but below 13 cm clay jumps abruptly to 48%. Water enters the surface quickly, then hits that dense clay layer and moves sideways downslope. Long continuous runs waste water into side yards and street gutters, so we break turf runtimes into short cycle-and-soak passes and inspect side-yard swales for perched storm runoff.'
         },
         {
-          title: 'Heat, ET, and Bell Manor controller schedules',
+          title: 'Silstid-Urban land complex (SsC) toward Chattanooga Drive, Lexington Place, and Central Drive',
           description:
-            'Mid-Cities summers push evapotranspiration hard. We set seasonal programs and point homeowners to Water is Awesome weekly guidance so Bell Manor systems are not stuck on a peak-heat runtime in cooler months.'
+            'East and south of the school toward Chattanooga Drive, Lexington Place, and Central Drive, USDA maps the Silstid-Urban land complex, 1 to 5 percent slopes (50% Silstid, 40% Urban land, well drained, Hydrologic Group B). Here the top 69 cm (roughly 27 inches) averages 83.1% sand, 9.4% silt, and just 7.5% clay. Sandy loams drain rapidly and hold less moisture per inch than clay, so full-sun front strips near concrete drives can stress quickly in July and August. We use pressure-regulated spray bodies or rotary nozzles that resist wind misting and set deeper, soil-appropriate cycles within Bedford’s allowed watering hours.'
         },
         {
-          title: 'Shade versus sun under Bell Manor oaks and elms',
+          title: 'Gasil-Urban land complex (GuC) on sloped western lots near Schumac Lane and Oak Creek Lane',
           description:
-            'Post oak and cedar elm canopies create shade pockets next to open turf along Winchester Way and Chattanooga Drive. Shade and sun zones need different nozzles and runtimes, or one side stays soggy while the street strip dies.'
+            'Along the western side of Bell Manor near Schumac Lane, Oak Creek Lane, and the Forest Ridge Drive edge, USDA maps Gasil-Urban land complex, 1 to 8 percent slopes (55% Gasil, 30% Urban land, well drained, Hydrologic Group B), with 69.6% sand over a 25% clay sandy clay loam subsoil. Slopes reaching 8% create noticeable elevation drop from the front yard to the back fence or street curb. Without in-stem check valves on lower heads, water trapped in lateral pipes drains out at the bottom of the slope after every cycle, leaving a muddy patch right beside the sidewalk.'
         },
         {
-          title: 'Aging Bell Manor irrigation and foundation drip',
+          title: 'Aging 1960s–70s irrigation infrastructure and root intrusion',
           description:
-            'Fifty-year-old laterals, valves, and wiring fail under root pressure and clay movement. Foundation beds on brick ranches perform better on filtered drip than on spray. We repair what still works and convert beds instead of watering the slab.'
+            'Many Bell Manor homes carry irrigation systems that have been patched by several owners over thirty or forty years. It is common to find mixed brands of spray heads on the same zone, brittle thin-wall PVC squeezed by oak roots, buried valve boxes with corroded wire splices, and outdated mechanical or dial timers with no rain sensor. Simply raising runtime on a controller masks a broken lateral or low-pressure valve while driving up the Bedford water bill. A structured pressure and head-by-head audit lets us repair failing parts cleanly while keeping sound piping in service.'
+        },
+        {
+          title: 'Mature oak shade versus full-sun curb strips',
+          description:
+            'Half a century of canopy growth means a single Bell Manor front yard often has dense St. Augustine shade beneath post oaks right beside a blistering Bermuda strip along the driveway or curb. Running both areas on one mismatched nozzle set either drowns the shade—inviting brown patch and shallow roots—or scorches the sun strip. Re-nozzling to matched precipitation rates, splitting shade and sun onto separate valves where feasible, and converting foundation shrub beds to drip resolves uneven turf without wasting water.'
+        },
+        {
+          title: 'Settled side yards, downspout discharge, and older brick slabs',
+          description:
+            'Over fifty years, perimeter backfill around older Bedford foundations settles while turf builds up near fence lines. After a spring thunderstorm, roof downspouts dump hundreds of gallons into narrow side yards that no longer slope positively to the street. On Crosstell lots, that water sits atop the 48% clay subsoil right beside the slab. Pairing solid-pipe downspout routing with targeted French drains or catch basins moves stormwater off the lot cleanly before it saturates the foundation zone.'
         }
       ]}
       pricing={[
-        { label: 'Irrigation repair', range: '$180–$500 typical projects' },
-        { label: 'Drip conversion or expansion', range: '$400–$1,400' },
-        { label: 'Drainage planning and install', range: '$1,900–$7,500' }
+        {
+          label: 'Zone diagnostics & sprinkler repair',
+          range: 'Quoted on site after pressure, valve, wiring, and head-by-head coverage check'
+        },
+        {
+          label: 'Foundation & shrub-bed drip conversion',
+          range: 'Quoted on site based on bed layout, valve access, pressure regulation, and filtration'
+        },
+        {
+          label: 'Smart controller, sensor & backflow upgrade',
+          range: 'Quoted on site after inspecting existing wiring, master valve, and backflow assembly'
+        },
+        {
+          label: 'Yard drainage, French drains & downspout routing',
+          range: 'Quoted on site based on lot grade, soil type, trench access, and discharge point'
+        }
       ]}
       processSteps={[
-        'Bell Manor site assessment and issue mapping',
-        'Flow, pressure, and runtime diagnosis',
-        'Repair and upgrade recommendations that fit established brick lots and school-street access',
-        'Implementation, cleanup, and zone testing',
-        'Walkthrough, seasonal schedule, and 3-year new-install warranty if a new system is installed'
+        'Walk your Bell Manor property to map sun/shade zones, soil behavior (Crosstell clay-pan vs. Silstid/Gasil sandy loam), settled grades, and visible overspray',
+        'Run every irrigation zone to measure static and working pressure, locate root-pinched laterals or weeping valves, and check head height and nozzle uniformity',
+        'Review prioritized repair, drip conversion, controller, or drainage options in plain language with a clear on-site written quote before work begins',
+        'Complete repairs with hand-dug root care around mature oaks, pressure-regulated components, clean backfill, and respect for Winchester Way school-hour traffic',
+        'Program your controller for City of Bedford watering hours and seasonal Water is Awesome guidance, test every repaired zone with you, and review seasonal maintenance'
       ]}
       faqs={[
         {
-          question: 'Do I need HOA or city approval for sprinkler or drainage work in Bell Manor?',
+          question: 'What are the City of Bedford watering rules for Bell Manor homeowners?',
           answer:
-            'Bell Manor is an established Bedford subdivision and typically does not operate like a gated architectural HOA. Irrigation repairs that replace heads, valves, or controller settings usually stay within the existing layout. Drainage that changes grading or visible piping, and lighting that alters the street view, may still need City of Bedford guidance depending on scope. We describe the visible work before it starts so you can check any deed restrictions or city requirements. We do not file permit or association applications unless that is arranged separately.'
+            'The City of Bedford Water Conservation program asks all residents to avoid automatic landscape watering between 10 a.m. and 6 p.m. every day, even when no formal drought stage is active. Bedford’s watering advice also recommends watering twice a week or less, using cycle-and-soak to prevent runoff, and cutting back sharply in fall and winter. Exceptions to the 10 a.m.–6 p.m. window include hand watering, soaker hoses, establishing new sod, seed, or hydromulch, and irrigation system maintenance, repair, or testing. Always check bedfordtx.gov/665/Water-Conservation for any drought-stage updates.'
         },
         {
-          question: 'How should we water Bell Manor clay, shade, and older lots?',
+          question: 'Why does part of Bell Manor drain fast while another block stays soggy?',
           answer:
-            'Most Bell Manor yards need cycle-and-soak on turf, separate runtimes for oak shade versus the sunny driveway strip, and drip at foundation beds. Long single cycles sheet across clay and collect in settled side yards. We set programs around Bedford’s 10 a.m. to 6 p.m. watering window and Water is Awesome weekly advice, then fine-tune after watching how clay absorbs on your lot.'
+            'Bell Manor sits across a real soil boundary in the USDA Tarrant County soil survey. Around Winchester Way and Bell Manor Elementary, Crosstell-Urban land complex (CuC) puts five inches of sandy loam over a dense 48% clay subsoil that perches water after rain or long cycles. East and south toward Chattanooga Drive and Central Drive, Silstid-Urban land complex (SsC) is over 83% sand down past two feet and drains rapidly. Western blocks toward Forest Ridge sit on Gasil fine sandy loam (GuC) with slopes up to 8%. Matching cycle length and drainage to your exact soil fixes both extremes.'
         },
         {
-          question: 'What do repairs vs drip vs drainage typically cost here?',
+          question: 'Do I need a permit or backflow device for irrigation work in Bedford?',
           answer:
-            'Sibling neighborhood pages use these typical ranges: irrigation repair $180–$500, drip conversion or expansion $400–$1,400, and drainage planning and install $1,900–$7,500. Clay, access, existing pipe condition, and how far grade has settled toward the slab change price. An on-site quote is required; these figures are planning ranges, not a bid.'
+            'Routine repairs—such as replacing broken sprinkler heads, rebuilding an existing valve, fixing a lateral leak, or swapping a controller—typically stay within your existing permitted system. New irrigation installations or major modifications require a City of Bedford irrigation permit, and under the City of Bedford Cross Connection Control program (enforcing TCEQ 30 TAC Chapter 290), residential irrigation systems connected to potable water must have an approved, testable backflow prevention assembly such as a double-check valve assembly. We work under Texas irrigator license LI22462 and walk through any permit or backflow needs before starting.'
         },
         {
-          question: 'How fast can a leak or dry zone be diagnosed in Bell Manor?',
+          question: 'Can you convert my front brick foundation beds from spray heads to drip?',
           answer:
-            'Most common head, valve, and controller issues can be diagnosed on the first visit, and many repairs finish the same day when standard parts are on the truck. Root-damaged laterals, main-line leaks, or drainage that needs a layout may need a follow-up. Same-week scheduling is typical; active leaks get priority. We plan around school drop-off on Winchester Way when we can.'
+            'Yes. On 1960s–70s Bell Manor brick ranches, old fixed spray heads along front beds frequently mist brick walls, stain windows, wash out mulch, and wet wood trim while missing dense shrub roots. Converting a bed zone to pressure-regulated, filtered drip tubing delivers slow, even moisture directly to root zones and foundation soils—and hand watering or soaker/drip methods also reduce evaporation losses.'
         },
         {
-          question: 'How do you set controllers for local watering rules?',
+          question: 'How do you handle drainage in narrow side yards between older Bedford homes?',
           answer:
-            'Bedford asks residents to avoid irrigation between 10 a.m. and 6 p.m. even when no formal drought stage is posted. We program start times that fit that window, add rain and freeze protection where hardware allows, and use cycle-and-soak so clay is not running water into the street. Seasonal check-ups keep the controller from treating October like August. Confirm the latest notice on the City of Bedford water conservation page before changing days yourself.'
+            'We start by checking where roof downspouts discharge, whether turf buildup along the fence line is damming runoff, and whether an uphill sprinkler zone is contributing water. Depending on grade and soil, the cleanest fix may combine solid-pipe downspout extensions, surface catch basins at low pockets, and a properly sloped French drain discharging to a safe front-curb or rear-swale outlet. We map utility lines and tree roots before digging.'
+        },
+        {
+          question: 'My sprinkler heads keep sinking or tilting along the driveway—why does that happen?',
+          answer:
+            'Over decades, turf thatch builds up while sandy surface soil shifts around rigid risers, and mowers or parked wheels clip heads set too close to the concrete edge. Replacing rigid risers with flexible swing joints, raising heads to grade, and installing pressure-regulated bodies with matched nozzles keeps spray arcs level and off your driveway and sidewalk.'
         }
       ]}
       relatedAreas={[
         {
           name: 'Bedford Heights',
-          description: 'Sprinkler repair, irrigation tuning, and drainage planning for established Bedford Heights homes.',
+          description: 'Sprinkler repair, controller tuning, and drainage planning for nearby Bedford Heights homes.',
           link: '/bedford/bedford-heights'
         },
         {
           name: 'Mayfair Hills',
-          description: 'Controller tuning, leak repair, and clay-soil watering help across nearby Bedford streets.',
+          description: 'Irrigation diagnostics, drip upgrades, and storm runoff solutions for established Mayfair Hills lots.',
           link: '/bedford/mayfair-hills'
         },
         {
           name: 'Bedford Meadows',
-          description: 'Seasonal sprinkler service and drainage planning for Mid-Cities lots in Bedford.',
+          description: 'Zone balancing, valve repair, and yard drainage across neighboring Bedford Meadows streets.',
           link: '/bedford/bedford-meadows'
         },
         {
           name: 'Stonegate',
-          description: 'Irrigation diagnostics and outdoor lighting support for nearby Bedford neighborhoods.',
-          link: '/bedford'
+          description: 'Sprinkler system check-ups, foundation drip, and landscape lighting in nearby Stonegate.',
+          link: '/bedford/stonegate'
         }
       ]}
       popularServices={[
         {
           title: 'Sprinkler Repair',
-          description: 'Head replacement, valve leaks, root-damaged laterals, and dry spots on established Bell Manor lawns.',
+          description: 'Root-damaged PVC laterals, leaking valves, sunken heads, and coverage repairs on older Bell Manor systems.',
           link: '/services/sprinkler-repair'
         },
         {
-          title: 'Drainage Solutions',
-          description: 'Planning for settled side yards, patio lows, and clay saturation near older Bedford slabs.',
-          link: '/services/drainage-solutions'
+          title: 'Drip Irrigation',
+          description: 'Pressure-regulated, filtered drip conversions for brick foundation beds and mature oak root zones.',
+          link: '/services/drip-irrigation'
         },
         {
-          title: 'Drip Irrigation',
-          description: 'Foundation-bed conversions that keep water on plants instead of brick, mulch, and window frames.',
-          link: '/services/drip-irrigation'
+          title: 'Drainage Solutions',
+          description: 'French drains, catch basins, and downspout routing for settled side yards and Crosstell clay-pan runoff.',
+          link: '/services/drainage-solutions'
         }
       ]}
       attractions={[
         {
-          name: 'Bell Manor Elementary',
+          name: 'Bell Manor Elementary School',
           url: 'https://bellmanor.hebisd.edu/',
           description:
-            'HEB ISD campus at 1300 Winchester Way, inside the neighborhood. School-zone traffic and the campus lawn are everyday context for how front yards on this street are seen and used.'
+            'Hurst-Euless-Bedford ISD campus at 1300 Winchester Way in the heart of the neighborhood, anchoring weekday pedestrian and drop-off traffic along Winchester Way.'
         },
         {
           name: 'Generations Park at Boys Ranch',
           url: 'https://bedfordtx.gov/454/Generations-Park-at-Boys-Ranch',
           description:
-            'The city’s 68-acre park on Forest Ridge Drive with The Center, an outdoor water park, ballfields, a lake loop, and disc golf — a short trip west of Bell Manor streets.'
+            'Bedford’s flagship park on Forest Ridge Drive featuring The Center, outdoor aquatic area, lake trail, sports fields, and open greenspace minutes west of Bell Manor.'
         },
         {
           name: 'Bedford Public Library',
           url: 'https://bedfordlibrary.org/',
           description:
-            'The library at 2424 Forest Ridge Drive is a regular stop for families along Winchester Way and a straightforward landmark when placing Bell Manor on the Bedford map.'
+            'Civic library campus at 2424 Forest Ridge Drive serving Bell Manor families and Mid-Cities residents just across from the western edge of the subdivision.'
         },
         {
           name: 'Old Bedford School',
           url: 'https://www.bedfordtx.gov/obs',
           description:
-            'The historic school on School Lane, near the library and City Hall, is a local gathering place and a reminder that this part of Bedford grew up around neighborhood campuses.'
+            'Historic 1915 landmark on School Lane near City Hall that hosts community events and reflects the long-established neighborhood character of central Bedford.'
         },
         {
-          name: 'City of Bedford Parks & Recreation',
-          url: 'https://bedfordtx.gov/214/Parks-Recreation',
+          name: 'City of Bedford Water Conservation',
+          url: 'https://bedfordtx.gov/665/Water-Conservation',
           description:
-            'City listings for parks, trails, and recreation programs, including Generations Park and smaller neighborhood greenspace residents use through the week.'
+            'Official municipal resource for Bedford’s 10 a.m. to 6 p.m. watering restriction, EPA WaterSense partnership, and seasonal outdoor water-saving tips.'
         }
       ]}
       localLivingContent={
         <>
           <p>
-            Daily life around Bell Manor is tied to the{' '}
+            Bell Manor sits in a walkable pocket of south-central{' '}
             <a
-              href="https://bedfordtx.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/bedford"
               className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
             >
-              City of Bedford
-            </a>
-            , campuses in the{' '}
-            <a
-              href="https://www.hebisd.edu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
-            >
-              Hurst-Euless-Bedford Independent School District
-            </a>
-            , and the neighborhood campus at{' '}
+              Bedford
+            </a>{' '}
+            where families walk to{' '}
             <a
               href="https://bellmanor.hebisd.edu/"
               target="_blank"
@@ -328,8 +309,17 @@ export default function BellManorPage() {
               className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
             >
               Bell Manor Elementary
-            </a>
-            . Families also use{' '}
+            </a>{' '}
+            in the{' '}
+            <a
+              href="https://www.hebisd.edu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
+            >
+              Hurst-Euless-Bedford ISD
+            </a>{' '}
+            and head west to Forest Ridge Drive for{' '}
             <a
               href="https://bedfordtx.gov/454/Generations-Park-at-Boys-Ranch"
               target="_blank"
@@ -346,11 +336,30 @@ export default function BellManorPage() {
               className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
             >
               Bedford Public Library
-            </a>{' '}
-            on Forest Ridge Drive — which is why overspray onto walks and uneven front turf gets noticed quickly.
+            </a>
+            . Keeping front lawns even and sidewalks dry along Winchester Way, Memphis Drive, Chattanooga Drive, and
+            Central Drive matters both for curb appeal and for protecting fifty-year-old slabs.
           </p>
           <p>
-            Outdoor watering here follows Tarrant County supply reality. Check weekly advice from{' '}
+            Before adjusting your controller, review the{' '}
+            <a
+              href="https://bedfordtx.gov/665/Water-Conservation"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
+            >
+              City of Bedford water conservation rules
+            </a>
+            , the city’s{' '}
+            <a
+              href="https://bedfordtx.gov/226/Cross-Connection-Backflow"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
+            >
+              cross-connection and backflow standards
+            </a>
+            , and weekly Tarrant County ET updates from{' '}
             <a
               href="https://waterisawesome.com/"
               target="_blank"
@@ -359,40 +368,47 @@ export default function BellManorPage() {
             >
               Water is Awesome
             </a>
-            , regional context from the{' '}
+            . When you need hands-on help with{' '}
             <a
-              href="https://www.trwd.com/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/services/sprinkler-repair"
               className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
             >
-              Tarrant Regional Water District
+              sprinkler repair
             </a>
-            , and the city’s{' '}
+            ,{' '}
             <a
-              href="https://bedfordtx.gov/665/Water-Conservation/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/services/drip-irrigation"
               className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
             >
-              water conservation page
+              drip irrigation
             </a>
-            , which currently asks residents to skip irrigation from 10 a.m. to 6 p.m. History and events at{' '}
+            ,{' '}
             <a
-              href="https://www.bedfordtx.gov/obs"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/services/french-drains"
               className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
             >
-              Old Bedford School
+              French drains
+            </a>
+            , or{' '}
+            <a
+              href="/services/outdoor-lighting"
+              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
+            >
+              outdoor lighting
+            </a>
+            , reach out through our{' '}
+            <a
+              href="/contact"
+              className="font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4"
+            >
+              contact page
             </a>{' '}
-            sit a few minutes west — useful civic context, not a reason to ignore lot-level drip at foundations or drainage after
-            storms.
+            for an on-site evaluation.
           </p>
         </>
       }
-      ctaTitle="Ready to Improve Irrigation in Bell Manor?"
-      ctaSubtitle="Free quote for sprinkler repair, drip, drainage, or lighting. Call (817) 304-7896. Licensed irrigator LI22462."
+      ctaTitle="Schedule a Bell Manor Irrigation or Drainage Walk-Through"
+      ctaSubtitle="On-site diagnostics for sprinkler repair, foundation drip, backflow compliance, and yard drainage in Bedford. Call (817) 304-7896. Licensed irrigator LI22462."
     />
   );
 }
