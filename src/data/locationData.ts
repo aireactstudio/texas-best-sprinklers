@@ -485,7 +485,8 @@ export const locationData = {
       },
       {
         name: 'Tierney Road',
-        description: 'Sprinkler repair, irrigation tuning, drainage planning, and lighting support for Tierney Road homeowners in Arlington, TX.',
+        description:
+          'Sprinkler repair, foundation drip, and hillside drainage along Tierney Road, Meadowbrook Drive, Jenson Road, and Watson Street on the East Fort Worth (76112)–West Arlington border across Crosstell claypan and Aledo-Bolar limestone slopes. Click to learn more →',
         link: '/arlington/tierney-road'
       }
     ],
@@ -551,7 +552,8 @@ export const locationData = {
       },
       {
         name: 'Glenwyck Farms',
-        description: 'Sprinkler repair, irrigation tuning, drainage planning, and lighting support for Glenwyck Farms homeowners in Westlake, TX.',
+        description:
+          'Estate sprinkler repair, filtered drip, and Kirkwood Branch drainage along Broken Bend Drive, Fair Oaks Drive, River Oaks Drive, and Creekwood Court across Crosstell, Rader, and Gasil soils, tuned for Westlake watering and SCTracking backflow rules. Click to learn more →',
         link: '/westlake/glenwyck-farms'
       },
       {
