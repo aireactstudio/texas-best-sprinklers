@@ -246,7 +246,7 @@ export const locationData = {
       {
         name: 'Stone Lakes',
         description:
-          'Sprinkler repair, drip conversion, and drainage planning for Stone Lakes homes south of FM 1709, platted from 1991 through 1995 and built out by 1997, with controllers set for the City of Southlake twice-weekly schedule. Click to learn more →',
+          'Sprinkler repair, drip, and pond-edge drainage for 1990s Stone Lakes homes south of FM 1709 on Stone Lakes Drive, Stratford Drive, and Normandy Drive across Gasil, Crosstell, and Rader soils, set for the Southlake twice-weekly schedule. Click to learn more →',
         link: '/southlake/stone-lakes'
       },
       {
@@ -405,7 +405,7 @@ export const locationData = {
       {
         name: 'The Estates at Tour 18',
         description:
-          'Irrigation repair, drip conversion, and drainage for gated Estates at Tour 18 lots on Tour 18 Drive, Baltusrol Drive, and Amen Corner — house even Tuesday/Friday or odd Wednesday/Saturday days, not the HOA Monday/Thursday commons clock. Click to learn more →',
+          'Golf-frontage sprinkler repair, drip, and slope drainage for gated Estates at Tour 18 lots on Tour 18 Drive, Lighthouse Drive, Baltusrol Drive, and Pine Valley Drive across Gasil, Callisburg, and Birome-Rayex-Aubrey soils. Click to learn more →',
         link: '/flower-mound/estates-at-tour-18'
       },
       'Highland Village',
