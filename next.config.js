@@ -141,6 +141,18 @@ const nextConfig = {
         destination: '/services/:slug',
         permanent: false,
       },
+      // Old city service URLs that now 404 (GSC "Not found"). Permanent redirects
+      // to the current matching service pages. Only these two URLs in this change.
+      {
+        source: '/argyle/sprinkler-system-check-up-services-in-argyle-tx',
+        destination: '/services/sprinkler-system-check-up',
+        permanent: true,
+      },
+      {
+        source: '/saginaw/irrigation-repair-services-in-saginaw-tx',
+        destination: '/services/irrigation-repair',
+        permanent: true,
+      },
     ];
   },
 }
