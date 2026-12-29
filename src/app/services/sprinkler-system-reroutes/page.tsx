@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import Link from 'next/link';
 import { GitFork } from 'lucide-react';
 import { ServiceType } from '@/data/serviceTypes';
 import ServicePageLayout from '@/components/templates/ServicePageLayout';
@@ -105,6 +106,18 @@ export default function SprinklerSystemReroutesPage() {
         </div>
       </div>
       
+      {/* Fort Worth city page link */}
+      <div className="mt-16">
+        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-irrigation-blue">Sprinkler reroutes in Fort Worth</h2>
+        <p className="text-gray-800 leading-relaxed">
+          Planning a pool, patio, or addition in Fort Worth? See{' '}
+          <Link href="/fort-worth/sprinkler-system-reroutes-services-in-fort-worth-tx" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+            sprinkler system reroutes in Fort Worth, TX
+          </Link>{' '}
+          for local soil conditions, the city&apos;s 20% alteration permit rule, and twice-a-week watering days.
+        </p>
+      </div>
+
       {/* Bottom sections */}
       <div className="mt-20">
         <ServiceAreaLocator

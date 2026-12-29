@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import Link from 'next/link';
 import { Settings } from 'lucide-react';
 import { ServiceType } from '@/data/serviceTypes';
 import ServicePageLayout from '@/components/templates/ServicePageLayout';
@@ -105,6 +106,18 @@ export default function IrrigationRepairPage() {
         </div>
       </div>
       
+      {/* Fort Worth city page link */}
+      <div className="mt-16">
+        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-irrigation-blue">Irrigation repair in Fort Worth</h2>
+        <p className="text-gray-800 leading-relaxed">
+          For leaks, valve problems, and broken heads in Fort Worth, see{' '}
+          <Link href="/fort-worth/irrigation-repair-services-in-fort-worth-tx" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+            irrigation repair in Fort Worth, TX
+          </Link>{' '}
+          for how local clay and shallow limestone soils and the city&apos;s watering rules affect diagnosis and scheduling.
+        </p>
+      </div>
+
       {/* FULL WIDTH SECTIONS - These will span the entire width below the sidebar */}
       
       {/* Areas Served - Full width section */}
