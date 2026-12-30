@@ -1,186 +1,358 @@
 import React from 'react';
 import NeighborhoodPageTemplate from '@/components/templates/NeighborhoodPageTemplate';
 
+const bodyLink =
+  'font-semibold text-irrigation-blue hover:text-irrigation-darkBlue underline decoration-2 underline-offset-4';
+const darkLink =
+  'font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4';
+
 export default function TierneyRoadPage() {
   return (
     <NeighborhoodPageTemplate
-      cityName='Arlington'
-      citySlug='arlington'
-      neighborhoodName='Tierney Road'
-      canonicalUrl='https://sprinkleranddrains.com/arlington/tierney-road'
-      pageTitle='Tierney Road Sprinkler Services in Arlington, TX'
-      metaDescription='Sprinkler repair, irrigation tune-ups, drainage planning, and outdoor lighting support for Tierney Road homeowners in Arlington, TX.'
-      heroTitle='Tierney Road Sprinkler Services in Arlington, TX'
-      heroDescription='Licensed irrigation, sprinkler repair, drainage, and lighting service for Tierney Road homes with North Texas clay soil, established turf areas, and detailed landscape beds throughout Arlington.'
-      introHeading='Irrigation Planning for Tierney Road Properties'
-      intro='Tierney Road homeowners in Arlington deal with the same North Texas irrigation challenges that affect properties across the region — heavy clay soil that sheds water before roots can absorb it, summer heat that stresses turf quickly when coverage gaps appear, and drainage low spots that collect water after storms. Texas Best Sprinklers, Drainage and Lighting provides sprinkler diagnostics, repair, seasonal tuning, and drainage planning for Tierney Road properties, helping homeowners protect their lawns and landscapes without wasting water or guessing at controller settings.'
+      cityName="Arlington"
+      citySlug="arlington"
+      neighborhoodName="Tierney Road"
+      canonicalUrl="https://sprinkleranddrains.com/arlington/tierney-road"
+      pageTitle="Tierney Road Sprinkler Repair, Drip & Drainage | East Fort Worth & West Arlington, TX"
+      metaDescription="Sprinkler repair, foundation drip, and hillside drainage along Tierney Road, Meadowbrook Drive, Jenson Road, and Watson Street on the East Fort Worth (76112) and West Arlington border. USDA Crosstell and Aledo-Bolar soil tuning, twice-weekly watering compliance. Call (817) 304-7896."
+      heroTitle="Tierney Road Sprinkler Repair, Drip & Yard Drainage"
+      heroDescription="Established residential lots along Tierney Road, South Tierney Road, Meadowbrook Drive, Jenson Road, and Watson Street sit on the East Fort Worth (76112)–West Arlington border where Crosstell claypan lots meet steep Aledo-Bolar limestone slopes. We fix aging systems, add foundation drip, and redirect hillside runoff."
+      introHeading="Why Tierney Road lots face a sharp claypan-to-limestone soil transition"
+      intro={
+        <>
+          <p>
+            The Tierney Road corridor sits right on the East Fort Worth (76112) and West Arlington border, anchored by
+            Tierney Road and South Tierney Road where they intersect the Meadowbrook Drive corridor just west of Loop
+            820 and the Handley–West Arlington line. Residential blocks along Tierney Road, Tierney Court North, Tierney
+            Court South, Jenson Road, Jenson Circle, Jenson Court, Malinda Lane North and South, Meadow Court, Watson
+            Street, Watson Court, Queen Street, Queen Court, Spear Street, Junius Street, Barnett Street, Morris Avenue,
+            Lambeth Lane, and Greenhill Circle feature mature mid-century homes, deep shade trees, and rolling terrain
+            that climbs steeply toward the east. Because this corridor bridges East Fort Worth and West Arlington,
+            homeowners frequently look for an irrigator who understands both the local topography and the exact city
+            water utility governing their street address.
+          </p>
+          <p>
+            USDA Soil Survey (SSURGO) point checks along Tierney Road explain why irrigation and yard drainage behave so
+            differently here than on flat suburban subdivisions. From Tierney Court North down through central Tierney
+            Road and South Tierney Road, USDA maps the Crosstell-Urban land complex, 1 to 5 percent slopes (map unit
+            CuC, Hydrologic Group D)—roughly 55 percent Crosstell fine sandy loam over a dense, smectitic claypan
+            subsoil paired with 30 percent impervious urban cover from roofs, driveways, and streets. Move just a few
+            blocks east toward Meadowbrook Drive, Greenhill Circle, Lambeth Lane, and the ridge leading toward Loop 820
+            and West Arlington, and the soil shifts abruptly to the Aledo-Bolar-Urban land complex, 3 to 20 percent
+            slopes (map unit AuE)—40 percent urban land, 35 percent shallow, gravelly Aledo soil over limestone bedrock
+            (Hydrologic Group D), and 20 percent Bolar calcareous loam (Hydrologic Group C).
+          </p>
+          <p>
+            That side-by-side geology creates a double challenge for Tierney Road homeowners. On the elevated
+            Aledo-Bolar slopes to the east, shallow rocky soil holds very little water, so sprinklers run off into the
+            street within minutes if heads are not matched and cycled—while heavy rain sheets downhill rapidly toward
+            lower streets. Down on the Crosstell-Urban land lots along Tierney Road, Jenson Road, and Watson Street,
+            that downhill runoff hits five inches of sandy loam over dense claypan and stalls beside older pier-and-beam
+            or slab foundations, narrow side yards, and settled walkways.
+          </p>
+          <p>
+            Texas Best Sprinklers, Drainage and Lighting serves homeowners along Tierney Road and the surrounding West
+            Arlington / East Fort Worth corridor under Texas licensed irrigator LI22462. We program controllers around
+            each address’s actual municipal utility—whether{' '}
+            <a
+              href="https://www.fortworthtexas.gov/departments/water/savefwwater/irrigation/twice-per-week"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={bodyLink}
+            >
+              Fort Worth Water’s year-round twice-weekly SmartWatering rules
+            </a>{' '}
+            for 76112 Tierney Road addresses or{' '}
+            <a
+              href="https://www.arlingtontx.gov/City-Services/Water-Utilities/Water-Utilities/Water-Conservation"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={bodyLink}
+            >
+              Arlington Water Utilities conservation standards
+            </a>{' '}
+            just across the city line—and inspect every zone in person before quoting through our{' '}
+            <a href="/contact" className={bodyLink}>
+              contact page
+            </a>
+            .
+          </p>
+        </>
+      }
       highlights={[
-        'Licensed irrigator service for Tierney Road homeowners who need dependable sprinkler diagnostics, repair, and seasonal calibration in Arlington, TX.',
-        'North Texas clay-soil watering strategies that reduce runoff, pooling, and uneven turf stress during extended summer heat.',
-        'Controller programming, nozzle adjustments, and zone balancing for turf areas, side yards, and foundation-adjacent landscape beds.',
-        'Drainage and grading recommendations for low spots, fence-line runoff channels, and areas that stay wet after heavy rainfall.'
+        'USDA soil-matched irrigation tuning for Tierney Road’s Crosstell-Urban land claypan (CuC) and the adjacent Aledo-Bolar limestone hillside (AuE) toward Meadowbrook Drive.',
+        'Municipal utility accuracy for the East Fort Worth (76112)–West Arlington border: Fort Worth Water twice-weekly schedules (no 10 a.m.–6 p.m. watering, no Mondays) and Arlington conservation compliance.',
+        'Older-system sprinkler diagnostics: tracing buried valve boxes, replacing leaking diaphragms and cracked thin-wall PVC, and leveling heads shifted by mature oak and hackberry roots.',
+        'Hillside and side-yard drainage solutions—French drains, catch basins, channel drains, and solid-pipe downspout extensions that intercept downhill storm flow before it pools against foundations.',
+        'Pressure-regulated, filtered drip irrigation retrofits for foundation shrub beds, narrow side yards, and shade-tree root zones where overhead spray wastes water onto concrete.',
+        'Low-voltage walkway, driveway, and mature-tree lighting repairs and upgrades built to withstand North Texas soil movement and summer heat.'
       ]}
       serviceFocus={[
-        'Sprinkler repair for broken heads, leaking valves, low-pressure zones, and coverage gaps around turf areas and planted beds on Tierney Road properties.',
-        'Irrigation system diagnostics and controller troubleshooting for Arlington systems that run inconsistently or waste water through poor scheduling.',
-        'Smart controller setup and seasonal runtime optimization calibrated to Arlington watering conditions and stage restrictions.',
-        'Drainage solutions for standing water, clay soil saturation, and runoff near patios, fence lines, and home foundations.',
-        'Outdoor lighting service for walkways, front entries, landscape trees, and outdoor living spaces throughout Tierney Road.'
+        'Targeted sprinkler repair for broken heads, low-pressure zones, weeping valves, damaged controller wiring, and mismatched spray/rotor nozzles along Tierney Road and nearby Meadowbrook streets.',
+        'Cycle-and-soak controller programming and smart rain/freeze sensor installation so thin topsoil on Aledo-Bolar slopes and Crosstell claypan absorbs water instead of sheeting into gutters.',
+        'Foundation-conscious yard drainage combining buried downspout routing, surface catch basins, and gravel-enveloped French drains for sloped and settled lots.',
+        'Drip conversion upgrades that protect older brick and pier-and-beam perimeters with steady moisture while complying with Fort Worth and Arlington drip exemptions.',
+        'Seasonal spring start-ups and pre-freeze winterization checks for exposed backflow preventers, vacuum breakers, and valve manifolds.'
       ]}
       localTips={[
-        'Use cycle-and-soak watering windows on Arlington clay so each zone runs multiple short cycles instead of one long one — water penetrates instead of running off the street.',
-        'Check spray head alignment after mowing season begins because tilted heads quickly create dry strips along sidewalks, curbs, and bed edges.',
-        'Inspect valve boxes and low-lying turf areas after heavy rain to catch leaks or drainage problems before standing water affects root health.',
-        'Adjust controller runtimes during spring and fall — Arlington temperatures drop enough that running peak-summer schedules wastes water and can cause overwatering stress on turf.'
+        'Never run a single 20-to-30-minute spray cycle on Crosstell-Urban land (CuC) lots along Tierney Road or Jenson Road—break each zone into two or three short cycle-and-soak starts spaced 30 to 45 minutes apart so water penetrates without running down the curb.',
+        'On sloped Aledo-Bolar (AuE) lots east toward Meadowbrook Drive and Greenhill Circle, install in-stem check valves on the lowest sprinkler heads so lateral pipes stop draining onto sidewalks after every cycle.',
+        'Observe Fort Worth Water’s year-round schedule for 76112 Tierney Road addresses: no overhead watering between 10 a.m. and 6 p.m., no watering on Mondays or during rain, even addresses Wednesday & Saturday, and odd addresses Thursday & Sunday (nearby Arlington addresses follow the same 10 a.m.–6 p.m. restriction and twice-weekly guidance).',
+        'Check foundation downspouts and side-yard swales after spring thunderstorms—30% to 40% urban impervious cover means neighboring roofs and drives send high-velocity sheet flow downhill quickly.',
+        'Replace rigid risers along driveways and curbs on Watson Street, Queen Street, and Tierney Road with flexible swing joints so mowers and tires stop snapping underground fittings.',
+        'Sign up for Tarrant Regional Water District’s Weekly Watering Advice (Water is Awesome) to scale back runtimes in spring and fall instead of leaving summer schedules locked in year-round.'
       ]}
-      reviews={[
+      trustCards={[
         {
-          reviewer: 'Homeowner on Tierney Road',
-          date: 'March 2026',
-          quote: 'They found two zones that had been underperforming for months and reset the controller so the backyard stopped drying out between watering cycles. Efficient and professional.'
+          title: 'Border-corridor utility accuracy',
+          description:
+            'We verify whether your parcel falls under Fort Worth Water (76112) or Arlington Water Utilities and program your controller to match your exact assigned watering days and hours.'
         },
         {
-          reviewer: 'Tierney Road resident, Arlington',
-          date: 'February 2026',
-          quote: 'Clear communication from start to finish. The drainage issue along our side yard finally has a practical fix and the crew was respectful of the landscape throughout.'
+          title: 'Crosstell & Aledo-Bolar soil expertise',
+          description:
+            'We diagnose why rocky hillside yards dry out while claypan lots downslope stay muddy—matching nozzles, check valves, and soak windows to the actual soil under your lawn.'
         },
         {
-          reviewer: 'Arlington homeowner near Tierney Road',
-          date: 'January 2026',
-          quote: 'Pricing was explained before anything started and the repair was completed in one visit. The system is running evenly now and the front lawn looks noticeably better.'
+          title: 'Root-safe repairs for established lots',
+          description:
+            'Mid-century trees along Tierney Road and Meadowbrook Drive shift older PVC and wiring. We trace faults electronically and repair cleanly without tearing up established turf.'
+        },
+        {
+          title: 'Drainage built for sloped runoff',
+          description:
+            'Every French drain, catch basin, and downspout line is graded by elevation check so uphill stormwater exits cleanly instead of sitting beside your foundation.'
+        }
+      ]}
+      includeReviewSchema={false}
+      reviews={[]}
+      gallery={[
+        {
+          src: '/assets/images/optimized/Sprinkler-Repair.png',
+          alt: 'Sprinkler head replacement and coverage calibration on a Tarrant County lawn',
+          caption: 'Sprinkler repair and matched-nozzle calibration — nearby DFW project photo'
+        },
+        {
+          src: '/assets/images/optimized/drainage/3249.webp',
+          alt: 'Residential French drain and catch-basin installation along a sloped yard',
+          caption: 'Subsurface French drain for sloped yard runoff — nearby DFW project photo'
+        },
+        {
+          src: '/assets/images/optimized/lighting/3419.webp',
+          alt: 'Low-voltage walkway and tree uplighting on an established North Texas home',
+          caption: 'Low-voltage pathway and tree lighting — nearby DFW project photo'
         }
       ]}
       considerations={[
         {
-          title: 'Established Turf and Mature Landscape Beds',
-          description: 'Tierney Road properties often include established lawn areas alongside mature shrub beds and tree zones that require different irrigation output. Proper nozzle selection and zone separation help maintain turf health without overwatering established plantings.'
+          title: 'Crosstell-Urban land complex (CuC) along Tierney Road, Jenson Road, and Watson Street',
+          description:
+            'USDA point checks along Tierney Road from Tierney Court North to South Tierney Road map Crosstell-Urban land complex, 1 to 5 percent slopes (55% Crosstell, 30% Urban land, Hydrologic Group D). The thin fine sandy loam topsoil sits directly over a dense smectitic claypan that restricts downward percolation. Combined with 30% impervious roofs and concrete, heavy rain or long sprinkler cycles quickly saturate the upper few inches and move laterally toward foundations, retaining walls, and low driveways. Short cycle-and-soak intervals and pressure-regulated spray bodies prevent runoff while keeping roots evenly hydrated.'
         },
         {
-          title: 'Clay Soil and Runoff Management',
-          description: 'Arlington sits on North Texas clay that resists absorption during long watering cycles. Cycle-and-soak programming and pressure checks help water move into the root zone more effectively rather than channeling toward streets or low spots.'
+          title: 'Aledo-Bolar-Urban land complex (AuE) on slopes east toward Meadowbrook Drive',
+          description:
+            'Just east of Tierney Road toward Meadowbrook Drive, Greenhill Circle, Lambeth Lane, and the ridge toward West Arlington, USDA maps Aledo-Bolar-Urban land complex, 3 to 20 percent slopes (40% Urban land, 35% Aledo, 20% Bolar). Aledo is a shallow, gravelly calcareous soil over limestone bedrock (Hydrologic Group D) with very limited water-holding capacity. Slopes up to 20% shed both irrigation spray and storm rain fast. High-efficiency rotary nozzles paired with low-head check valves and multi-start watering cycles let sloped lawns absorb moisture instead of sending it down the street.'
         },
         {
-          title: 'Foundation-Aware Coverage',
-          description: 'Sprinkler heads near home foundations should deliver consistent moisture without spraying walls, windows, or hardscape surfaces. Tuning head placement and runtimes protects the foundation while keeping adjacent beds and turf appropriately watered.'
+          title: 'Downhill storm runoff hitting older foundations and settled side yards',
+          description:
+            'Because grades drop from the Aledo-Bolar ridge toward Crosstell lots along Tierney Road, Malinda Lane, and Morris Avenue, spring thunderstorms frequently push sheet flow across rear fences and into narrow side yards. Decades of soil settling around older slabs and pier-and-beam footings turn those side yards into shallow basins. Intercepting uphill water with swale catch basins, tying roof downspouts into solid SDR-35 pipe, and installing fabric-wrapped French drains keeps standing water away from the structure.'
         },
         {
-          title: 'Post-Storm Drainage and Low Spots',
-          description: 'Fence lines, side yards, and low areas near patios can collect water after heavy rain events. Drainage planning helps redirect water away from problem zones while protecting the existing landscape and preventing long-term turf damage.'
+          title: 'Aging irrigation valves, mixed head brands, and root-pinched PVC laterals',
+          description:
+            'Many homes in this established East Fort Worth–West Arlington pocket have irrigation systems pieced together over decades—mixing fixed brass sprays, modern rotors, and mismatched nozzles on the same valve. Tree roots from mature oaks, elms, and hackberries gradually crush thin-wall laterals and heave heads below turf grade. Auditing dynamic water pressure, replacing leaking diaphragms, and standardizing matched-precipitation nozzles restores even green coverage while cutting unnecessary water use.'
+        },
+        {
+          title: 'Fort Worth Water vs. Arlington Water Utilities rules along the corridor',
+          description:
+            'Tierney Road itself lies in East Fort Worth (76112) under Fort Worth Water’s year-round twice-weekly SmartWatering ordinance: no sprinkler watering from 10 a.m. to 6 p.m., no watering on Mondays or during rain, even addresses Wednesday/Saturday, and odd addresses Thursday/Sunday, with drip irrigation allowed to protect foundations and trees. Homeowners just across the municipal boundary in West Arlington follow Arlington Water Utilities’ 10 a.m.–6 p.m. restriction and twice-weekly guidance. Confirming which utility serves your meter ensures your controller schedule stays compliant year-round.'
+        },
+        {
+          title: 'Shade-to-sun turf splits and foundation drip conversions',
+          description:
+            'Mature street trees along Tierney Road, Spear Street, and Junius Street create heavy shade across front lawns while curb strips and west-facing beds bake in afternoon sun. Running one high-output spray zone across both zones either breeds fungal turf problems under the canopy or leaves the curb scorched. Separating bed zones onto filtered, pressure-regulated drip tubing and balancing turf nozzles by sun exposure keeps the entire lot consistent.'
         }
       ]}
       pricing={[
-        { label: 'Sprinkler Repair Visit', range: '$175–$450 typical scope' },
-        { label: 'Smart Controller Upgrade', range: '$450–$1,050 installed' },
-        { label: 'Drainage Improvement', range: '$1,500–$6,500 based on layout' }
+        {
+          label: 'Sprinkler diagnostics, valve & line repair',
+          range: 'Quoted on site after pressure check, wire/valve testing, and full zone walk-through'
+        },
+        {
+          label: 'Smart controller, rain sensor & check-valve upgrades',
+          range: 'Quoted on site based on zone count, slope elevation, and controller location'
+        },
+        {
+          label: 'Foundation & shrub-bed drip conversion',
+          range: 'Quoted on site after measuring bed layout, pressure regulation, and filtration needs'
+        },
+        {
+          label: 'French drains, catch basins & downspout routing',
+          range: 'Quoted on site following elevation survey, soil check, and daylight exit planning'
+        },
+        {
+          label: 'Outdoor lighting repair & low-voltage installation',
+          range: 'Quoted on site after transformer check, wiring inspection, and fixture count'
+        }
       ]}
       processSteps={[
-        'Schedule a Tierney Road site assessment with our Arlington irrigation team',
-        'Walk each zone and document pressure readings, coverage gaps, leaks, and controller settings',
-        'Review repair, upgrade, or drainage recommendations before any work begins',
-        'Complete clean repairs using durable components with careful protection of existing landscape',
-        'Calibrate runtimes and provide practical maintenance guidance for seasonal Arlington conditions'
+        'Inspect your Tierney Road or West Arlington property in person, confirming municipal utility rules, slope direction, and visible wet spots or dry turf arcs.',
+        'Run every zone under load to measure dynamic pressure, uncover leaking valves or root-damaged pipes, and flag mismatched nozzles or missing check valves.',
+        'Present a clear, itemized written quote—separating essential repairs or drainage fixes from optional drip or smart-controller upgrades—before work begins.',
+        'Complete repairs with durable commercial-grade valves, pressure-regulated spray bodies, swing joints, and clean sod restoration.',
+        'Set up soil-matched cycle-and-soak watering schedules for Crosstell or Aledo-Bolar zones and review seasonal adjustments with you before departure.'
       ]}
       faqs={[
         {
-          question: 'Can you repair sprinkler systems on Tierney Road in one visit?',
-          answer: 'Most common repairs — broken heads, minor valve leaks, clogged nozzles, and controller adjustments — can typically be completed in a single visit when standard parts are on the truck. Larger wiring faults, multi-valve replacements, or drainage scopes may require a follow-up appointment.'
+          question: 'Is Tierney Road under Fort Worth Water or Arlington Water Utilities watering rules?',
+          answer:
+            'Tierney Road in zip code 76112 is inside East Fort Worth and served by Fort Worth Water, which enforces year-round twice-weekly SmartWatering: no sprinkler use from 10 a.m. to 6 p.m., no watering on Mondays or during rain, even addresses Wednesday and Saturday, and odd addresses Thursday and Sunday. Nearby West Arlington addresses just east of the boundary follow Arlington Water Utilities’ 10 a.m.–6 p.m. restriction and twice-weekly guidance. Both allow drip irrigation for foundations and trees, and we verify your exact address during setup.'
         },
         {
-          question: 'How do you handle clay soil runoff problems in Arlington?',
-          answer: 'We evaluate pressure, nozzle output, slope, and controller programming, then recommend cycle-and-soak schedules or targeted drainage improvements that help water soak into the root zone instead of running off across turf or toward the street.'
+          question: 'Why does water run down my driveway or sidewalk within five minutes of turning on the sprinklers?',
+          answer:
+            'Along Tierney Road and the hillside toward Meadowbrook Drive, two soil conditions cause fast runoff: Crosstell-Urban land has a dense claypan just inches below the surface, while the Aledo-Bolar slopes to the east have shallow rocky soil over limestone. Switching to lower-precipitation rotary nozzles, setting cycle-and-soak start times, and adding check valves on low heads lets water soak in instead of sheeting off.'
         },
         {
-          question: 'What sprinkler upgrades make sense for Tierney Road homes?',
-          answer: 'Common upgrades include smart weather-based controllers, matched-precipitation nozzles, pressure-regulated heads, drip conversion for planted beds, and valve replacements that improve system reliability and reduce overall water use.'
+          question: 'Can you fix standing water in my side yard after heavy rain?',
+          answer:
+            'Yes. Side-yard puddling along Tierney Road, Jenson Road, and Watson Street usually stems from roof downspouts emptying into settled grade plus uphill runoff hitting the Crosstell claypan. We shoot elevations and combine solid-pipe downspout extensions, surface catch basins, and French drains routed to a clean daylight exit.'
         },
         {
-          question: 'Can you evaluate drainage problems during a sprinkler repair visit?',
-          answer: 'Yes. If you have standing water, soggy turf sections, or runoff collecting near a patio, fence line, or foundation, we can assess those areas during the same visit and recommend practical drainage options alongside any sprinkler work.'
+          question: 'Is drip irrigation worth installing around older foundations along Tierney Road?',
+          answer:
+            'Yes. Converting foundation beds from high-pressure sprays to filtered, pressure-regulated drip delivers slow, even moisture directly to the soil around brick walls and pier-and-beam or slab footings without washing out mulch, staining siding, or wasting water to wind drift—and drip remains permitted for foundation protection under local watering rules.'
         },
         {
-          question: 'Do you serve the Tierney Road area from a local office?',
-          answer: 'Yes. Arlington is served from our Fort Worth office, approximately 15 miles away, so scheduling is straightforward and response times for Tierney Road homeowners are reliable throughout the season.'
+          question: 'Can you repair an older sprinkler system if I do not know where the valves are buried?',
+          answer:
+            'Yes. Many mid-century homes in East Fort Worth and West Arlington have valve boxes hidden beneath decades of turf or landscaping. We use electronic wire locators to pinpoint buried manifolds cleanly, repair or replace failing valves, and label zones clearly inside your controller.'
+        },
+        {
+          question: 'Do you also serve nearby West Arlington neighborhoods like Interlochen and Pantego?',
+          answer:
+            'Yes. Our trucks regularly work across the entire East Fort Worth and West Arlington corridor—including Tierney Road, Meadowbrook, Interlochen, Pantego, Dalworthington Gardens, and Viridian—under Texas licensed irrigator LI22462.'
         }
       ]}
       relatedAreas={[
         {
-          name: 'Arlington Service Area',
-          description: 'Full irrigation, sprinkler repair, drainage, and lighting coverage across Arlington neighborhoods.',
-          link: '/arlington'
+          name: 'Interlochen',
+          description: 'Sprinkler repair, canal-fill drip tuning, and lakefront drainage just east in northwest Arlington.',
+          link: '/arlington/interlochen'
         },
         {
           name: 'Pantego',
-          description: 'Sprinkler repair, controller calibration, and drainage planning for homes near the Arlington border.',
-          link: '/arlington'
+          description: 'Irrigation repair, Town of Pantego water-rule tuning, and drainage across sandy-loam and clay lots.',
+          link: '/arlington/pantego'
         },
         {
           name: 'Dalworthington Gardens',
-          description: 'Irrigation service and seasonal tuning for established residential properties near Tierney Road.',
-          link: '/arlington'
+          description: 'Large-lot sprinkler diagnostics, drip conversions, and yard drainage in Dalworthington Gardens.',
+          link: '/arlington/dalworthington-gardens'
+        },
+        {
+          name: 'Viridian',
+          description: 'Smart controller calibration, drip maintenance, and drainage support for Viridian homes in Arlington.',
+          link: '/arlington/viridian'
         }
       ]}
       popularServices={[
         {
           title: 'Sprinkler Repair',
-          description: 'Broken heads, valve leaks, wiring issues, low pressure, and uneven coverage corrections across Arlington properties.',
-          link: '/arlington/sprinkler-repair-services-in-arlington-tx'
+          description: 'Buried valve locating, root-damaged pipe repairs, check valves, and matched-nozzle tune-ups along Tierney Road.',
+          link: '/services/sprinkler-repair'
         },
         {
-          title: 'Irrigation Repair',
-          description: 'System-level diagnostics for zone control, controller performance, pressure management, and scheduling accuracy.',
-          link: '/arlington/irrigation-repair-services-in-arlington-tx'
+          title: 'Drainage Solutions',
+          description: 'French drains, catch basins, and downspout routing for Crosstell claypan side yards and Aledo-Bolar hillside runoff.',
+          link: '/services/drainage-solutions'
         },
         {
-          title: 'Sprinkler Installation',
-          description: 'New system design and installation for Arlington homes that need reliable, efficient coverage from the ground up.',
-          link: '/arlington/sprinkler-installation-services-in-arlington-tx'
+          title: 'Drip Irrigation',
+          description: 'Pressure-regulated, filtered drip conversions for foundation beds, narrow strips, and mature shade trees.',
+          link: '/services/drip-irrigation'
         }
       ]}
       attractions={[
         {
-          name: 'River Legacy Parks',
-          url: 'https://www.riverlegacy.org/',
-          description: 'A large Arlington nature preserve along the Trinity River offering trails, open green space, and family recreation near Tierney Road.'
+          name: 'Fort Worth Water – Twice-a-Week SmartWatering',
+          url: 'https://www.fortworthtexas.gov/departments/water/savefwwater/irrigation/twice-per-week',
+          description:
+            'Official year-round watering schedule and drip guidance governing East Fort Worth (76112) addresses along Tierney Road and Meadowbrook Drive.'
         },
         {
-          name: 'AT&T Stadium',
-          url: 'https://attstadium.com/',
-          description: 'The home of the Dallas Cowboys and one of Arlington\'s most recognizable landmarks, a short drive from Tierney Road neighborhoods.'
+          name: 'City of Arlington Water Conservation',
+          url: 'https://www.arlingtontx.gov/City-Services/Water-Utilities/Water-Utilities/Water-Conservation',
+          description:
+            'Municipal conservation programs, watering guidance, and TRWD free sprinkler evaluation details for nearby West Arlington residences.'
         },
         {
-          name: 'Globe Life Field',
-          url: 'https://www.google.com/maps/place/Globe+Life+Field/@32.7473,-97.0832,15z',
-          description: 'Home of the Texas Rangers and a major hub of activity in the Arlington Entertainment District.'
+          name: 'Tarrant Regional Water District – Water is Awesome',
+          url: 'https://waterisawesome.com/',
+          description:
+            'Weekly North Texas watering recommendations tuned to local weather, rainfall, and seasonal evapotranspiration.'
+        },
+        {
+          name: 'Lake Arlington',
+          url: 'https://www.arlingtontx.gov/City-Services/Water-Utilities',
+          description:
+            'Major regional reservoir and recreation area just south of the East Fort Worth–West Arlington border corridor.'
+        },
+        {
+          name: 'Meadowbrook Corridor',
+          url: 'https://www.fortworthtexas.gov/',
+          description:
+            'Established East Fort Worth residential corridor connecting Tierney Road east toward Handley, Loop 820, and West Arlington.'
         }
       ]}
       localLivingContent={
         <>
           <p>
-            Tierney Road sits within a well-established section of Arlington where residential lots feature mature trees, traditional lawn layouts, and the kind of foundation-adjacent planting beds that require careful irrigation balance. Homeowners in this part of Arlington generally maintain active sprinkler systems that benefit from regular seasonal tuning as summer heat and clay soil conditions put steady pressure on coverage consistency.
+            Homeowners along Tierney Road, Meadowbrook Drive, Jenson Road, and Watson Street enjoy the mature trees,
+            rolling hills, and quick access linking East{' '}
+            <a href="/fort-worth" className={darkLink}>
+              Fort Worth
+            </a>{' '}
+            and West{' '}
+            <a href="/arlington" className={darkLink}>
+              Arlington
+            </a>
+            . Keeping those older yards green and dry requires irrigation and drainage work grounded in real local
+            conditions—not a generic template—from Crosstell claypan cycle-and-soak settings to Aledo-Bolar slope check
+            valves and solid-pipe downspout drainage.
           </p>
           <p>
-            Texas Best Sprinklers, Drainage and Lighting serves the full{' '}
-            <a
-              href='/arlington'
-              className='font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4'
-            >
-              Arlington service area
+            Whether you need prompt{' '}
+            <a href="/services/sprinkler-repair" className={darkLink}>
+              sprinkler repair
+            </a>
+            , a seasonal{' '}
+            <a href="/services/sprinkler-system-check-up" className={darkLink}>
+              sprinkler system check-up
+            </a>
+            , foundation{' '}
+            <a href="/services/drip-irrigation" className={darkLink}>
+              drip irrigation
+            </a>
+            , or subsurface{' '}
+            <a href="/services/french-drains" className={darkLink}>
+              French drains
             </a>{' '}
-            with sprinkler repair, irrigation system diagnostics, drainage planning, and outdoor lighting support. Homeowners can also explore our{' '}
-            <a
-              href='/arlington/sprinkler-repair-services-in-arlington-tx'
-              className='font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4'
-            >
-              Arlington sprinkler repair services
+            to stop hillside storm runoff, our licensed crew serves the full{' '}
+            <a href="/arlington" className={darkLink}>
+              Arlington
             </a>{' '}
-            or review{' '}
-            <a
-              href='/arlington/irrigation-repair-services-in-arlington-tx'
-              className='font-semibold text-emerald-200 hover:text-emerald-100 underline decoration-2 underline-offset-4'
-            >
-              irrigation repair options
+            and{' '}
+            <a href="/fort-worth" className={darkLink}>
+              Fort Worth
             </a>{' '}
-            for system-level troubleshooting. Whether the issue is a dry strip across the front lawn, a drainage channel that backs up after rain, or a controller that hasn't been tuned since installation, our team brings the same licensed, practical approach to every Tierney Road property we visit.
+            corridor. Reach out through our{' '}
+            <a href="/contact" className={darkLink}>
+              contact page
+            </a>{' '}
+            to schedule an on-site diagnostic walk-through.
           </p>
         </>
       }
