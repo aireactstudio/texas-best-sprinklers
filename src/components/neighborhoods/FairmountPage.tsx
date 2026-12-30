@@ -269,6 +269,16 @@ export default function FairmountPage() {
           link: '/fort-worth/drip-irrigation-services-in-fort-worth-tx'
         },
         {
+          title: 'Irrigation Repair',
+          description: 'Leak detection, stuck valves, and wiring faults on older Fairmount systems, plus heads shifted by clay movement.',
+          link: '/fort-worth/irrigation-repair-services-in-fort-worth-tx'
+        },
+        {
+          title: 'Sprinkler System Reroutes',
+          description: 'Moving lines and heads before a patio, addition, or studio so the remaining lawn keeps even coverage.',
+          link: '/fort-worth/sprinkler-system-reroutes-services-in-fort-worth-tx'
+        },
+        {
           title: 'Drainage Solutions',
           description: 'Planning for patio lows, clay saturation, and runoff that moves toward alleys, sidewalks, and Magnolia gutters.',
           link: '/services/drainage-solutions'

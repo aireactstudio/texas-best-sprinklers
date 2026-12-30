@@ -272,6 +272,16 @@ export default function WedgwoodPage() {
           link: '/fort-worth/drip-irrigation-services-in-fort-worth-tx'
         },
         {
+          title: 'Irrigation Repair',
+          description: 'Leak, valve, and wiring repairs for Wedgwood lawns, including lines in the shallow Aledo soils mapped in the area.',
+          link: '/fort-worth/irrigation-repair-services-in-fort-worth-tx'
+        },
+        {
+          title: 'Sprinkler System Reroutes',
+          description: 'Rerouting laterals and resetting heads before a patio, pool, or addition on Wedgwood lots.',
+          link: '/fort-worth/sprinkler-system-reroutes-services-in-fort-worth-tx'
+        },
+        {
           title: 'Drainage Solutions',
           description: 'Planning for patio lows, clay saturation, and runoff that moves toward curbs, Altamesa, and park edges.',
           link: '/services/drainage-solutions'
