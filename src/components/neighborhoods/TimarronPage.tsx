@@ -242,7 +242,13 @@ export default function TimarronPage() {
           name: 'Coventry Manor',
           description: 'Sprinkler repair, drip conversion, and drainage for late-1990s custom lots.',
           link: '/southlake/coventry-manor'
-        }
+        },
+        {
+          name: 'Stone Lakes',
+          description:
+            'Sprinkler repair, drip, and pond-edge drainage for 1990s Stone Lakes homes on Stone Lakes Drive, Stratford Drive, and Normandy Drive across Gasil, Crosstell, and Rader soils.',
+          link: '/southlake/stone-lakes'
+        },
       ]}
       popularServices={[
         {

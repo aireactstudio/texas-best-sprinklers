@@ -245,7 +245,13 @@ export default function CarillonPage() {
           name: 'Kirkwood Hollow',
           description: 'Sprinkler repair and drainage for wooded custom lots and Drees-era lawns west of E. Dove Road.',
           link: '/southlake/kirkwood-hollow'
-        }
+        },
+        {
+          name: 'Stone Lakes',
+          description:
+            'Sprinkler repair, drip, and pond-edge drainage for 1990s Stone Lakes homes on Stone Lakes Drive, Stratford Drive, and Normandy Drive across Gasil, Crosstell, and Rader soils.',
+          link: '/southlake/stone-lakes'
+        },
       ]}
       popularServices={[
         {

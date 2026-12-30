@@ -308,7 +308,13 @@ export default function WellingtonPage() {
           description:
             'Westlake wooded lots beside the nature preserve. Similar clay, different city utility and HOA map.',
           link: '/westlake/glenwyck-farms'
-        }
+        },
+        {
+          name: 'The Estates at Tour 18',
+          description:
+            'Golf-frontage sprinkler repair, drip, and slope drainage for gated Estates at Tour 18 lots on Tour 18 Drive, Lighthouse Drive, and Baltusrol Drive across Gasil, Callisburg, and Birome-Rayex-Aubrey soils.',
+          link: '/flower-mound/estates-at-tour-18'
+        },
       ]}
       popularServices={[
         {

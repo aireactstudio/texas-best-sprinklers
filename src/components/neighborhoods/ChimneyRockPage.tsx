@@ -189,7 +189,13 @@ export default function ChimneyRockPage() {
           name: 'Canyon Falls',
           description: 'Sprinkler repair and drainage for hillside lots in Canyon Falls.',
           link: '/argyle/canyon-falls'
-        }
+        },
+        {
+          name: 'The Estates at Tour 18',
+          description:
+            'Golf-frontage sprinkler repair, drip, and slope drainage for gated Estates at Tour 18 lots on Tour 18 Drive, Lighthouse Drive, and Baltusrol Drive across Gasil, Callisburg, and Birome-Rayex-Aubrey soils.',
+          link: '/flower-mound/estates-at-tour-18'
+        },
       ]}
       popularServices={[
         {

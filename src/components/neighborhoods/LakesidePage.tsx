@@ -299,7 +299,13 @@ export default function LakesidePage() {
           description:
             'Trophy Club’s gated golf-edge enclave on MUD water. Nearby on 114, not Town of Flower Mound even/odd days.',
           link: '/trophy-club/hogans-glen'
-        }
+        },
+        {
+          name: 'The Estates at Tour 18',
+          description:
+            'Golf-frontage sprinkler repair, drip, and slope drainage for gated Estates at Tour 18 lots on Tour 18 Drive, Lighthouse Drive, and Baltusrol Drive across Gasil, Callisburg, and Birome-Rayex-Aubrey soils.',
+          link: '/flower-mound/estates-at-tour-18'
+        },
       ]}
       popularServices={[
         {
