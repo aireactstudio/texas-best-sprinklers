@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import Link from 'next/link';
 import { Droplet } from 'lucide-react';
 import { ServiceType } from '@/data/serviceTypes';
 import ServicePageLayout from '@/components/templates/ServicePageLayout';
@@ -71,6 +72,14 @@ export default function SprinklerInstallationPage() {
           </h2>
           <p className="text-gray-800 leading-relaxed text-lg">
             For garden beds, trees, and container plants, we incorporate water-efficient drip irrigation systems that deliver moisture directly to plant roots. These systems minimize water waste through evaporation and runoff, while helping prevent leaf diseases by keeping foliage dry.
+          </p>
+
+          <p className="text-gray-800 leading-relaxed text-lg mt-4">
+            In Fort Worth, see{' '}
+            <Link href="/fort-worth/drip-irrigation-services-in-fort-worth-tx" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+              drip irrigation in Fort Worth, TX
+            </Link>{' '}
+            for drip zones on foundation beds and trees, and for how the city&apos;s watering rules treat drip.
           </p>
         </div>
         

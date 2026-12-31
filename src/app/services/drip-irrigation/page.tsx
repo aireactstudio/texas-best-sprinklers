@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import Link from 'next/link';
 import { Droplet } from 'lucide-react';
 import { ServiceType } from '@/data/serviceTypes';
 import ServicePageLayout from '@/components/templates/ServicePageLayout';
@@ -105,6 +106,19 @@ export default function DripIrrigationPage() {
         </div>
       </div>
       
+
+      {/* Fort Worth city page link */}
+      <div className="mt-16">
+        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-irrigation-blue">Drip irrigation in Fort Worth</h2>
+        <p className="text-gray-800 leading-relaxed">
+          For foundation beds, trees, and landscape beds in Fort Worth, see{' '}
+          <Link href="/fort-worth/drip-irrigation-services-in-fort-worth-tx" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+            drip irrigation in Fort Worth, TX
+          </Link>{' '}
+          for the city rule on drip watering days, permit and backflow requirements, and how local soils affect drip layout.
+        </p>
+      </div>
+
       {/* Bottom sections */}
       <div className="mt-20">
         <ServiceAreaLocator

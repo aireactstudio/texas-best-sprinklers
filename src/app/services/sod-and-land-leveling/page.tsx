@@ -48,8 +48,8 @@ const LEVELING_PHOTOS = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: 'SOD Installation & Land Leveling | Texas Best Sprinklers',
-  description: "Professional land leveling, Bobcat track loader grading, dirt work, and SOD installation in Fort Worth and surrounding DFW cities. Fix low spots, improve drainage, and get a smooth, green lawn.",
+  title: 'Sod Installation & Land Leveling in Fort Worth: Grading, Drainage Slope & Sod Types | Texas Best',
+  description: "Sod installation and land leveling in Fort Worth and nearby DFW cities: Bobcat track loader grading, drainage slope away from the foundation, soil prep, and choosing Bermuda, St. Augustine, or Zoysia sod.",
   path: '/services/sod-and-land-leveling',
   image: 'leveling',
 });
@@ -393,6 +393,177 @@ export default function SodAndLandLevelingPage() {
             </div>
           </div>
         </div>
+
+        <div className="mb-10">
+          <h2 className="mb-4 text-2xl font-bold text-irrigation-blue md:text-3xl">
+            Grading and Drainage Slope Before Sod
+          </h2>
+          <p className="text-lg leading-relaxed text-gray-800">
+            Sod only drains as well as the ground under it. Texas A&amp;M AgriLife Extension&apos;s turfgrass establishment
+            guidance says to grade the seedbed so the surface drains away from the house, walks, and driveways, and notes
+            that a fall of 6 inches for every 40 to 50 surface feet is adequate for drainage. It also says to make sure there
+            are no pockets or low spots left in the finished surface. That is the standard we grade to: a steady fall away
+            from the foundation and hardscape, with no dips where water can sit on the new lawn.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-gray-800">
+            The same AgriLife guidance covers the order of work. If significant grading is required, topsoil is stockpiled
+            while the subsoil is graded, then spread back evenly. If an in-ground irrigation system is part of the project,
+            it goes in before the final grading, so soil disturbed by trenching has time to settle. Heads should sit about
+            1/2 to 3/4 inch above the final grade when sodding, so the sod can be laid against them without burying the top
+            of the head. Steep grassed slopes are discouraged because they are hard to maintain, and soil should not be added
+            over tree roots without advice from a professional horticulturist.
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-6 text-lg leading-relaxed text-gray-800">
+            <li>
+              <strong>Settled backfill next to the house.</strong> Soil placed against a foundation during construction often
+              settles, leaving a shallow trough that holds water at the wall. We rebuild that slope so it falls away again.
+            </li>
+            <li>
+              <strong>Low spots in the open lawn.</strong> These are filled and compacted in layers, then fine-graded, so the
+              fill does not sink back into a dip after the first heavy rains.
+            </li>
+            <li>
+              <strong>Flat yards with nowhere for water to go.</strong> Where the lot itself is nearly flat, grading alone may
+              not be enough, and a{' '}
+              <Link href="/services/drainage-solutions" className="font-semibold text-irrigation-blue underline underline-offset-2 hover:text-irrigation-green">
+                drainage solution
+              </Link>{' '}
+              such as a surface drain or French drain may be needed to carry water to a safe discharge point.
+            </li>
+            <li>
+              <strong>Downspouts.</strong> Roof water dumped onto a lawn can wash out new sod or keep one strip soggy. We look
+              at where downspouts discharge before the final grade is set.
+            </li>
+          </ul>
+        </div>
+
+        <div className="mb-10">
+          <h2 className="mb-4 text-2xl font-bold text-irrigation-blue md:text-3xl">
+            How North Texas Soils Change a Grading and Sod Job
+          </h2>
+          <p className="text-lg leading-relaxed text-gray-800">
+            The Dallas-Fort Worth area is not one soil type. USDA soil survey maps show clay, sandy loam, and shallow
+            limestone soils within a short drive of each other, and each one behaves differently when it is cut, filled, and
+            sodded. These are the soils mapped at the center of several cities we serve:
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-md">
+              <h3 className="mb-3 text-xl font-bold text-irrigation-darkBlue">Clay soils</h3>
+              <p className="text-gray-800">
+                Slidell clay is mapped at Haslet, and Sanger and Slidell clays are mapped in parts of Fort Worth. USDA
+                classifies Sanger and Slidell as Vertisols, the shrink-swell clays that crack when dry and swell when wet.
+                On these soils, water moves in slowly, so a flat spot holds water for a long time, and the soil movement can
+                reopen dips after a dry summer. Grading has to leave a clear path for water, and new sod is watered in
+                shorter cycles so it soaks in instead of running off.
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-md">
+              <h3 className="mb-3 text-xl font-bold text-irrigation-darkBlue">Sandy loam and sand</h3>
+              <p className="text-gray-800">
+                Gasil fine sandy loam is mapped at Southlake and Argyle, Rader fine sandy loam at Keller, Crosstell fine
+                sandy loam at Colleyville, and Silstid loamy fine sand at Westlake. These soils drain faster than clay, so
+                new sod can dry out sooner between waterings. Sandy fill also settles and washes more easily on a slope, so
+                seams and edges need to be tight and the surface firmed before the sod goes down.
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-md">
+              <h3 className="mb-3 text-xl font-bold text-irrigation-darkBlue">Shallow limestone</h3>
+              <p className="text-gray-800">
+                Along Camp Bowie Boulevard in west Fort Worth, the USDA maps Aledo soils with lithic bedrock about 43 cm
+                (around 17 inches) down. Where rock is close to the surface, there is less soil to cut into, and building up
+                low areas with imported fill is often more practical than cutting high spots down. Thin soil over rock also
+                dries out faster, which matters while new sod is rooting.
+              </p>
+            </div>
+            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-md">
+              <h3 className="mb-3 text-xl font-bold text-irrigation-darkBlue">Low areas and floodplain soils</h3>
+              <p className="text-gray-800">
+                Frio soils along low parts of Fort Worth, including near Tanglewood and the Northside, are mapped as
+                occasionally flooded. In these low areas, raising the grade can push water onto a neighbor&apos;s property,
+                so the drainage path off the lot matters as much as the lawn surface itself.
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-gray-600">
+            Soil source: USDA NRCS Soil Data Access, point lookups at city centers and named Fort Worth locations. Soils vary
+            from lot to lot, so we check the yard itself before planning the grade.
+          </p>
+        </div>
+
+        <div className="mb-10">
+          <h2 className="mb-4 text-2xl font-bold text-irrigation-blue md:text-3xl">
+            Choosing Sod for Sun, Shade, and Traffic in DFW
+          </h2>
+          <p className="text-lg leading-relaxed text-gray-800">
+            Texas A&amp;M AgriLife Extension&apos;s &quot;How to Select and Install Sod&quot; describes the warm-season
+            grasses sold as sod in Texas. For most Dallas-Fort Worth lawns, the choice comes down to sun, shade, and how the
+            yard is used:
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-lg leading-relaxed text-gray-800">
+            <li>
+              <strong>Bermudagrass</strong> tolerates drought and traffic but does not grow well in shade. It suits open,
+              sunny lawns and play areas.
+            </li>
+            <li>
+              <strong>St. Augustinegrass</strong> is the most shade-tolerant of the warm-season turfgrasses. It is less
+              tolerant of prolonged drought than bermudagrass and zoysiagrass, and AgriLife notes it is sometimes killed by
+              very cold winters in the northern third of the state.
+            </li>
+            <li>
+              <strong>Zoysiagrass</strong> is adapted to a similar area as bermudagrass, is drought-tolerant, and has
+              moderate to good shade tolerance. The finer-textured Zoysia matrella types are more shade-tolerant than the
+              medium-textured Zoysia japonica types.
+            </li>
+          </ul>
+          <p className="mt-4 text-lg leading-relaxed text-gray-800">
+            A yard with a sunny back lawn and a shaded strip along the north side of the house may not suit one grass
+            everywhere. We look at sun and shade through the day, tree cover, and foot traffic before recommending a sod
+            type, and we match the irrigation zones to those areas so shaded turf is not watered on the same schedule as
+            full sun.
+          </p>
+        </div>
+
+        <div className="mb-10">
+          <h2 className="mb-4 text-2xl font-bold text-irrigation-blue md:text-3xl">
+            Laying and Watering New Sod
+          </h2>
+          <p className="text-lg leading-relaxed text-gray-800">
+            AgriLife notes that sod is perishable and performs best when installed within 36 hours of harvest. Its
+            installation steps match how we lay sod: start along a straight edge such as a driveway or sidewalk, stagger the
+            pieces in a brickwork pattern, push them tightly together because they can shrink if they dry before rooting,
+            and roll the finished lawn so the sod makes even contact with the soil. On slopes, AgriLife recommends placing
+            strips across the slope, and staking sod on severe slopes until it roots.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-gray-800">
+            Right after planting, AgriLife says to water thoroughly until the soil is wet to a depth of 4 inches, then water
+            every 2 to 3 days, or just often enough to keep the soil moist to 3 to 4 inches, while the sod roots. In weather
+            above 80 degrees F, new sod may need watering daily until it is well rooted. Sod laid in late fall or winter may
+            not root well until spring.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-gray-800">
+            That establishment watering can conflict with local watering schedules. Fort Worth, for example, limits
+            sprinkler watering to two assigned days a week, but allows watering for no more than 30 consecutive days to
+            establish newly planted sod, hydromulch, or seed with an approved variance requested through the city&apos;s
+            irrigation schedule variance form. Other cities have their own rules, so check with your water provider before
+            running a new-sod schedule outside your normal watering days. Once the sod is rooted, AgriLife recommends
+            watering deeply and infrequently.
+          </p>
+          <p className="mt-4 text-sm text-gray-600">
+            Sources:{' '}
+            <a href="https://mytexas.ag.tamu.edu/publications/how-to-select-and-install-sod/" className="font-semibold text-irrigation-blue underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+              Texas A&amp;M AgriLife Extension, How to Select and Install Sod
+            </a>
+            {', '}
+            <a href="https://mytexas.ag.tamu.edu/wp-content/uploads/2026/03/turfgrass-establishment-for-texas-ecological-turf-tips.pdf" className="font-semibold text-irrigation-blue underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+              Texas A&amp;M AgriLife Extension, Turfgrass Establishment for Texas: Ecological Turf Tips
+            </a>
+            {', and '}
+            <a href="https://www.fortworthtexas.gov/departments/water/savefwwater/irrigation/twice-per-week" className="font-semibold text-irrigation-blue underline underline-offset-2" rel="noopener noreferrer" target="_blank">
+              City of Fort Worth year-round outdoor watering requirements
+            </a>
+            .
+          </p>
+        </div>
       </div>
 
       <div className="mt-16">
@@ -401,61 +572,61 @@ export default function SodAndLandLevelingPage() {
         </h2>
         <p className="mb-4 leading-relaxed text-gray-800">
           We provide professional SOD installation, Bobcat land leveling, and grading in key North Texas communities. Select
-          your city for details about local SOD and land leveling services.
+          your city to see the sprinkler and drainage services we offer there.
         </p>
         <div className="rounded-lg border border-gray-100 bg-white px-6 py-5 shadow-sm">
           <ul className="divide-y divide-gray-100">
             <li className="flex items-center justify-between py-2">
               <Link
-                href="/fort-worth/sod-installation-and-land-leveling-in-fort-worth-tx"
+                href="/fort-worth"
                 className="font-medium text-irrigation-darkBlue hover:text-irrigation-blue"
               >
-                SOD installation & land leveling in Fort Worth, TX
+                Fort Worth, TX sprinkler and drainage services
               </Link>
               <span className="text-sm text-gray-400">→</span>
             </li>
             <li className="flex items-center justify-between py-2">
               <Link
-                href="/keller/sod-installation-and-land-leveling-in-keller-tx"
+                href="/keller"
                 className="font-medium text-irrigation-darkBlue hover:text-irrigation-blue"
               >
-                SOD installation & land leveling in Keller, TX
+                Keller, TX sprinkler and drainage services
               </Link>
               <span className="text-sm text-gray-400">→</span>
             </li>
             <li className="flex items-center justify-between py-2">
               <Link
-                href="/haslet/sod-installation-and-land-leveling-in-haslet-tx"
+                href="/haslet"
                 className="font-medium text-irrigation-darkBlue hover:text-irrigation-blue"
               >
-                SOD installation & land leveling in Haslet, TX
+                Haslet, TX sprinkler and drainage services
               </Link>
               <span className="text-sm text-gray-400">→</span>
             </li>
             <li className="flex items-center justify-between py-2">
               <Link
-                href="/westlake/sod-installation-and-land-leveling-in-westlake-tx"
+                href="/westlake"
                 className="font-medium text-irrigation-darkBlue hover:text-irrigation-blue"
               >
-                SOD installation & land leveling in Westlake, TX
+                Westlake, TX sprinkler and drainage services
               </Link>
               <span className="text-sm text-gray-400">→</span>
             </li>
             <li className="flex items-center justify-between py-2">
               <Link
-                href="/argyle/sod-installation-and-land-leveling-in-argyle-tx"
+                href="/argyle"
                 className="font-medium text-irrigation-darkBlue hover:text-irrigation-blue"
               >
-                SOD installation & land leveling in Argyle, TX
+                Argyle, TX sprinkler and drainage services
               </Link>
               <span className="text-sm text-gray-400">→</span>
             </li>
             <li className="flex items-center justify-between py-2">
               <Link
-                href="/weatherford/sod-installation-and-land-leveling-in-weatherford-tx"
+                href="/weatherford"
                 className="font-medium text-irrigation-darkBlue hover:text-irrigation-blue"
               >
-                SOD installation & land leveling in Weatherford, TX
+                Weatherford, TX sprinkler and drainage services
               </Link>
               <span className="text-sm text-gray-400">→</span>
             </li>
