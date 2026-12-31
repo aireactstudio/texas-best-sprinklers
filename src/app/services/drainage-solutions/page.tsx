@@ -222,6 +222,20 @@ export default function DrainageSolutionsPage() {
         </div>
       </div>
       
+
+      {/* Sod and land leveling link */}
+      <div className="mt-12">
+        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-irrigation-blue">Grading, land leveling, and sod</h2>
+        <p className="text-gray-800 leading-relaxed">
+          When standing water comes from low spots or a yard that slopes toward the house, regrading is often part of the
+          fix. See{' '}
+          <Link href="/services/sod-and-land-leveling" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+            sod installation and land leveling
+          </Link>{' '}
+          for how we set drainage slope and prepare the surface before new sod goes down.
+        </p>
+      </div>
+
       {/* FULL WIDTH SECTIONS - These will span the entire width below the sidebar */}
       
       {/* Areas Served - Full width section */}

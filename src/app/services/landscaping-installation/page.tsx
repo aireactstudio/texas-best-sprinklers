@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import Link from 'next/link';
 import Image from 'next/image';
 import { Trees } from 'lucide-react';
 import ServicePageLayout from '@/components/templates/ServicePageLayout';
@@ -90,6 +91,18 @@ export default function LandscapingInstallationPage() {
         <h2 className="text-2xl font-bold text-irrigation-blue">Built to Work with Irrigation & Drainage</h2>
         <p className="mt-4 text-gray-800 leading-relaxed">
           Because irrigation and drainage are our core specialties, we design landscaping installs so your lawn, planting zones, hardscape areas, and water flow all work together. That helps prevent costly rework and gives you a cleaner, longer-lasting result.
+        </p>
+      </section>
+
+
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-irrigation-blue">Sod Installation and Land Leveling</h2>
+        <p className="mt-4 text-gray-800 leading-relaxed">
+          When a landscaping project includes a new lawn, the grade comes first. See{' '}
+          <Link href="/services/sod-and-land-leveling" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+            sod installation and land leveling
+          </Link>{' '}
+          for how we grade for drainage, prepare the soil, and choose sod for sun and shade.
         </p>
       </section>
 
