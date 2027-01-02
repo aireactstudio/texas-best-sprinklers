@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import Link from 'next/link';
 import { ClipboardCheck } from 'lucide-react';
 import { ServiceType } from '@/data/serviceTypes';
 import ServicePageLayout from '@/components/templates/ServicePageLayout';
@@ -103,6 +104,18 @@ export default function SprinklerSystemCheckUpPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Fort Worth city page link */}
+      <div className="mt-16">
+        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-irrigation-blue">Sprinkler check-ups in Fort Worth</h2>
+        <p className="text-gray-800 leading-relaxed">
+          Want each zone, the rain and freeze sensor, and the controller schedule checked at a Fort Worth address? See{' '}
+          <Link href="/fort-worth/sprinkler-system-check-up-services-in-fort-worth-tx" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+            sprinkler system check-up in Fort Worth, TX
+          </Link>{' '}
+          for the city&apos;s watering days, the 10 a.m. to 6 p.m. limit, sensor and backflow rules, and how local soils affect run times.
+        </p>
       </div>
       
       {/* Bottom sections */}
