@@ -113,6 +113,11 @@ export default function HiddenLakesPage() {
           link: '/keller/irrigation-repair-services-in-keller-tx'
         },
         {
+          title: 'Sprinkler System Reroutes',
+          description: 'Moving lines and heads before a pool, patio, or new beds, then resetting zones for Keller watering days.',
+          link: '/keller/sprinkler-system-reroutes-services-in-keller-tx'
+        },
+        {
           title: 'Drainage Solutions',
           description: 'French drains and runoff planning for low spots and pooling concerns.',
           link: '/services/drainage-solutions'

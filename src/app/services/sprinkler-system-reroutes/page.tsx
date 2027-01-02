@@ -116,6 +116,14 @@ export default function SprinklerSystemReroutesPage() {
           </Link>{' '}
           for local soil conditions, the city&apos;s 20% alteration permit rule, and twice-a-week watering days.
         </p>
+        <h2 className="text-2xl md:text-3xl font-bold mt-8 mb-4 text-irrigation-blue">Sprinkler reroutes in Keller</h2>
+        <p className="text-gray-800 leading-relaxed">
+          Changing a yard in Keller with a pool, patio, or new beds? See{' '}
+          <Link href="/keller/sprinkler-system-reroutes-services-in-keller-tx" className="text-irrigation-darkBlue hover:text-irrigation-blue font-medium">
+            sprinkler system reroutes in Keller, TX
+          </Link>{' '}
+          for Keller soils from Slidell clay to Rader fine sandy loam, the city irrigation permit, backflow testing, and Keller watering days.
+        </p>
       </div>
 
       {/* Bottom sections */}

@@ -279,6 +279,11 @@ export default function FairmountPage() {
           link: '/fort-worth/sprinkler-system-reroutes-services-in-fort-worth-tx'
         },
         {
+          title: 'Sprinkler System Check-Up',
+          description: 'A zone-by-zone check of older Fairmount systems, including heads, rain and freeze sensors, and controller settings against Fort Worth watering days.',
+          link: '/fort-worth/sprinkler-system-check-up-services-in-fort-worth-tx'
+        },
+        {
           title: 'Drainage Solutions',
           description: 'Planning for patio lows, clay saturation, and runoff that moves toward alleys, sidewalks, and Magnolia gutters.',
           link: '/services/drainage-solutions'
